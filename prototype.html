@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Lumen">
 <meta name="theme-color" content="#F3F0E8">
-<title>Lumen prototype · v3 paper</title>
+<title>Lumen prototype · v5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>/* Lumen v3 paper — component CSS. All values come from tokens via CSS variables (see lumen.js applyTokens). */
@@ -349,6 +349,76 @@ input,textarea{font:inherit;color:inherit}
 .pending-tag{font:600 11px/1 var(--ff-ui);letter-spacing:.3px;color:var(--c-ink-secondary);border:var(--st-hairline) solid var(--c-rule);border-radius:8px;padding:3px 6px;margin-left:6px}
 
 .lx .dock ~ .toast{bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + 76px)}
+
+/* ---------------- v5: goals-first Home, generative layouts ---------------- */
+.g5-head{margin:6px 0 16px}
+.g5-head .kickrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.g5-head .kickrow .trail{display:flex;align-items:center;gap:6px}
+.g5-hl{font:400 26px/32px var(--ff-display);letter-spacing:-.4px;margin:6px 0 6px;color:var(--c-ink-primary)}
+.g5-sub{font:var(--tw-body) var(--ts-body)/var(--tl-body) var(--ff-ui);color:var(--c-ink-secondary);margin:0}
+.hlmark{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.hlmark .tbtn,.g5ans .gh .tbtn{display:inline-flex;align-items:center;gap:4px;color:var(--c-ink-secondary)}
+.g5 .gk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;min-height:24px}
+.goalc{padding:16px 18px;cursor:pointer}
+.goalc .gtitle{font:400 18px/24px var(--ff-display);letter-spacing:-.2px;margin:0}
+.goalc .gnum{margin:8px 0 0;font-variant-numeric:tabular-nums}
+.goalc .whyrow{margin-top:12px}
+.goalc .why{font:var(--tw-body) var(--ts-body)/var(--tl-body) var(--ff-ui);color:var(--c-ink-primary);margin:4px 0 0}
+.goalc.compact .gtitle{font-size:16px;line-height:22px}
+.goalc.paused{opacity:1;background:var(--c-paper)}
+.goalc.paused .gtitle{color:var(--c-ink-secondary)}
+.g5bar{position:relative;overflow:visible}
+.g5bar .mk{position:absolute;top:-4px;width:2px;height:calc(100% + 8px);margin-left:-1px;background:var(--c-ink-primary);border-radius:1px}
+.bar.over i{background:var(--c-negative)}
+.metrics .mgrid{display:grid;gap:12px}
+.metrics .mv{font:600 22px/28px var(--ff-display);margin-top:4px;color:var(--c-ink-primary)}
+.metrics .m+.m{border-left:var(--st-hairline) solid var(--c-rule);padding-left:12px}
+.g5chart{display:block;width:100%;height:auto;margin-top:4px}
+.g5legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.g5legend span{display:inline-flex;align-items:center;gap:6px}
+.g5legend i{display:inline-block;width:12px;height:3px;border-radius:2px}
+.g5legend i.dash{background:none;border-top:1.5px dashed var(--c-ink-tertiary);height:0}
+.g5tx{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:var(--st-hairline) solid var(--c-rule);text-align:left}
+.g5tx:first-of-type{border-top:0}
+.g5tx .mid{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.g5tx .num{font:500 15px var(--ff-ui);font-variant-numeric:tabular-nums}
+.alert{display:flex;gap:12px;padding:14px 16px}
+.alert .aic{flex:none;margin-top:2px;color:var(--c-ink-secondary)}
+.alert.warn .aic{color:var(--c-negative)}
+.alert .abody{flex:1;min-width:0}
+.alert .abody .gk{margin-bottom:4px}
+.alert .at{font:500 15px/21px var(--ff-ui);margin:0;color:var(--c-ink-primary)}
+.alert.done .at{color:var(--c-ink-secondary)}
+.qcard .chips{margin-top:12px}
+.checklist ul{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:var(--st-hairline) solid var(--c-rule)}
+.checklist li:first-child{border-top:0}
+.checklist .box.on{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+.checklist .box.na{border-style:dashed}
+.checklist .strike{text-decoration:line-through;color:var(--c-ink-secondary)}
+.checklist .t-meta .fm{vertical-align:middle}
+.srcs .srow{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:var(--st-hairline) solid var(--c-rule)}
+.srcs .srow .mid{display:flex;flex-direction:column;gap:2px;min-width:0}
+.srcs .srow .src-ic{width:36px;height:36px}
+.g5-note{font:400 14px/1.4 var(--ff-ui);color:var(--c-ink-secondary);margin:0}
+.g5ans{display:block;margin:4px 0 6px}
+.g5ans .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.g5ans .gt{font:400 20px/26px var(--ff-display);letter-spacing:-.2px;margin:6px 0 2px}
+.g5ans .gs{font:400 14px/1.35 var(--ff-ui);color:var(--c-ink-secondary);margin:0 0 10px}
+.g5ans.pinned{padding:14px 16px;border:var(--st-hairline) solid var(--c-rule);border-radius:var(--r-card);background:var(--c-paper)}
+.g5ans .gfoot{margin-top:10px}
+pre.json{margin:0;padding:12px 14px;border-radius:14px;background:var(--c-field);border:var(--st-hairline) solid var(--c-rule);font:500 11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--c-ink-primary);white-space:pre-wrap;word-break:break-word;max-height:58vh;overflow:auto}
+pre.json .jk{color:var(--c-accent)}
+pre.json .js{color:var(--c-ink-secondary)}
+.g5chips{gap:8px}
+.g5chips .chip{white-space:normal;text-align:left;min-height:40px;padding:8px 14px;line-height:1.3}
+.pick.dis{opacity:1;color:var(--c-ink-secondary)}
+.pick.dis .box{border-color:var(--c-rule);color:var(--c-ink-tertiary)}
+.demo-scen{margin-top:6px}
+.setup .searchrow{display:flex;gap:8px;align-items:center}
+.setup .searchrow .input{flex:1}
+.sheet .searchrow{display:flex;gap:8px;align-items:center}
+.sheet .searchrow .input{flex:1}
 </style>
 <style>
 html,body{height:100%;background:var(--c-paper)}
@@ -370,9 +440,9 @@ html[data-theme=dark] .side a{color:#7ED3C1}
 .wt-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:12px}.wt-links a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.screen.push,.screen.pop,.screen.fade{animation:fade 120ms}.sheet{transition-duration:1ms!important}}
 </style></head><body>
-<aside class="side"><h1>Lumen prototype</h1><p>Tap through it like the real app. Open this link on your iPhone for the full-screen version; on a phone there is no frame. Tap <b>?</b> on any screen to see what it is for.</p><a href="design-system.html">Design system →</a><a href="storyboard.html">Storyboard →</a></aside>
+<aside class="side"><h1>Lumen prototype</h1><p>Tap through it like the real app. Open this link on your iPhone for the full-screen version; on a phone there is no frame. Tap <b>?</b> on any screen to see what it is for. Tap <b>On this device</b> on Home to switch demo scenarios.</p><a href="design-system.html">Design system →</a><a href="storyboard.html">Storyboard →</a><a href="v4-today.html">Previous version (v4) →</a></aside>
 <div id="app" class="phone lx" data-theme="light"></div>
-<script type="application/json" id="tokens">{"$schema":"lumen-tokens/1","meta":{"name":"Lumen design tokens (HTML source of truth)","version":"3.0.0-paper","spec":"/workspace/lumen-design/v3-paper.md + /workspace/lumen-design/tokens.json (Designer). Values here mirror Designer's v3 tokens; additions are marked in notes.","workingName":"Lumen is a codename only; rename before store submission.","material":"Flat paper. No gradients, blur, glass, translucency, grain or shadows. Only the modal scrim has alpha. Separation = 1dp rule + tonal step paper -> surface.","units":"Sizes in dp (Android) / pt (iOS); font sizes sp / pt; letterSpacing in sp / pt. CSS renders 1dp = 1px.","frame":{"width":390,"height":844},"codegen":"color.<theme>.<key> -> LumenColors.<key> (Compose ColorScheme-like data class, light+dark) / Color(\"Lumen<Key>\") assets for SwiftUI. Nested keys join camelCase (category.rent -> categoryRent). typography.<role> -> LumenType.<role> (TextStyle / Font). spacing|radius|stroke|size.<k> -> LumenDimens.<group><K>. Strings like \"{color.accent}\" are references; resolve at generation time."},"fontFamily":{"display":{"name":"Fraunces","weights":[400,600],"ios":"Bundle Fraunces; fallback Font.Design.serif (New York)"},"ui":{"name":"Outfit","weights":[400,500,600],"features":["tnum"],"ios":"Bundle Outfit"}},"typography":{"wordmark":{"family":"display","weight":600,"size":20,"lineHeight":24,"letterSpacing":0,"use":"Lumen"},"heroMoney":{"family":"display","weight":600,"size":44,"lineHeight":44,"letterSpacing":-1.0,"numeric":true,"use":"Net worth, detail amount; step to 36 before wrapping"},"screenTitle":{"family":"display","weight":400,"size":28,"lineHeight":34,"letterSpacing":-0.4,"use":"Greeting, Activity, Plan, Accounts, sheet titles"},"askTitle":{"family":"display","weight":400,"size":26,"lineHeight":32,"letterSpacing":-0.4,"use":"Ask"},"cardMoney":{"family":"display","weight":600,"size":24,"lineHeight":28,"letterSpacing":-0.4,"numeric":true,"use":"Account balances"},"headline":{"family":"display","weight":400,"size":20,"lineHeight":26,"letterSpacing":-0.2,"use":"Confirm titles, chart footnote. (Addition: not in Designer's list.)"},"section":{"family":"ui","weight":600,"size":11,"lineHeight":16,"letterSpacing":1.2,"case":"upper","color":"inkSecondary","use":"Section labels as small caps. Outfit has no smcp feature, so small caps = uppercase at 11 (cap height of 12pt small caps). Copy stays sentence case in source."},"title":{"family":"ui","weight":600,"size":16,"lineHeight":19,"letterSpacing":0,"use":"Payee, account name, button label"},"body":{"family":"ui","weight":400,"size":15,"lineHeight":20,"letterSpacing":0,"use":"Privacy line, chat body, sheet copy"},"numeric":{"family":"ui","weight":500,"size":15,"lineHeight":18,"letterSpacing":0,"numeric":true,"use":"Row amounts, budget $spent of $limit (tnum)"},"meta":{"family":"ui","weight":500,"size":12,"lineHeight":16,"letterSpacing":0.2,"color":"inkSecondary","use":"Eyebrows, dates, type labels, Category · Account"},"caption":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0.2,"use":"Tool caption above assistant bubbles"},"tab":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0,"selectedWeight":600,"use":"Tab labels"}},"color":{"light":{"paper":"#F3F0E8","surface":"#FBF9F4","field":"#E8E3D9","rule":"#8A8276","track":"#E4DED4","tabIndicator":"#E4DDD2","inkPrimary":"#1A1612","inkSecondary":"#5C534C","inkTertiary":"#746C64","disabled":"#9A9286","accent":"#1F6F68","onAccent":"#FFFFFF","positive":"#1C6B52","negative":"#8E342C","scrim":{"hex":"#1A1612","alpha":0.45},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#1C6B52"},"account":{"checking":"#2F7D57","savings":"#1F6F68","credit":"#C46B3A","cash":"#6E7C8A"}},"dark":{"paper":"#1C1916","surface":"#26221E","field":"#1A1714","rule":"#7A7167","track":"#3A342E","tabIndicator":"#3A342E","inkPrimary":"#F3EEE6","inkSecondary":"#C8BBA9","inkTertiary":"#A89F93","disabled":"#7A7167","accent":"#7ED3C1","onAccent":"#1A1612","positive":"#9BE0CB","negative":"#F0B2A6","scrim":{"hex":"#0C0B0A","alpha":0.62},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#9BE0CB"},"account":{"checking":"#2F7D57","savings":"#7ED3C1","credit":"#C46B3A","cash":"#6E7C8A"}},"notes":{"tints":"Category/account tints are pips and swatches only (Designer rule). Never text. All pass 3:1 as graphics on paper and surface in both themes, except dark savings #1F6F68 (2.9:1), so dark savings uses the accent #7ED3C1.","disabled":"Exempt from 4.5:1. Dark disabled #7A7167 is distinct from inkSecondary #C8BBA9."}},"spacing":{"xxs":2,"xs":4,"sm":8,"md":12,"lg":16,"xl":20,"xxl":24,"xxxl":32,"screen":20,"cardPad":20,"rowPad":14,"sectionBefore":24,"sectionAfter":10,"cardGap":10,"iconText":8,"chipGap":8,"bubbleGap":12},"radius":{"card":24,"row":20,"button":20,"buttonPressed":18,"field":16,"chip":20,"segment":20,"composer":28,"bubble":20,"sheetTop":20,"sheetBottom":0,"navBar":0,"iconButton":999},"stroke":{"hairline":1,"focus":2,"tabUnderline":2,"ring":12,"bar":6},"size":{"statusBar":47,"navRow":56,"tabBar":64,"tabUnderlineWidth":22,"iconButton":44,"icon":22,"button":48,"field":48,"composer":52,"chip":40,"segment":40,"rowMin":64,"pip":8,"swatch":8,"ring":96,"amountColumn":88,"accountCard":200,"sheetHandle":36,"homeIndicator":34},"elevation":{"all":0,"note":"No shadows. Overlap = rule stroke + surface step + scrim for modals."},"motion":{"press":{"scale":0.97,"radius":18,"spring":{"dampingRatio":0.6,"stiffness":500}},"tabIndicator":{"spring":{"dampingRatio":0.72,"stiffness":320},"cssEasing":"cubic-bezier(0.3, 1.25, 0.5, 1)","cssMs":320},"sheet":{"spring":{"dampingRatio":0.78,"stiffness":280},"cssEasing":"cubic-bezier(0.2, 0.85, 0.25, 1)","enterMs":300,"exitMs":220,"dismiss":"tap scrim, or drag down > 25% of height / fast flick"},"swipeDelete":{"revealWidth":88,"commitFraction":0.5},"bubble":{"rise":12,"ms":200},"reduceMotion":"crossfade only"},"components":{"navBar":{"height":"{size.tabBar}","container":"{color.paper}","topRule":"{stroke.hairline} {color.rule}","radius":0,"selected":"{color.inkPrimary} + weight 600 + {stroke.tabUnderline}x{size.tabUnderlineWidth} underline in {color.inkPrimary}","unselected":"{color.inkSecondary}","items":{"today":"Today","ledger":"ListAlt"},"note":"v4: two tabs, Today and Ledger. Accounts and Sources are pushed from Ledger."},"navRow":{"height":"{size.navRow}","back":"44 circle icon button, chevron, a11y 'Back'","title":"{typography.screenTitle}"},"sectionLabel":{"type":"{typography.section}","before":"{spacing.sectionBefore}","after":"{spacing.sectionAfter}","trailing":"text button in {color.accent}"},"card":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.card}","padding":"{spacing.cardPad}"},"row":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.row}","padding":"{spacing.rowPad}","gap":"{spacing.cardGap}"},"accountCard":{"width":"{size.accountCard}","snap":"start","peek":"30-40 of the third card","type":"pip + {typography.meta}","name":"{typography.title}","last4":"{typography.meta}","balance":"{typography.cardMoney}"},"transactionRow":{"pip":"{size.pip}","payee":"{typography.title}","meta":"{typography.meta}","amount":"{typography.numeric}","amountColumn":"{size.amountColumn}","income":"{color.positive} with +","expense":"{color.inkPrimary} figure, minus in {color.negative}","swipe":"left reveals Delete ({color.negative} label on {color.surface}), opens confirm"},"dateHeader":{"type":"{typography.section}","sticky":true,"padding":8,"trailing":"day total {typography.meta}"},"budgetRow":{"bar":"{stroke.bar}","track":"{color.track}","fill":"{color.accent}; over = {color.negative}","status":"chip: On track | Tight (>= 80%, includes at limit) | Over (> limit, {color.negative}) | Unused","sort":["over","tight","onTrack","unused"],"overflow":"Edit limit, Remove"},"recurringRow":{"overflow":"Edit, Skip once, Remove","meta":"Monthly · Next 15 Dec"},"segmented":{"height":"{size.segment}","container":"{color.surface}","border":"{color.rule}","radius":"{radius.segment}","indicator":"{color.tabIndicator}","selectedWeight":600},"monthPicker":{"container":"{color.surface}","border":"{color.rule}","radius":"{radius.chip}","disabledChevron":"{color.disabled}"},"chip":{"height":"{size.chip}","radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","selected":"{color.inkPrimary} fill, {color.paper} label"},"promptChip":{"layout":"2x2 grid, hug text, max 2 lines, gap {spacing.chipGap}","radius":"{radius.chip}"},"statusChip":{"height":32,"radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","dot":"{color.positive}","label":"{typography.meta}"},"buttonPrimary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.accent}","content":"{color.onAccent}"},"buttonSecondary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.inkPrimary}"},"buttonDestructive":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.negative}","note":"never filled red"},"buttonText":{"content":"{color.accent}","minTouch":"{size.iconButton}"},"iconButton":{"size":"{size.iconButton}","shape":"circle","container":"{color.surface}","border":"{color.rule}","icon":"{color.inkPrimary}"},"textField":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","focus":"{stroke.focus} {color.inkPrimary}","label":"{typography.meta}","error":"{color.negative} message under the field"},"search":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","placeholder":"Search payees or categories"},"sheet":{"container":"{color.surface}","radiusTop":"{radius.sheetTop}","flush":"left, right, bottom","topRule":"{stroke.hairline} {color.rule}","padding":20,"handle":"{size.sheetHandle}x4 {color.rule}","scrim":"{color.scrim}"},"bubbleUser":{"align":"trailing","maxWidth":"80%","container":"{color.accent}","content":"{color.onAccent}","radius":"{radius.bubble}"},"bubbleAssistant":{"align":"leading","maxWidth":"80%","container":"{color.surface}","border":"{color.rule}","radius":"{radius.bubble}","caption":"{typography.caption} in {color.accent}","streaming":"three-dot pulse"},"composer":{"height":"{size.composer}","radius":"{radius.composer}","container":"{color.surface}","border":"{color.rule}","placeholder":"Ask about your books","send":"inside trailing edge; {color.accent} with text, {color.disabled} empty"},"donutRing":{"size":"{size.ring}","stroke":"{stroke.ring}","track":"{color.track}","gapDegrees":2,"center":"16/600 numeric figure without cents + meta 'spent'","dominantNote":">= 60%: one footnote line","otherUnderPercent":5},"ai":{"fromModel":{"icon":"AutoAwesome","label":"from model","style":"caption, accent"},"calcNote":"Totals computed by the app from your ledger, not by the model.","composer":{"placeholder":"Ask, or fix something…","input":"text only","radius":"{radius.composer}"},"sources":["bank","email","file"],"noImageInput":"No camera, photos or image input anywhere. Data comes from bank connections, email e-statements, or uploaded PDF/CSV statements."}},"copy":{"trustLine":"Private · on this device","askStatus":"On this device · Preview","askPrivacy":"Questions stay on this device. Figures come from your ledger.","planSubtitle":"Set limits and see what’s due. All calculated on this device.","loading":"Opening your books…","upcomingEmpty":"No upcoming bills.","deleteConfirm":"Delete {payee}, {amount}?","banned":"Never use Apple’s trademarked glass material name in UI, store or marketing copy."}}</script>
+<script type="application/json" id="tokens">{"$schema":"lumen-tokens/1","meta":{"name":"Lumen design tokens (HTML source of truth)","version":"3.0.0-paper","spec":"/workspace/lumen-design/v3-paper.md + /workspace/lumen-design/tokens.json (Designer). Values here mirror Designer's v3 tokens; additions are marked in notes.","workingName":"Lumen is a codename only; rename before store submission.","material":"Flat paper. No gradients, blur, glass, translucency, grain or shadows. Only the modal scrim has alpha. Separation = 1dp rule + tonal step paper -> surface.","units":"Sizes in dp (Android) / pt (iOS); font sizes sp / pt; letterSpacing in sp / pt. CSS renders 1dp = 1px.","frame":{"width":390,"height":844},"codegen":"color.<theme>.<key> -> LumenColors.<key> (Compose ColorScheme-like data class, light+dark) / Color(\"Lumen<Key>\") assets for SwiftUI. Nested keys join camelCase (category.rent -> categoryRent). typography.<role> -> LumenType.<role> (TextStyle / Font). spacing|radius|stroke|size.<k> -> LumenDimens.<group><K>. Strings like \"{color.accent}\" are references; resolve at generation time."},"fontFamily":{"display":{"name":"Fraunces","weights":[400,600],"ios":"Bundle Fraunces; fallback Font.Design.serif (New York)"},"ui":{"name":"Outfit","weights":[400,500,600],"features":["tnum"],"ios":"Bundle Outfit"}},"typography":{"wordmark":{"family":"display","weight":600,"size":20,"lineHeight":24,"letterSpacing":0,"use":"Lumen"},"heroMoney":{"family":"display","weight":600,"size":44,"lineHeight":44,"letterSpacing":-1.0,"numeric":true,"use":"Net worth, detail amount; step to 36 before wrapping"},"screenTitle":{"family":"display","weight":400,"size":28,"lineHeight":34,"letterSpacing":-0.4,"use":"Greeting, Activity, Plan, Accounts, sheet titles"},"askTitle":{"family":"display","weight":400,"size":26,"lineHeight":32,"letterSpacing":-0.4,"use":"Ask"},"cardMoney":{"family":"display","weight":600,"size":24,"lineHeight":28,"letterSpacing":-0.4,"numeric":true,"use":"Account balances"},"headline":{"family":"display","weight":400,"size":20,"lineHeight":26,"letterSpacing":-0.2,"use":"Confirm titles, chart footnote. (Addition: not in Designer's list.)"},"section":{"family":"ui","weight":600,"size":11,"lineHeight":16,"letterSpacing":1.2,"case":"upper","color":"inkSecondary","use":"Section labels as small caps. Outfit has no smcp feature, so small caps = uppercase at 11 (cap height of 12pt small caps). Copy stays sentence case in source."},"title":{"family":"ui","weight":600,"size":16,"lineHeight":19,"letterSpacing":0,"use":"Payee, account name, button label"},"body":{"family":"ui","weight":400,"size":15,"lineHeight":20,"letterSpacing":0,"use":"Privacy line, chat body, sheet copy"},"numeric":{"family":"ui","weight":500,"size":15,"lineHeight":18,"letterSpacing":0,"numeric":true,"use":"Row amounts, budget $spent of $limit (tnum)"},"meta":{"family":"ui","weight":500,"size":12,"lineHeight":16,"letterSpacing":0.2,"color":"inkSecondary","use":"Eyebrows, dates, type labels, Category · Account"},"caption":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0.2,"use":"Tool caption above assistant bubbles"},"tab":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0,"selectedWeight":600,"use":"Tab labels"}},"color":{"light":{"paper":"#F3F0E8","surface":"#FBF9F4","field":"#E8E3D9","rule":"#8A8276","track":"#E4DED4","tabIndicator":"#E4DDD2","inkPrimary":"#1A1612","inkSecondary":"#5C534C","inkTertiary":"#746C64","disabled":"#9A9286","accent":"#1F6F68","onAccent":"#FFFFFF","positive":"#1C6B52","negative":"#8E342C","scrim":{"hex":"#1A1612","alpha":0.45},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#1C6B52"},"account":{"checking":"#2F7D57","savings":"#1F6F68","credit":"#C46B3A","cash":"#6E7C8A"}},"dark":{"paper":"#1C1916","surface":"#26221E","field":"#1A1714","rule":"#7A7167","track":"#3A342E","tabIndicator":"#3A342E","inkPrimary":"#F3EEE6","inkSecondary":"#C8BBA9","inkTertiary":"#A89F93","disabled":"#7A7167","accent":"#7ED3C1","onAccent":"#1A1612","positive":"#9BE0CB","negative":"#F0B2A6","scrim":{"hex":"#0C0B0A","alpha":0.62},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#9BE0CB"},"account":{"checking":"#2F7D57","savings":"#7ED3C1","credit":"#C46B3A","cash":"#6E7C8A"}},"notes":{"tints":"Category/account tints are pips and swatches only (Designer rule). Never text. All pass 3:1 as graphics on paper and surface in both themes, except dark savings #1F6F68 (2.9:1), so dark savings uses the accent #7ED3C1.","disabled":"Exempt from 4.5:1. Dark disabled #7A7167 is distinct from inkSecondary #C8BBA9."}},"spacing":{"xxs":2,"xs":4,"sm":8,"md":12,"lg":16,"xl":20,"xxl":24,"xxxl":32,"screen":20,"cardPad":20,"rowPad":14,"sectionBefore":24,"sectionAfter":10,"cardGap":10,"iconText":8,"chipGap":8,"bubbleGap":12},"radius":{"card":24,"row":20,"button":20,"buttonPressed":18,"field":16,"chip":20,"segment":20,"composer":28,"bubble":20,"sheetTop":20,"sheetBottom":0,"navBar":0,"iconButton":999},"stroke":{"hairline":1,"focus":2,"tabUnderline":2,"ring":12,"bar":6},"size":{"statusBar":47,"navRow":56,"tabBar":64,"tabUnderlineWidth":22,"iconButton":44,"icon":22,"button":48,"field":48,"composer":52,"chip":40,"segment":40,"rowMin":64,"pip":8,"swatch":8,"ring":96,"amountColumn":88,"accountCard":200,"sheetHandle":36,"homeIndicator":34},"elevation":{"all":0,"note":"No shadows. Overlap = rule stroke + surface step + scrim for modals."},"motion":{"press":{"scale":0.97,"radius":18,"spring":{"dampingRatio":0.6,"stiffness":500}},"tabIndicator":{"spring":{"dampingRatio":0.72,"stiffness":320},"cssEasing":"cubic-bezier(0.3, 1.25, 0.5, 1)","cssMs":320},"sheet":{"spring":{"dampingRatio":0.78,"stiffness":280},"cssEasing":"cubic-bezier(0.2, 0.85, 0.25, 1)","enterMs":300,"exitMs":220,"dismiss":"tap scrim, or drag down > 25% of height / fast flick"},"swipeDelete":{"revealWidth":88,"commitFraction":0.5},"bubble":{"rise":12,"ms":200},"reduceMotion":"crossfade only"},"components":{"navBar":{"height":"{size.tabBar}","container":"{color.paper}","topRule":"{stroke.hairline} {color.rule}","radius":0,"selected":"{color.inkPrimary} + weight 600 + {stroke.tabUnderline}x{size.tabUnderlineWidth} underline in {color.inkPrimary}","unselected":"{color.inkSecondary}","items":{"home":"Home","ledger":"ListAlt"},"note":"v5: two tabs, Home and Ledger. Goals is pushed from Home; Accounts and Sources from Ledger."},"navRow":{"height":"{size.navRow}","back":"44 circle icon button, chevron, a11y 'Back'","title":"{typography.screenTitle}"},"sectionLabel":{"type":"{typography.section}","before":"{spacing.sectionBefore}","after":"{spacing.sectionAfter}","trailing":"text button in {color.accent}"},"card":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.card}","padding":"{spacing.cardPad}"},"row":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.row}","padding":"{spacing.rowPad}","gap":"{spacing.cardGap}"},"accountCard":{"width":"{size.accountCard}","snap":"start","peek":"30-40 of the third card","type":"pip + {typography.meta}","name":"{typography.title}","last4":"{typography.meta}","balance":"{typography.cardMoney}"},"transactionRow":{"pip":"{size.pip}","payee":"{typography.title}","meta":"{typography.meta}","amount":"{typography.numeric}","amountColumn":"{size.amountColumn}","income":"{color.positive} with +","expense":"{color.inkPrimary} figure, minus in {color.negative}","swipe":"left reveals Delete ({color.negative} label on {color.surface}), opens confirm"},"dateHeader":{"type":"{typography.section}","sticky":true,"padding":8,"trailing":"day total {typography.meta}"},"budgetRow":{"bar":"{stroke.bar}","track":"{color.track}","fill":"{color.accent}; over = {color.negative}","status":"chip: On track | Tight (>= 80%, includes at limit) | Over (> limit, {color.negative}) | Unused","sort":["over","tight","onTrack","unused"],"overflow":"Edit limit, Remove"},"recurringRow":{"overflow":"Edit, Skip once, Remove","meta":"Monthly · Next 15 Dec"},"segmented":{"height":"{size.segment}","container":"{color.surface}","border":"{color.rule}","radius":"{radius.segment}","indicator":"{color.tabIndicator}","selectedWeight":600},"monthPicker":{"container":"{color.surface}","border":"{color.rule}","radius":"{radius.chip}","disabledChevron":"{color.disabled}"},"chip":{"height":"{size.chip}","radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","selected":"{color.inkPrimary} fill, {color.paper} label"},"promptChip":{"layout":"2x2 grid, hug text, max 2 lines, gap {spacing.chipGap}","radius":"{radius.chip}"},"statusChip":{"height":32,"radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","dot":"{color.positive}","label":"{typography.meta}"},"buttonPrimary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.accent}","content":"{color.onAccent}"},"buttonSecondary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.inkPrimary}"},"buttonDestructive":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.negative}","note":"never filled red"},"buttonText":{"content":"{color.accent}","minTouch":"{size.iconButton}"},"iconButton":{"size":"{size.iconButton}","shape":"circle","container":"{color.surface}","border":"{color.rule}","icon":"{color.inkPrimary}"},"textField":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","focus":"{stroke.focus} {color.inkPrimary}","label":"{typography.meta}","error":"{color.negative} message under the field"},"search":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","placeholder":"Search payees or categories"},"sheet":{"container":"{color.surface}","radiusTop":"{radius.sheetTop}","flush":"left, right, bottom","topRule":"{stroke.hairline} {color.rule}","padding":20,"handle":"{size.sheetHandle}x4 {color.rule}","scrim":"{color.scrim}"},"bubbleUser":{"align":"trailing","maxWidth":"80%","container":"{color.accent}","content":"{color.onAccent}","radius":"{radius.bubble}"},"bubbleAssistant":{"align":"leading","maxWidth":"80%","container":"{color.surface}","border":"{color.rule}","radius":"{radius.bubble}","caption":"{typography.caption} in {color.accent}","streaming":"three-dot pulse"},"composer":{"height":"{size.composer}","radius":"{radius.composer}","container":"{color.surface}","border":"{color.rule}","placeholder":"Ask about your books","send":"inside trailing edge; {color.accent} with text, {color.disabled} empty"},"donutRing":{"size":"{size.ring}","stroke":"{stroke.ring}","track":"{color.track}","gapDegrees":2,"center":"16/600 numeric figure without cents + meta 'spent'","dominantNote":">= 60%: one footnote line","otherUnderPercent":5},"ai":{"fromModel":{"icon":"AutoAwesome","label":"from model","style":"caption, accent"},"calcNote":"Totals computed by the app from your ledger, not by the model.","composer":{"placeholder":"Ask, or fix something…","input":"text only","radius":"{radius.composer}"},"sources":["bank","email","file"],"noImageInput":"No camera, photos or image input anywhere. Data comes from bank connections, email e-statements, or uploaded PDF/CSV statements."}},"copy":{"trustLine":"Private · on this device","askStatus":"On this device · Preview","askPrivacy":"Questions stay on this device. Figures come from your ledger.","planSubtitle":"Set limits and see what’s due. All calculated on this device.","loading":"Opening your books…","upcomingEmpty":"No upcoming bills.","deleteConfirm":"Delete {payee}, {amount}?","banned":"Never use Apple’s trademarked glass material name in UI, store or marketing copy."}}</script>
 <script>/* Lumen v3 paper — tokens -> CSS variables, seed data, components and screens.
    Shared by design-system.html, storyboard.html and prototype.html. No framework. */
 (function (G) {
@@ -493,7 +563,7 @@ const DOWL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
 L.dShort = s => { const d = dt(s); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
 L.dLong = s => { const d = dt(s); return `${DOWL[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-L.dHead = (s, today) => { const diff = (dt(today) - dt(s)) / 864e5; if (diff === 0) return 'Today'; if (diff === 1) return 'Yesterday'; const d = dt(s); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+L.dHead = (s, today) => { const diff = (dt(today) - dt(s)) / 864e5; const d = dt(s); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
 L.acct = (D, id) => D.accounts.find(a => a.id === id);
 L.derive = D => {
   D.accounts.forEach(a => { if (a.open !== undefined) a.bal = Math.round((a.open + D.txns.filter(t => t.acct === a.id).reduce((s, t) => s + t.amt, 0)) * 100) / 100; });
@@ -663,7 +733,7 @@ SH.addTxn = (S, D) => { const f = S.form || {}; const kind = f.kind || 0; const 
   : `${C.field('Amount', f.amount ? '$' + f.amount : '', { money: true, ph: '$0.00', focus: !f.err, error: f.err })}${C.field('Payee', f.payee || '', { ph: 'Who was it?' })}`}
   <div><span class="lbl t-meta" style="display:block;margin-bottom:6px">Account</span><div class="chips">${accts.map(a => C.chip(a.name, { pressed: (f.acct || 'chk') === a.id, act: 'formAcct', arg: a.id })).join('')}</div></div>
   <div><span class="lbl t-meta" style="display:block;margin-bottom:6px">Category</span><div class="chips">${cats.map(c => C.chip(`<span class="pip" style="background:${L.catTint(c)}"></span>${L.catName[c]}`, { pressed: sel === c, act: 'formCat', arg: c })).join('')}${kind ? '' : C.chip('More…', { act: 'noop' })}</div></div>
-  <div><span class="lbl t-meta" style="display:block;margin-bottom:6px">Date</span><div class="chips">${C.chip('Today', { pressed: true, act: 'noop' })}${C.chip('Yesterday', { act: 'noop' })}${C.chip('Pick a date', { act: 'noop' })}</div></div></div>
+  <div><span class="lbl t-meta" style="display:block;margin-bottom:6px">Date</span><div class="chips">${C.chip(L.dShort(D.today), { pressed: true, act: 'noop' })}${C.chip('Day before', { act: 'noop' })}${C.chip('Pick a date', { act: 'noop' })}</div></div></div>
   <div class="acts">${C.btn('Save transaction', 'primary', 'saveTxn', '', { block: true })}</div>`; };
 SH.editTxn = (S, D, id) => { const t = D.txns.find(x => x.id === id); return `<div class="sh-head"><h2 class="t-screenTitle">Edit transaction</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><div class="stack" style="gap:14px;margin-top:14px">${C.field('Amount', L.money(Math.abs(t.amt), { plain: true }), { money: true })}${C.field('Payee', esc(t.payee))}${C.field('Note', esc(t.note || ''), { ph: 'Add a note' })}</div><div class="acts">${C.btn('Save changes', 'primary', 'saved', 'Saved', { block: true })}</div>`; };
 SH.budgetMenu = (S, D, cat) => `<h2 class="t-headline">${L.catName[cat]} budget</h2><div class="menu" style="margin-top:14px"><button class="mi" ${A('sheet', 'editBudget:' + cat)}>${L.icon('edit')}Edit limit${L.icon('chevR', 'chev')}</button><button class="mi neg" ${A('saved', 'Budget removed')}>${L.icon('del')}Remove budget</button></div>`;
@@ -705,7 +775,7 @@ L.phone = (S, D) => `<div class="phone lx" data-theme="${S.theme}">${L.phoneInne
 const L = G.Lumen, C = L.C, A = L.A, esc = L.esc;
 L.CUR = '฿';
 Object.assign(L.icons, {
-  today: 'M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z',
+  cal: 'M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z',
   ledger: L.icons.activity,
   mail: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z',
   file: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
@@ -764,7 +834,7 @@ L.srcInfo = {
 };
 /* What each source brings in */
 L.importSource = (D, src) => {
-  D.sources[src] = { at: '18:40', when: 'Today' };
+  D.sources[src] = { at: '18:40', when: '' };
   if (src === 'email') { D.sources.email.found = ['KBank', 'SCB', 'KTC']; }
   if (src === 'file') { D.pending = D.txns.filter(t => t.acct === 'visa').map(t => t.id); }
 };
@@ -779,7 +849,6 @@ L.hasData = D => L.visibleAccts(D).size > 0;
 C.fromModel = (conf, label = 'from model') => `<span class="fm" title="Proposed by the on-device model">${L.icon('spark')}${label}${conf ? `<span class="conf">· ${Math.round(conf * 100)}% sure</span>` : ''}</span>`;
 C.calcNote = (t = 'Totals computed by the app from your ledger, not by the model.') => `<div class="calc">${L.icon('calc')}${t}</div>`;
 C.btnSm = (label, kind, act, arg, icon) => `<button class="btn sm ${kind}" ${act ? A(act, arg) : ''}>${icon ? L.icon(icon) : ''}${label}</button>`;
-C.navbar2 = active => `<nav class="navbar two" role="tablist">${[['today', 'Today'], ['ledger', 'Ledger']].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${active === k}" ${A('tab', k)}>${L.icon(k)}<span>${l}</span></button>`).join('')}</nav>`;
 C.modelChip = () => C.statusChip('On this device', 'model');
 C.composerAI = (S, { inside } = {}) => {
   const v = S.draft || '';
@@ -790,7 +859,7 @@ C.composerAI = (S, { inside } = {}) => {
 C.sourceCard = (D, src, { connect } = {}) => { const i = L.srcInfo[src]; const st = D.sources[src];
   return `<div class="card src-card"><span class="src-ic">${L.icon(i.icon)}</span><div class="t-title">${i.name}</div>
   <div class="t-meta">${st ? (src === 'email' ? `Found statements from ${st.found.join(', ')}` : i.sub) : i.how}</div>
-  <div class="st t-meta">${st ? `<span class="ok-pip"></span>Connected · last sync ${st.when.toLowerCase()} ${st.at}` : '<span class="ter">Not connected</span>'}</div>
+  <div class="st t-meta">${st ? `<span class="ok-pip"></span>Connected · synced ${st.when ? st.when + ', ' : ''}${st.at}` : '<span class="ter">Not connected</span>'}</div>
   <div class="acts-row">${st ? C.btnSm(st.syncing ? 'Syncing…' : 'Sync now', 'secondary', 'syncNow', src, 'sync') + C.textBtn('Disconnect', 'noop', '', 'sm') : C.btnSm(src === 'file' ? 'Upload statement' : 'Connect', 'primary', 'connect', src, src === 'file' ? 'file' : 'add')}</div></div>`; };
 
 /* ---------------- briefing (computed facts, model-written sentences) ---------------- */
@@ -848,7 +917,7 @@ ai.answers = {
     const H = V.history; const owed = visa && visa.bal < 0 ? -visa.bal : 0;
     const bills = V.recurring.filter(r => r.amt < 0 && r.next <= '2026-12-31'); const billSum = bills.reduce((a, r) => a - r.amt, 0);
     const usual = (H.dining + H.groceries + H.transport + H.shopping) * 27 / 31; const left = chk.bal - owed - billSum - usual; const after = left - 12000;
-    const rows = [[`${chk.name} today`, chk.bal, ''], owed ? ['KTC Visa statement', -owed, 'Due 20 Dec'] : null, ...bills.map(r => [r.payee, r.amt, `Due ${L.dShort(r.next)}`]), ['Usual spending, rest of December', -usual, `${H.months} average, 27 days`], ['Trip in January', -12000, 'Paid before payday']].filter(Boolean);
+    const rows = [[`${chk.name} now`, chk.bal, ''], owed ? ['KTC Visa statement', -owed, 'Due 20 Dec'] : null, ...bills.map(r => [r.payee, r.amt, `Due ${L.dShort(r.next)}`]), ['Usual spending, rest of December', -usual, `${H.months} average, 27 days`], ['Trip in January', -12000, 'Paid before payday']].filter(Boolean);
     const ok = after >= V.cushion;
     return { title: ok ? 'Yes, if you keep December normal' : 'Tight, but possible', sub: 'Projected from your ledger and recurring bills. SCB Savings is left out on purpose.',
       body: `<table class="gtable">${rows.map(([k, v, s]) => `<tr><td>${k}${s ? `<span class="sub">${s}</span>` : ''}</td><td class="num">${L.money(v, { sign: v < 0, plain: true, cents: false })}</td></tr>`).join('')}<tr class="sum"><td>Left on 31 Dec</td><td class="num">${mR(after)}</td></tr></table>
@@ -866,7 +935,7 @@ ai.answers = {
 };
 C.genCard = (id, V, { pinned, inThread = true, fallback } = {}) => { const a = ai.answers[id](V); const pinnable = ['spend', 'trip', 'subs', 'balance'].includes(id);
   return `<article class="card gen" data-gen="${id}"><div class="gh">${C.fromModel(null, fallback ? 'closest answer' : 'answer')}${pinned && !inThread ? `<span class="pinned-tag">${L.icon('pin')}Pinned</span>` : ''}</div><h3 class="gt">${a.title}</h3><p class="gs">${a.sub}</p>${a.body}
-  <div class="gfoot">${C.calcNote('Totals computed by the app, not the model.')}${pinnable ? (inThread ? (pinned ? `<span class="pinned-tag">${L.icon('pin')}On Today</span>` : C.btnSm('Pin to Today', 'secondary', 'pin', id, 'pin')) : C.textBtn('Unpin', 'unpin', id, 'sm')) : ''}</div></article>`; };
+  <div class="gfoot">${C.calcNote('Totals computed by the app, not the model.')}${pinnable ? (inThread ? (pinned ? `<span class="pinned-tag">${L.icon('pin')}On Home</span>` : C.btnSm('Pin to Home', 'secondary', 'pin', id, 'pin')) : C.textBtn('Unpin', 'unpin', id, 'sm')) : ''}</div></article>`; };
 C.fixCard = (f, V) => { const t = V.txns.find(x => x.id === f.txn) || f.t; if (!t) return '';
   const body = f.type === 'move' ? `<p class="qq">Move ${esc(t.payee)} ${m0(-t.amt)} (${L.dShort(t.date)}) to ${L.catName[f.cat]}?</p><p class="qd">From ${L.catName[f.from || t.cat]}. ${f.future ? `Future ${esc(t.payee)} charges will go to ${L.catName[f.cat]} too.` : ''}</p>`
     : `<p class="qq">Remove the second Netflix charge?</p><p class="qd">${m0(419)} on 4 Dec matches 2 Dec exactly. I’ll keep the first one.</p>`;
@@ -889,25 +958,17 @@ SC.onboarding = (S, D) => `<div class="onb"><header class="masthead"><div><div c
   ${C.sectionLabel('Bring in your money')}<div class="stack">${['bank', 'email', 'file'].map(s => C.sourceCard(D, s)).join('')}</div>
   <div class="calc" style="margin-top:16px">${L.icon('lock')}Statements are read and categorized on this device. Nothing is uploaded.</div>
   <div style="text-align:center;margin-top:10px">${C.textBtn('Try it with sample data', 'sample')}</div></div>`;
-SC.today = (S, D, V) => { const B = ai.briefing(S, V); const bs = S.brief || {}; const live = B.filter(b => bs[b.id] !== 'snooze'); const q = ai.queue(S, V); const open = live.filter(b => bs[b.id] !== 'approve').length;
-  const pins = (S.pins || []).map(id => C.genCard(id, V, { pinned: true, inThread: false })).join('');
-  return `<div class="today-head"><div><h1 class="t-screenTitle">Today</h1><div class="t-meta" style="margin-top:2px">Friday 4 December</div></div><div class="trail" style="display:flex;gap:6px;align-items:center">${C.helpBtn(S)}${C.modelChip()}</div></div>
-  <p class="lede">Good evening, ${D.user}. ${open ? `${['Nothing', 'One thing', 'Two things', 'Three things', 'Four things'][open]} for you today.` : 'You’re all caught up.'}</p><div style="margin-bottom:14px">${C.fromModel(null, 'written by the on-device model')}</div>
-  <div class="stack">${live.map(b => C.briefCard(b, bs[b.id])).join('')}
-  ${q.length ? `<button class="card brief" style="text-align:left;width:100%" ${A('sheet', 'queue')}><div class="bk"><span class="t-section">From your statements</span><span class="qcount">${q.length}</span></div><p class="bt">${['', 'One thing', 'Two things', 'Three things', 'Four things'][q.length] || q.length + ' things'} to check</p><p class="bd">${q.map(x => x.kind === 'batch' ? `${x.n} new transactions` : x.kind === 'cat' ? 'a category guess' : x.kind === 'rec' ? 'a new recurring charge' : 'a budget suggestion').join(', ')}.</p><div class="acts-row"><span class="btn sm primary">Review</span></div></button>` : `<div class="card brief"><p class="bt" style="color:var(--c-ink-secondary)">Nothing to check.</p><p class="bd">New statements land here first.</p></div>`}</div>
-  ${pins ? `${C.sectionLabel('Pinned')}<div class="stack">${pins}</div>` : ''}
-  <div style="margin-top:16px">${C.calcNote()}</div>`; };
 SC.ledger = (S, D, V) => { const seg = S.ledgerSeg || 0; const X = V.derived;
   const head = `${C.navrow('Ledger', { trail: C.helpBtn(S) + C.iconBtn('sync', 'Sources', 'go', 'sources') + C.iconBtn('bank', 'Accounts', 'go', 'accounts') })}<div style="margin-top:8px">${C.segmented3(['Transactions', 'Budgets', 'Recurring'], seg, 'lseg')}</div>`;
   if (seg === 1) return `${head}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="t-meta">${m0(X.spent)} of ${m0(X.limitTotal)} budgeted</span>${C.textBtn('Add budget', 'sheet', 'addBudget')}</div><div class="stack" style="margin-top:12px">${X.budgets.map(b => C.budgetRow(b, { overflow: true })).join('')}</div>`;
   if (seg === 2) { const now = V.recurring.filter(r => r.next.startsWith('2026-12')), later = V.recurring.filter(r => !r.next.startsWith('2026-12'));
-    return `${head}${C.sectionLabel('Due this month')}<div class="stack">${now.map(r => C.recRow(r, V)).join('') || `<div class="row t-body mut">${L.T.copy.upcomingEmpty}</div>`}</div>${C.sectionLabel('Then later')}<div class="stack">${later.map(r => C.recRow(r, V)).join('')}</div><p class="t-meta" style="margin:14px 2px 0">Recurring items are detected from your statements. New ones show up in Today to confirm.</p>`; }
+    return `${head}${C.sectionLabel('Due this month')}<div class="stack">${now.map(r => C.recRow(r, V)).join('') || `<div class="row t-body mut">${L.T.copy.upcomingEmpty}</div>`}</div>${C.sectionLabel('Then later')}<div class="stack">${later.map(r => C.recRow(r, V)).join('')}</div><p class="t-meta" style="margin:14px 2px 0">Recurring items are detected from your statements. New ones show up on Home to confirm.</p>`; }
   let tx = V.txns; const fa = S.filterAcct; if (fa) tx = tx.filter(t => t.acct === fa);
   if (S.query) { const qq = S.query.toLowerCase(); tx = tx.filter(t => t.payee.toLowerCase().includes(qq) || L.catName[t.cat].toLowerCase().includes(qq)); }
   const chips = `<div class="chips" style="margin-top:10px;flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none">${C.chip('All', { pressed: !fa, act: 'filter', arg: '' })}${V.accounts.map(a => C.chip(a.name, { pressed: fa === a.id, act: 'filter', arg: a.id })).join('')}</div>`;
   const list = tx.length ? C.dayGroups(tx, V, { open: S.swipeOpen }) : `<div class="card empty"><p class="t-headline">${S.query ? `Nothing matches ‘${esc(S.query)}’.` : 'No transactions yet.'}</p></div>`;
   return `${head}<div style="margin-top:12px">${S.proto ? `<div class="searchrow"><label class="input">${L.icon('search')}<input id="search-input" placeholder="Search payees or categories" value="${esc(S.query || '')}" autocomplete="off"></label></div>` : C.search(S.query).replace(/<button[\s\S]*<\/button>/, '')}</div>${chips}<div id="act-list" style="margin-top:6px">${list}</div>`; };
-SC.accounts = (S, D, V) => `${C.navrow('Accounts', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 14px">Balances live here and in answers, not on Today.</p>
+SC.accounts = (S, D, V) => `${C.navrow('Accounts', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 14px">Balances live here and in answers.</p>
   <div class="stack">${V.accounts.map(a => C.accountCard(a, { full: true, act: 'acctFilter' })).join('')}</div><p class="t-meta" style="margin:14px 2px 0">Net worth ${m0(V.derived.net)} across ${V.accounts.length} accounts. ${C.calcNote().replace('<div class="calc">', '<span class="calc" style="display:inline-flex">').replace('</div>', '</span>')}</p>`;
 SC.sources = (S, D) => { const on = ['bank', 'email', 'file'].filter(s => D.sources[s]), off = ['bank', 'email', 'file'].filter(s => !D.sources[s]);
   return `${C.navrow('Sources', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 0">Where your transactions come from. Everything is read-only and parsed on this device.</p>
@@ -957,7 +1018,7 @@ ai.phoneInner = (S, D) => {
   const dock = tabbed ? C.composerAI(S) : '';
   const tab = r === 'accounts' || r === 'sources' ? 'ledger' : r;
   const pad = tabbed ? ` style="padding-bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + ${S.showSuggest ? 120 : 84}px)"` : ' class-pad="1"';
-  return `${C.statusbar(D.time)}<main class="screen${tabbed ? '' : ' no-tabs'}" data-route="${r}"${pad}>${html}</main>${dock}${tabbed ? C.navbar2(tab) : ''}${S.toast ? `<div class="toast" role="status"${tabbed ? '' : ' style="bottom:24px"'}><span>${S.toast}</span>${S.undo ? C.textBtn('Undo', 'undoToast') : ''}</div>` : ''}${sheet}<div class="homebar"></div>`;
+  return `${C.statusbar(D.time)}<main class="screen${tabbed ? '' : ' no-tabs'}" data-route="${r}"${pad}>${html}</main>${dock}''${S.toast ? `<div class="toast" role="status"${tabbed ? '' : ' style="bottom:24px"'}><span>${S.toast}</span>${S.undo ? C.textBtn('Undo', 'undoToast') : ''}</div>` : ''}${sheet}<div class="homebar"></div>`;
 };
 ai.phone = (S, D) => `<div class="phone lx" data-theme="${S.theme}">${ai.phoneInner(S, D)}</div>`;
 
@@ -973,83 +1034,530 @@ ai.respond = (S, D, q) => { const V = L.view(D); const m = ai.match(q);
   return { k: 'answer', id: m.id, fallback: m.fallback }; };
 })(window);
 </script>
+<script>/* Lumen v5 — Home is the current state of your money, organized around the goals you give the accountant.
+   Generative UI: the on-device model never draws screens. It emits a JSON layout using a fixed component
+   vocabulary (render tools). This renderer draws it and fills every number from app-computed queries.
+   Data still comes in only from a bank connection, email e-statements or an uploaded PDF/CSV statement. */
+(function (G) {
+'use strict';
+const L = G.Lumen, C = L.C, A = L.A, esc = L.esc, ai = L.ai;
+const g = L.gen = {};
+const m0 = n => L.money(n, { plain: true, cents: 'auto' }), mR = n => L.money(Math.round(n), { plain: true, cents: false });
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const dt = s => new Date(s + 'T00:00:00Z');
+const dLong = s => { const d = dt(s); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+const days = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
+const dom = V => +V.today.slice(8, 10), DIM = 31;
+const ymName = ym => MONL[+ym.slice(5, 7) - 1];
+const inDays = n => n === 0 ? 'now' : n === 1 ? 'tomorrow' : `in ${n} days`;
+g.dLong = dLong;
+Object.assign(L.icons, {
+  flag: 'M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z',
+  warn: 'M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z',
+  info: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z',
+  checklist: 'M14 10H2v2h12v-2zm0-4H2v2h12V6zM2 16h8v-2H2v2zm19.5-4.5L23 13l-6.99 7-4.51-4.5L13 14l3.01 3 5.49-5.5z',
+  code: 'M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z',
+  pause: 'M6 19h4V5H6v14zm8-14v14h4V5h-4z', play: 'M8 5v14l11-7z'
+});
+L.dHead = s => dLong(s);
+
+/* ---------------- goals: the user's own words, structured by the model, tracked by the app ---------------- */
+g.GOALS = {
+  japan: { id: 'japan', kind: 'save', text: 'Save ฿60,000 for Japan by April', name: 'Japan', target: 60000, start: '2026-09', by: '2027-04', base: 22500 },
+  dining: { id: 'dining', kind: 'cap', text: 'Keep dining under ฿8,000/month', cat: 'dining', cap: 8000 },
+  ktc: { id: 'ktc', kind: 'payfull', text: 'Pay KTC in full every month', acct: 'visa', due: '2026-12-20' },
+  bills: { id: 'bills', kind: 'bills', text: 'Tell me before any bill over ฿2,000', over: 2000, within: 14 },
+  tax: { id: 'tax', kind: 'tax', text: 'Get my tax deductions ready for March', by: '2027-03', items: [
+    { id: 'sso', t: 'Social security contributions', d: 'Found on your Northwind salary statements', auto: true, done: true },
+    { id: 'ssf', t: 'SSF or RMF purchase certificates', d: 'None found in your statements yet' },
+    { id: 'ins', t: 'Life or health insurance premium certificate', d: 'Ask your insurer for the 2026 certificate (PDF)' },
+    { id: 'don', t: 'Donations', d: 'Check they show in e-Donation; nothing to upload' },
+    { id: 'pvd', t: 'Provident fund statement', d: 'From Northwind HR, usually in January' }] }
+};
+g.SUGGEST = ['japan', 'dining', 'ktc', 'bills', 'tax'];
+g.KIND = { save: 'Saving', cap: 'Spending cap', payfull: 'Card', bills: 'Bills', tax: 'Tax', custom: 'Watching' };
+g.newGoal = id => JSON.parse(JSON.stringify(Object.assign({ status: 'active' }, g.GOALS[id])));
+g.active = S => (S.goals || []).filter(x => x.status !== 'paused');
+const MONTHS = { jan: '2027-01', feb: '2027-02', mar: '2027-03', apr: '2027-04', may: '2027-05', jun: '2027-06', jul: '2027-07', aug: '2027-08', sep: '2027-09', oct: '2027-10', nov: '2027-11', dec: '2027-12' };
+const num = s => { s = String(s).replace(/[฿,\s]/g, '').toLowerCase(); let k = 1; if (s.endsWith('k')) { k = 1000; s = s.slice(0, -1); } return Math.round(parseFloat(s) * k); };
+const capWord = s => s.replace(/\b\w/g, c => c.toUpperCase());
+g.parseGoal = text => { const s = text.trim().replace(/[.!]+$/, ''); const lo = s.toLowerCase(); let m;
+  if ((m = lo.match(/save\s+฿?\s*([\d,.]+k?)\s+(?:for|towards?)\s+(?:a\s+|an\s+|my\s+|the\s+)?(.+?)\s+by\s+([a-z]+)/))) {
+    const name = capWord(m[2]); if (/japan/.test(m[2])) return Object.assign(g.newGoal('japan'), { text: s, target: num(m[1]), by: MONTHS[m[3].slice(0, 3)] || '2027-04' });
+    return { id: 'save-' + m[2].replace(/\W+/g, '-'), kind: 'save', status: 'active', text: s, name, target: num(m[1]), start: '2026-12', by: MONTHS[m[3].slice(0, 3)] || '2027-06', base: 0 }; }
+  if ((m = lo.match(/(?:keep|cap|limit)\s+(?:my\s+)?(\w+)(?:\s+spending)?\s+(?:under|below|to|at)\s+฿?\s*([\d,.]+k?)/))) { const cat = ai.catFrom(m[1]);
+    if (cat) return Object.assign(cat === 'dining' ? g.newGoal('dining') : { id: 'cap-' + cat, kind: 'cap', status: 'active', cat }, { text: s, cap: num(m[2]) }); }
+  if ((m = lo.match(/bills?\s+(?:over|above|bigger than|more than)\s+฿?\s*([\d,.]+k?)/))) return Object.assign(g.newGoal('bills'), { text: s, over: num(m[1]) });
+  if (/pay\s+(?:off\s+)?(?:my\s+)?(?:ktc|credit card|card).*full/.test(lo)) return Object.assign(g.newGoal('ktc'), { text: s });
+  if (/tax/.test(lo)) return Object.assign(g.newGoal('tax'), { text: s });
+  return null; };
+
+/* ---------------- scenarios (demo switch): same app, different state, so the model composes Home differently ---------------- */
+g.SCEN = { import: ['Just imported statement', 'Fri 4 Dec. KTC statement read, two odd charges, rent due Monday.'], mid: ['Mid-month on track', 'Tue 15 Dec. Rent paid, Japan transfer made, dining at a calm pace.'], over: ['Overspending dining', 'Tue 15 Dec. Four big dinners out, no Japan transfer yet.'] };
+g.FILES = [{ f: 'KTC_Statement_Dec2026.pdf', acct: 'visa', d: 'PDF · 212 KB · Downloads', label: 'KTC Visa · Dec 2026 statement' }, { f: 'SCB_Savings_Nov2026.csv', acct: 'sav', d: 'CSV · 8 KB · Files', label: 'SCB Savings · Nov 2026 statement' }, { f: 'KBank_Nov2026.pdf', acct: 'chk', d: 'PDF · 340 KB · Downloads', label: 'KBank Everyday · Nov 2026 statement' }];
+L.visibleAccts = D => { const s = D.sources; const ids = new Set();
+  if (s.bank) ids.add('chk'); if (s.file) (s.file.accts || ['visa']).forEach(x => ids.add(x)); if (s.email) (s.email.accts || ['chk', 'sav', 'visa']).forEach(x => ids.add(x)); return ids; };
+g.haveFrom = (D, acct) => { const s = D.sources; if (s.email && (s.email.accts || []).includes(acct)) return 'email'; if (s.file && (s.file.accts || []).includes(acct)) return 'an earlier upload'; if (s.bank && acct === 'chk') return 'your bank connection'; return null; };
+g.importFile = (D, acct) => { const F = g.FILES.find(x => x.acct === acct); const s = D.sources.file || (D.sources.file = { at: '18:40', when: '', accts: [], files: [] });
+  s.accts.push(acct); s.files.push(F.f); if (acct === 'visa' && (!D.scen || D.scen === 'import')) D.pending = D.txns.filter(t => t.acct === 'visa').map(t => t.id); };
+g.applySrc = (D, e) => { if (e.type === 'bank') L.importSource(D, 'bank');
+  if (e.type === 'email') { L.importSource(D, 'email'); D.sources.email.accts = e.accts.slice(); }
+  if (e.type === 'file') g.importFile(D, e.acct); };
+g.applyScenario = (D, key) => { D.scen = key; if (key === 'import') return D;
+  D.today = '2026-12-15'; D.time = '18:20'; D.pending = [];
+  D.txns = D.txns.filter(t => t.id !== 't11'); const ais = D.txns.find(t => t.id === 't12'); ais.ok = true; ais.note = 'AIS confirmed: install fee, one-off';
+  const add = (id, date, payee, cat, acct, amt, x = {}) => D.txns.push(Object.assign({ id, date, payee, cat, acct, amt, note: '' }, x));
+  add('s1', '2026-12-07', 'The Base Condo', 'rent', 'chk', -18500); add('s2', '2026-12-09', 'Gourmet Market', 'groceries', 'chk', -1460); add('s3', '2026-12-10', 'BTS Rabbit top-up', 'transport', 'chk', -500);
+  add('s4', '2026-12-11', 'Grab', 'transport', 'visa', -142); add('s5', '2026-12-12', 'Uniqlo CentralWorld', 'shopping', 'visa', -1290); add('s6', '2026-12-15', 'True Move H', 'utilities', 'chk', -399);
+  if (key === 'mid') { add('s10', '2026-12-05', 'To SCB Savings · Japan', 'transfers', 'chk', -7500); add('s11', '2026-12-05', 'From KBank · Japan', 'transfers', 'sav', 7500, { goal: 'japan' });
+    add('s20', '2026-12-06', 'Somtam Nua', 'dining', 'chk', -320); add('s21', '2026-12-08', 'Café Amazon', 'dining', 'chk', -75); add('s22', '2026-12-10', 'Krua Baan', 'dining', 'chk', -860);
+    add('s23', '2026-12-12', 'Starbucks Siam Paragon', 'dining', 'visa', -165); add('s24', '2026-12-13', 'Sushi Masa', 'dining', 'visa', -1180); add('s25', '2026-12-14', 'Café Amazon', 'dining', 'chk', -75); }
+  else { add('s20', '2026-12-06', 'Somtam Nua', 'dining', 'chk', -320); add('s21', '2026-12-06', 'Charcoal Room', 'dining', 'visa', -2400); add('s22', '2026-12-10', 'Krua Baan', 'dining', 'chk', -860);
+    add('s23', '2026-12-12', 'Sushi Masa', 'dining', 'visa', -1180); add('s24', '2026-12-12', 'Starbucks Siam Paragon', 'dining', 'visa', -165); add('s25', '2026-12-13', 'Skyline Rooftop', 'dining', 'visa', -1200); add('s26', '2026-12-14', 'Grab Food', 'dining', 'visa', -410, { auto: 0.88 }); }
+  D.recurring.forEach(r => { if (r.id === 'r1') r.next = '2027-01-07'; if (r.id === 'r6') r.next = '2027-01-15'; });
+  D.syncExtra = Object.assign({}, D.syncExtra, { date: D.today });
+  return D; };
+g.build = S => { const D = L.seed(); D.scen = S.scen || 'import'; (S.srcLog || []).forEach(e => g.applySrc(D, e)); g.applyScenario(D, D.scen); return D; };
+const q0 = ai.queue; ai.queue = (S, V) => { const q = q0(S, V); if (V.scen === 'mid') return []; if (V.scen === 'over') return q.filter(x => x.id === 'grab'); return q; };
+
+/* ---------------- app-computed numbers: the model references these ids, never writes the values ---------------- */
+const spendTx = V => V.txns.filter(t => t.amt < 0 && t.cat !== 'transfers');
+const BAD = ['behind', 'hot', 'over', 'short'];
+g.upcoming = (V, over = 2000, within = 14) => { const out = V.recurring.filter(r => r.amt < -over && days(V.today, r.next) >= 0 && days(V.today, r.next) <= within).map(r => ({ payee: r.payee, amt: -r.amt, date: r.next }));
+  const visa = V.accounts.find(a => a.id === 'visa'); const due = '2026-12-20'; if (visa && -visa.bal > over && days(V.today, due) >= 0 && days(V.today, due) <= within) out.push({ payee: 'KTC Visa payment', amt: -visa.bal, date: due });
+  return out.sort((a, b) => a.date.localeCompare(b.date)); };
+g.stats = (gl, V, S) => { const d = dom(V); const has = id => V.accounts.some(a => a.id === id);
+  if (gl.kind === 'save') { if (!has('sav')) return { verdict: 'needs', word: 'Needs savings', line: 'Connect email or upload an SCB Savings statement.', needs: 'email' };
+    const mi = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + m - 1; };
+    const total = mi(gl.by) - mi(gl.start) + 1, el = Math.max(0, mi(V.today.slice(0, 7)) - mi(gl.start)), per = gl.target / total;
+    const thisMonth = V.txns.filter(t => t.goal === gl.id && t.amt > 0).reduce((a, t) => a + t.amt, 0); const saved = gl.base + thisMonth;
+    const expected = per * (el + d / DIM), left = Math.max(1, total - el), need = Math.max(0, (gl.target - saved) / left), gap = expected - saved;
+    const verdict = gap > 250 ? 'behind' : gap < -250 ? 'ahead' : 'on';
+    return { saved, target: gl.target, pct: saved / gl.target, mark: expected / gl.target, per, need, gap: Math.abs(gap), thisMonth, by: ymName(gl.by), monthsLeft: left, verdict, word: { behind: 'Behind', ahead: 'Ahead', on: 'On track' }[verdict], line: `${mR(saved)} of ${mR(gl.target)} · ${mR(need)} a month to ${ymName(gl.by)}`, start: gl.start, total, el }; }
+  if (gl.kind === 'cap') { const tx = V.txns.filter(t => t.cat === gl.cat && t.amt < 0); const ex = S.oneoff || [];
+    const spent = tx.reduce((a, t) => a - t.amt, 0), oneoffs = tx.filter(t => ex.includes(t.id)).reduce((a, t) => a - t.amt, 0);
+    const projected = (spent - oneoffs) / d * DIM + oneoffs, pace = gl.cap * d / DIM, left = Math.max(0, gl.cap - spent), perDay = left / Math.max(1, DIM - d);
+    const verdict = spent > gl.cap ? 'over' : projected > gl.cap * 1.02 ? 'hot' : 'on';
+    return { spent, cap: gl.cap, projected, pace, left, perDay, over: Math.max(0, spent - gl.cap), pct: spent / gl.cap, mark: pace / gl.cap, verdict, word: { over: 'Over', hot: 'Over pace', on: 'On track' }[verdict], line: `${mR(spent)} of ${mR(gl.cap)} · on pace for ${mR(projected)}`, cat: L.catName[gl.cat] }; }
+  if (gl.kind === 'payfull') { const visa = V.accounts.find(a => a.id === 'visa'); if (!visa) return { verdict: 'needs', word: 'Needs KTC', line: 'Upload a KTC statement so I can see the balance.', needs: 'file' };
+    const chk = V.accounts.find(a => a.id === 'chk'); const owed = Math.max(0, -visa.bal);
+    const before = V.recurring.filter(r => r.acct === 'chk' && r.amt < 0 && r.next >= V.today && r.next <= gl.due).reduce((a, r) => a - r.amt, 0);
+    const cover = chk ? chk.bal - before : 0, dup = ai.offCharges(V).some(o => o.id === 'dup');
+    const verdict = owed === 0 ? 'paid' : !chk ? 'unknown' : cover >= owed ? 'covered' : 'short';
+    return { owed, due: dLong(gl.due), dueIn: inDays(days(V.today, gl.due)), cover, before, dup, shortBy: Math.max(0, owed - cover), pct: verdict === 'short' ? Math.max(0, cover / owed) : 1, verdict, word: { paid: 'Nothing owed', covered: 'Covered', short: 'Short', unknown: 'Needs KBank' }[verdict], line: owed ? `${m0(owed)} due ${dLong(gl.due)} · ${verdict === 'covered' ? 'KBank covers it' : verdict === 'short' ? `KBank is ${mR(owed - cover)} short` : 'connect KBank to check'}` : 'Nothing owed right now' }; }
+  if (gl.kind === 'bills') { const up = g.upcoming(V, gl.over, gl.within);
+    return { list: up, n: up.length, over: gl.over, verdict: up.length ? 'soon' : 'quiet', word: up.length ? `${up.length} coming` : 'Quiet', line: up.length ? up.map(u => `${u.payee} ${mR(u.amt)} · ${dLong(u.date)}`).join('<br>') : `Nothing over ${mR(gl.over)} in the next ${gl.within} days` }; }
+  if (gl.kind === 'tax') { const it = gl.items; const done = it.filter(i => i.done || i.na).length;
+    return { done, total: it.length, left: it.length - done, pct: done / it.length, verdict: done === it.length ? 'ready' : 'open', word: `${done} of ${it.length} ready`, line: `${it.length - done} to collect before March` }; }
+  return { verdict: 'watch', word: 'Watching', line: 'I’ll bring it up when something relates.' }; };
+const subsRows = V => { const subs = V.recurring.filter(r => r.amt < 0 && (r.cat === 'subscriptions' || r.cat === 'utilities')).map(r => ({ ...r }));
+  if (V.accounts.some(a => a.id === 'visa') && !subs.find(r => r.payee === 'Spotify')) subs.push({ payee: 'Spotify', amt: -149, cadence: 'Monthly', next: '2027-01-03', acct: 'visa', guess: true }); return subs; };
+const tripCalc = V => { const chk = L.acct(V, 'chk'); if (!chk) return null; const visa = V.accounts.find(a => a.id === 'visa'); const H = V.history; const owed = visa && visa.bal < 0 ? -visa.bal : 0;
+  const bills = V.recurring.filter(r => r.amt < 0 && r.acct === 'chk' && r.next >= V.today && r.next <= '2026-12-31'); const billSum = bills.reduce((a, r) => a - r.amt, 0);
+  const rest = DIM - dom(V); const usual = (H.dining + H.groceries + H.transport + H.shopping) * rest / DIM; const after = chk.bal - owed - billSum - usual - 12000;
+  return { chk, owed, bills, usual, rest, after, ok: after >= V.cushion }; };
+g.Q = (id, V, S) => { const p = id.split('.');
+  if (p[0] === 'goal') { const gl = (S.goals || []).find(x => x.id === p[1]); if (!gl) return null; const v = g.stats(gl, V, S)[p[2]]; if (v == null) return null;
+    return typeof v === 'number' ? (p[2] === 'pct' ? Math.round(v * 100) + '%' : ['monthsLeft', 'n', 'done', 'total', 'left'].includes(p[2]) && gl.kind !== 'cap' ? String(v) : mR(v)) : String(v); }
+  const act = g.active(S); const bt = (act.find(x => x.kind === 'bills') || {}).over || 2000; const up = g.upcoming(V, bt, 14); const nb = up[0];
+  const dining = V.txns.filter(t => t.cat === 'dining' && t.amt < 0).sort((a, b) => a.amt - b.amt)[0];
+  const tc = tripCalc(V); const subs = subsRows(V); const mo = subs.reduce((a, r) => a - r.amt, 0);
+  const T = {
+    spent_mtd: () => mR(spendTx(V).reduce((a, t) => a - t.amt, 0)), date: () => dLong(V.today), net: () => m0(V.derived.net), 'acct.count': () => String(V.accounts.length),
+    'chk.bal': () => { const c = L.acct(V, 'chk'); return c ? m0(c.bal) : null; },
+    'bill.next.payee': () => nb && nb.payee, 'bill.next.amt': () => nb && mR(nb.amt), 'bill.next.day': () => nb && dLong(nb.date), 'bill.next.in': () => nb && inDays(days(V.today, nb.date)),
+    'queue.count': () => String(ai.queue(S, V).length), 'goals.count': () => String(act.length),
+    'goals.ontrack': () => String(act.filter(gl => { const v = g.stats(gl, V, S).verdict; return !BAD.includes(v) && v !== 'needs'; }).length),
+    'subs.count': () => String(subs.length), 'subs.monthly': () => m0(mo), 'subs.yearly': () => m0(mo * 12),
+    'trip.left': () => tc && mR(tc.after), 'trip.cushion': () => mR(V.cushion), 'dup.amt': () => m0(419), 'ais.amt': () => m0(1198), 'ais.usual': () => m0(599),
+    'big.dining.payee': () => dining && dining.payee, 'big.dining.amt': () => dining && mR(-dining.amt), 'big.dining.day': () => dining && dLong(dining.date)
+  };
+  return T[id] ? T[id]() : null; };
+g.fill = (text, V, S, { bold = true } = {}) => esc(text || '').replace(/\{([a-zA-Z0-9_.\-]+)\}/g, (_, id) => { const v = g.Q(id, V, S); return `<span class="num${bold ? ' qv' : ''}" data-q="${id}">${v == null ? '—' : v}</span>`; });
+
+/* ---------------- the component vocabulary (render tools) ---------------- */
+const R = g.render = {};
+g.CATALOG = [
+  ['headline', 'Model-written headline for Home or an answer. Numbers only as {query ids}.', { type: 'headline', text: 'Dining is running hot: on pace for {goal.dining.projected}.', sub: 'Everything else is on track.' }],
+  ['note', 'A short model-written sentence.', { type: 'note', text: 'Transfers to savings aren’t counted as spending.' }],
+  ['goal', 'Progress toward one of the user’s goals. The app computes progress and the verdict; the model adds why.', { type: 'goal', goal: 'dining', why: 'Keep to {goal.dining.perDay} a day to land on {goal.dining.cap}.', actions: [{ do: 'open', arg: 'goal:dining', label: 'Details' }] }],
+  ['metrics', 'One to three numbers. The model picks query ids and labels; the app supplies the values.', { type: 'metrics', items: [{ q: 'spent_mtd', label: 'Spent so far' }, { q: 'goal.dining.left', label: 'Dining left' }] }],
+  ['chart', 'Charts from a query: spend_by_cat (bars), cap_trend (line vs pace), save_by_month (columns vs plan).', { type: 'chart', q: 'cap_trend', goal: 'dining', title: 'Dining this month' }],
+  ['table', 'Comparison table from a query: trip, subs, balances, upcoming, goals, off.', { type: 'table', q: 'trip', title: 'Through 31 December' }],
+  ['txns', 'A short transaction list from a ledger filter.', { type: 'txns', filter: { cat: 'dining' }, sort: 'amount', limit: 4, title: 'Biggest dining' }],
+  ['action', 'Something that needs the user. Verbs: approve, snooze (until tomorrow), why, fix, review, open, connect, ask.', { type: 'action', id: 'dplan', kick: 'Suggestion', title: 'Keep dining to {goal.dining.perDay} a day?', body: 'That lands you on {goal.dining.cap}.', actions: [{ do: 'approve', label: 'Do it' }, { do: 'snooze' }, { do: 'why' }], done: 'I’ll nudge you when a day goes over.' }],
+  ['question', 'The model asks the user to clarify, with choices.', { type: 'question', id: 'oneoff', text: 'Was {big.dining.payee} ({big.dining.amt}) a one-off?', choices: [{ label: 'One-off', value: 'yes' }, { label: 'No, normal', value: 'no' }] }],
+  ['alert', 'A heads-up, info or warn.', { type: 'alert', id: 'bill', level: 'warn', text: '{bill.next.payee} {bill.next.amt} goes out {bill.next.day}.', actions: [{ do: 'approve', label: 'Got it' }, { do: 'snooze' }] }],
+  ['checklist', 'Steps for a task goal such as tax prep. The app tracks what is done.', { type: 'checklist', goal: 'tax', title: 'Tax deductions for 2026' }],
+  ['review', 'Entry to the review queue from imported statements.', { type: 'review', text: '{queue.count} things from your statements to check.' }],
+  ['sources', 'Source status: what is connected and when it last synced.', { type: 'sources', text: 'Statements are read on this device.' }],
+  ['proposal', 'A change the model wants to make (add, pause or remove a goal; recategorize). Nothing happens until Confirm.', { type: 'proposal', key: 'p1', op: 'addGoal', goal: { kind: 'tax', text: 'Get my tax deductions ready for March' } }]
+];
+const verdictChip = st => `<span class="status ${BAD.includes(st.verdict) ? 'over' : ['needs', 'quiet', 'watch'].includes(st.verdict) ? 'unused' : st.verdict === 'soon' || st.verdict === 'open' ? 'tight' : ''}">${st.word}</span>`;
+const VERBS = { approve: (a, id) => ['act', id + ':approve'], snooze: (a, id) => ['act', id + ':snooze'], why: (a, id) => ['why', a.arg || id], fix: () => ['sheet', 'fix'], review: () => ['sheet', 'queue'], open: a => a.arg.startsWith('goal:') ? ['openGoal', a.arg.slice(5)] : ['go', a.arg], connect: a => ['connect', a.arg], ask: a => ['askAI', a.arg] };
+g.actBtn = (a, id, i) => { const [act, arg] = (VERBS[a.do] || (() => ['noop']))(a, id); const label = a.label || { snooze: 'Snooze', why: 'Ask why', fix: 'Fix', review: 'Review', approve: 'OK' }[a.do] || 'Open';
+  return a.do === 'why' ? C.textBtn(label, act, arg, 'sm') : C.btnSm(label, a.style || (i === 0 ? 'primary' : 'secondary'), act, arg, a.do === 'snooze' ? null : a.icon); };
+const acts = (b, id) => (b.actions || []).length ? `<div class="acts-row">${b.actions.map((a, i) => g.actBtn(a, id, i)).join('')}</div>` : '';
+const head = (kick, right = C.fromModel()) => `<div class="gk"><span class="t-section">${kick}</span>${right}</div>`;
+R.headline = (b, V, S) => `<div class="g5-ahead"><h3 class="gt">${g.fill(b.text, V, S, { bold: false })}</h3>${b.sub ? `<p class="gs">${g.fill(b.sub, V, S)}</p>` : ''}</div>`;
+R.note = (b, V, S) => `<p class="g5-note">${g.fill(b.text, V, S)}</p>`;
+R.goal = (b, V, S, ctx = {}) => { const gl = (S.goals || []).find(x => x.id === b.goal); if (!gl) return ''; const st = g.stats(gl, V, S); const bad = BAD.includes(st.verdict);
+  const bar = st.pct != null && gl.kind !== 'bills' ? `<div class="bar g5bar${bad ? ' over' : ''}"><i style="width:${Math.min(100, Math.max(2, st.pct * 100))}%"></i>${st.mark != null ? `<span class="mk" style="left:${Math.min(100, st.mark * 100)}%"></span>` : ''}</div>` : '';
+  const why = b.why ? `<p class="why">${g.fill(b.why, V, S)}</p>` : '';
+  const open = !ctx.inGoal && gl.status !== 'paused';
+  return `<article class="card g5 goalc${bad ? ' off' : ''}${b.compact ? ' compact' : ''}"${open ? ` ${A('openGoal', gl.id)} role="button" tabindex="0"` : ''}>${head(g.KIND[gl.kind], verdictChip(st))}<p class="gtitle">“${esc(gl.text)}”</p>${bar}<p class="gnum t-meta">${st.line}</p>${why ? `<div class="whyrow">${C.fromModel()}</div>${why}` : ''}${st.needs && !ctx.inGoal ? `<div class="acts-row">${C.btnSm(st.needs === 'file' ? 'Upload statement' : 'Connect email', 'secondary', 'connect', st.needs)}</div>` : ''}${acts(b, b.goal)}</article>`; };
+R.metrics = (b, V, S) => `<article class="card g5 metrics"><div class="mgrid" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(it => `<div class="m"><div class="t-meta">${esc(it.label)}</div><div class="mv num">${g.Q(it.q, V, S) ?? '—'}</div></div>`).join('')}</div></article>`;
+const svgText = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:var(--c-ink-secondary);font:500 10px var(--ff-ui)">${t}</text>`;
+g.charts = {
+  spend_by_cat: (b, V) => { const by = {}; spendTx(V).forEach(t => by[t.cat] = (by[t.cat] || 0) - t.amt); const rows = Object.entries(by).sort((a, c) => c[1] - a[1]).slice(0, b.limit || 6); const max = rows.length ? rows[0][1] : 1;
+    return `<div class="hbars">${rows.map(([c, v]) => `<div class="hbar"><div class="l"><span><span class="pip" style="background:${L.catTint(c)}"></span>${L.catName[c]}</span><span class="num">${mR(v)}</span></div><div class="tr"><i style="width:${Math.max(2, v / max * 100)}%;background:${L.catTint(c)}"></i></div></div>`).join('')}</div>`; },
+  cap_trend: (b, V, S) => { const gl = S.goals.find(x => x.id === b.goal) || g.GOALS.dining; const st = g.stats(gl, V, S); const d = dom(V); const cum = []; let run = 0;
+    for (let i = 1; i <= d; i++) { run += V.txns.filter(t => t.cat === gl.cat && t.amt < 0 && +t.date.slice(8, 10) === i).reduce((a, t) => a - t.amt, 0); cum.push(run); }
+    const W = 320, H = 132, top = Math.max(gl.cap, st.projected) * 1.08, x = i => 10 + (i - 1) / (DIM - 1) * (W - 20), y = v => H - 18 - v / top * (H - 30);
+    const line = cum.map((v, i) => `${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' '); const bad = BAD.includes(st.verdict);
+    return `<svg class="g5chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.catName[gl.cat]} so far against the cap"><line x1="10" x2="${W - 10}" y1="${y(gl.cap)}" y2="${y(gl.cap)}" style="stroke:var(--c-rule);stroke-width:1"/>${svgText(W - 10, y(gl.cap) - 5, 'Cap ' + mR(gl.cap), 'end')}
+      <line x1="${x(1)}" y1="${y(0)}" x2="${x(DIM)}" y2="${y(gl.cap)}" style="stroke:var(--c-ink-tertiary);stroke-width:1.2;stroke-dasharray:3 4"/>
+      <line x1="${x(d)}" y1="${y(run)}" x2="${x(DIM)}" y2="${y(st.projected)}" style="stroke:${bad ? 'var(--c-negative)' : 'var(--c-accent)'};stroke-width:1.6;stroke-dasharray:2 3"/>
+      <polyline points="${line}" style="fill:none;stroke:${bad ? 'var(--c-negative)' : 'var(--c-accent)'};stroke-width:2.4;stroke-linejoin:round"/><circle cx="${x(d)}" cy="${y(run)}" r="3.5" style="fill:${bad ? 'var(--c-negative)' : 'var(--c-accent)'}"/>
+      <line x1="10" x2="${W - 10}" y1="${H - 18}" y2="${H - 18}" style="stroke:var(--c-rule)"/>${svgText(10, H - 4, '1 Dec')}${svgText(x(d), H - 4, dLong(V.today).slice(4), 'middle')}${svgText(W - 10, H - 4, '31 Dec', 'end')}</svg>
+      <div class="g5legend t-meta"><span><i style="background:${bad ? 'var(--c-negative)' : 'var(--c-accent)'}"></i>Spent</span><span><i class="dash"></i>Even pace</span><span>Projected ${mR(st.projected)}</span></div>`; },
+  save_by_month: (b, V, S) => { const gl = S.goals.find(x => x.id === b.goal) || g.GOALS.japan; const st = g.stats(gl, V, S); if (st.verdict === 'needs') return `<p class="t-meta">${st.line}</p>`;
+    const [y0, m0_] = gl.start.split('-').map(Number); const n = st.total, W = 320, H = 132, bw = (W - 20) / n; const vals = [];
+    for (let i = 0; i < n; i++) vals.push(i < st.el ? gl.base / Math.max(1, st.el) : i === st.el ? st.thisMonth : null);
+    const top = Math.max(st.per, ...vals.filter(v => v != null)) * 1.25, y = v => H - 18 - v / top * (H - 30);
+    const cols = vals.map((v, i) => { const x = 10 + i * bw + bw * 0.18, w = bw * 0.64; const mi = (m0_ - 1 + i) % 12;
+      return `${v == null ? `<rect x="${x}" y="${y(st.per)}" width="${w}" height="${H - 18 - y(st.per)}" rx="3" style="fill:none;stroke:var(--c-rule);stroke-dasharray:3 3"/>` : `<rect x="${x}" y="${y(v)}" width="${w}" height="${Math.max(1, H - 18 - y(v))}" rx="3" style="fill:${i === st.el && v < st.per ? 'var(--c-negative)' : 'var(--c-accent)'}"/>`}${svgText(x + w / 2, H - 4, MON[mi], 'middle')}`; }).join('');
+    return `<svg class="g5chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saved per month against plan">${cols}<line x1="10" x2="${W - 10}" y1="${y(st.per)}" y2="${y(st.per)}" style="stroke:var(--c-ink-tertiary);stroke-dasharray:3 4"/>${svgText(W - 10, y(st.per) - 5, 'Plan ' + mR(st.per) + '/mo', 'end')}<line x1="10" x2="${W - 10}" y1="${H - 18}" y2="${H - 18}" style="stroke:var(--c-rule)"/></svg>
+      <div class="g5legend t-meta"><span><i style="background:var(--c-accent)"></i>Saved</span><span><i class="dash"></i>Plan</span><span>${mR(st.saved)} so far</span></div>`; }
+};
+R.chart = (b, V, S) => `<article class="card g5 chart">${head(esc(b.title || ''), C.fromModel(null, 'layout'))}${(g.charts[b.q] || (() => ''))(b, V, S)}</article>`;
+g.tables = {
+  trip: (b, V) => { const t = tripCalc(V); if (!t) return { rows: [['Connect KBank to project this', '', '']] };
+    return { rows: [[`${t.chk.name} now`, '', m0(t.chk.bal)], t.owed ? ['KTC Visa, pay in full', 'Due Sun 20 Dec', '−' + m0(t.owed)] : null, ...t.bills.map(r => [r.payee, 'Due ' + dLong(r.next), '−' + m0(-r.amt)]), ['Usual spending, rest of December', `${V.history.months} average, ${t.rest} days`, '−' + mR(t.usual)], ['Trip in January', 'Paid before payday', '−' + m0(12000)]].filter(Boolean), sum: ['Left on 31 Dec', mR(t.after)] }; },
+  subs: (b, V) => { const s = subsRows(V); const dup = V.txns.filter(t => t.payee === 'Netflix').length > 1; const mo = s.reduce((a, r) => a - r.amt, 0);
+    return { rows: s.map(r => [esc(r.payee) + (r.guess ? ' ' + C.fromModel(null, 'detected') : ''), `${r.cadence} · next ${L.dShort(r.next)} · ${L.acct(V, r.acct).name}${r.payee === 'Netflix' && dup ? ' · charged twice in Dec' : ''}`, m0(-r.amt)]), sum: ['Per month', m0(mo)] }; },
+  balances: (b, V) => ({ rows: V.accounts.map(a => [a.name, `${L.typeName[a.type]} · •••• ${a.last4}`, a.bal < 0 ? 'Owed ' + m0(-a.bal) : m0(a.bal)]), sum: ['Net worth', m0(V.derived.net)] }),
+  upcoming: (b, V, S) => { const up = g.upcoming(V, b.over || 2000, b.within || 31); return { rows: up.length ? up.map(u => [u.payee, dLong(u.date) + ' · ' + inDays(days(V.today, u.date)), m0(u.amt)]) : [['Nothing over ' + mR(b.over || 2000), 'Next 31 days', '']] }; },
+  goals: (b, V, S) => ({ rows: g.active(S).map(gl => { const st = g.stats(gl, V, S); return [esc(gl.text), st.line, st.word]; }) }),
+  off: (b, V) => ({ rows: ai.offCharges(V).map(o => [o.short, 'Compared with Sep–Nov', o.id === 'dup' ? m0(419) + ' extra' : m0(599) + ' over']) })
+};
+R.table = (b, V, S) => { const t = (g.tables[b.q] || (() => ({ rows: [] })))(b, V, S);
+  return `<article class="card g5 table">${head(esc(b.title || ''), C.fromModel(null, 'layout'))}<table class="gtable">${t.rows.map(([k, s, v]) => `<tr><td>${k}${s ? `<span class="sub">${s}</span>` : ''}</td><td class="num">${v}</td></tr>`).join('')}${t.sum ? `<tr class="sum"><td>${t.sum[0]}</td><td class="num">${t.sum[1]}</td></tr>` : ''}</table></article>`; };
+R.txns = (b, V, S) => { const f = b.filter || {}; let tx = V.txns.filter(t => (!f.cat || t.cat === f.cat) && (!f.acct || t.acct === f.acct) && (!f.goal || t.goal === f.goal) && (!f.payee || t.payee === f.payee));
+  tx = b.sort === 'amount' ? tx.sort((a, c) => a.amt - c.amt) : tx.sort((a, c) => c.date.localeCompare(a.date)); tx = tx.slice(0, b.limit || 5);
+  return `<article class="card g5 txl">${head(esc(b.title || 'Transactions'), C.fromModel(null, 'layout'))}${tx.map(t => `<button class="g5tx" ${A('txn', t.id)}><span class="pip" style="background:${L.catTint(t.cat)}"></span><span class="mid"><span class="t-title">${esc(t.payee)}</span><span class="t-meta">${dLong(t.date)} · ${L.acct(V, t.acct).name}</span></span><span class="num">${L.money(t.amt, { sign: true, plain: true })}</span></button>`).join('') || '<p class="t-meta">Nothing yet.</p>'}</article>`; };
+R.action = (b, V, S) => { const st = (S.acts || {})[b.id]; if (st === 'snooze') return '';
+  return `<article class="card brief g5${st === 'approve' ? ' done' : ''}"><div class="bk"><span class="t-section">${esc(b.kick || 'For you')}</span>${C.fromModel()}</div><p class="bt">${g.fill(b.title, V, S)}</p>${b.body ? `<p class="bd">${g.fill(b.body, V, S)}</p>` : ''}
+  ${st === 'approve' ? `<div class="resolved">${L.icon('check', 'sm')}<span>${g.fill(b.done || 'Done.', V, S)}</span>${C.textBtn('Undo', 'actUndo', b.id, 'sm')}</div>` : acts(b, b.id)}</article>`; };
+R.question = (b, V, S) => { const ans = (S.answers || {})[b.id]; const ch = ans && b.choices.find(c => c.value === ans);
+  return `<article class="card g5 qcard"><div class="bk"><span class="t-section">${esc(b.kick || 'Question')}</span>${C.fromModel()}</div><p class="bt">${g.fill(b.text, V, S)}</p>${b.sub ? `<p class="bd">${g.fill(b.sub, V, S)}</p>` : ''}
+  ${ch ? `<div class="resolved">${L.icon('check', 'sm')}<span>${esc(ch.label)}${ch.then ? '. ' + g.fill(ch.then, V, S) : ''}</span>${C.textBtn('Change', 'qUndo', b.id, 'sm')}</div>` : `<div class="chips">${b.choices.map(c => C.chip(esc(c.label), { act: 'answerQ', arg: `${b.id}:${c.value}` })).join('')}</div>`}</article>`; };
+R.alert = (b, V, S) => { const st = (S.acts || {})[b.id]; if (st === 'snooze') return '';
+  return `<article class="card g5 alert ${b.level || 'info'}${st === 'approve' ? ' done' : ''}"><span class="aic">${L.icon(b.level === 'warn' ? 'warn' : 'info')}</span><div class="abody"><div class="gk"><span class="t-section">${esc(b.kick || (b.level === 'warn' ? 'Heads-up' : 'Note'))}</span>${C.fromModel()}</div><p class="at">${g.fill(b.text, V, S)}</p>${b.sub ? `<p class="t-meta" style="margin:4px 0 0">${g.fill(b.sub, V, S)}</p>` : ''}${st === 'approve' ? `<div class="resolved">${L.icon('check', 'sm')}<span>Noted.</span>${C.textBtn('Undo', 'actUndo', b.id, 'sm')}</div>` : acts(b, b.id)}</div></article>`; };
+R.checklist = (b, V, S) => { const gl = (S.goals || []).find(x => x.id === (b.goal || 'tax')); if (!gl) return ''; const st = g.stats(gl, V, S);
+  return `<article class="card g5 checklist">${head(esc(b.title || 'Checklist'), verdictChip(st))}<ul>${gl.items.map(i => `<li><button class="box${i.done ? ' on' : ''}${i.na ? ' na' : ''}" ${A('taxItem', i.id)} aria-label="${i.done ? 'Mark not done' : 'Mark done'}: ${esc(i.t)}">${i.done ? L.icon('check') : ''}</button><div><div class="t-title${i.na ? ' strike' : ''}">${esc(i.t)}</div><div class="t-meta">${i.na ? 'Not needed this year' : esc(i.d)}${i.auto ? ' · ' + C.fromModel(null, 'found in statements') : ''}</div></div></li>`).join('')}</ul></article>`; };
+R.review = (b, V, S) => { const q = ai.queue(S, V); if (!q.length) return '';
+  return `<button class="card brief g5" style="text-align:left;width:100%" ${A('sheet', 'queue')}><div class="bk"><span class="t-section">From your statements</span><span class="qcount">${q.length}</span></div><p class="bt">${g.fill(b.text || '{queue.count} things to check.', V, S)}</p><p class="bd">${q.map(x => x.kind === 'batch' ? `${x.n} new transactions` : x.kind === 'cat' ? 'a category guess' : x.kind === 'rec' ? 'a new recurring charge' : 'a budget suggestion').join(', ')}.</p><div class="acts-row"><span class="btn sm primary">Review</span></div></button>`; };
+R.sources = (b, V, S) => { const D = V; const on = ['bank', 'email', 'file'].filter(s => D.sources[s]);
+  return `<article class="card g5 srcs">${head('Sources', C.textBtn('Manage', 'go', 'sources', 'sm'))}${on.map(s => `<div class="srow"><span class="src-ic">${L.icon(L.srcInfo[s].icon)}</span><span class="mid"><span class="t-title">${L.srcInfo[s].name}</span><span class="t-meta">${s === 'file' ? (D.sources.file.files || ['KTC_Statement_Dec2026.pdf']).join(', ') : s === 'email' ? 'Statements from ' + (D.sources.email.found || []).join(', ') : L.srcInfo[s].sub} · synced ${D.sources[s].at}</span></span></div>`).join('')}${b.text ? `<p class="g5-note" style="margin-top:8px">${g.fill(b.text, V, S)}</p>` : ''}</article>`; };
+R.proposal = (b, V, S) => { const st = (S.props || {})[b.key] || 'pending';
+  if (b.op === 'move') return C.fixCard({ type: 'move', txn: b.txn, cat: b.cat, from: b.from, future: true, status: st, key: b.key }, V);
+  const gl = b.goal || (S.goals || []).find(x => x.id === b.goalId) || b.removed || {};
+  const title = { addGoal: `Add “${esc(gl.text)}”?`, removeGoal: `Remove “${esc(gl.text)}”?`, pauseGoal: `Pause “${esc(gl.text)}”?` }[b.op];
+  const fields = b.op === 'addGoal' ? `<div class="pgrid">${[['Kind', g.KIND[gl.kind]], gl.target ? ['Target', mR(gl.target)] : null, gl.cap ? ['Cap', mR(gl.cap) + ' a month'] : null, gl.over ? ['Over', mR(gl.over)] : null, gl.by ? ['By', ymName(gl.by) + ' ' + gl.by.slice(0, 4)] : null, gl.kind === 'payfull' ? ['Card', 'KTC Visa'] : null].filter(Boolean).map(([k, v]) => `<span class="pchip"><span class="k">${k}</span><span class="v">${v}</span></span>`).join('')}</div>` : `<p class="qd">${b.op === 'removeGoal' ? 'Home stops tracking it. Your transactions don’t change.' : 'Home hides it until you resume it.'}</p>`;
+  const done = st === 'done' ? `<div class="learned">${L.icon('check')}<span>${b.op === 'addGoal' ? 'Added. Home is rebuilt around it.' : b.op === 'removeGoal' ? 'Removed. Home no longer tracks it.' : 'Paused.'}</span></div><div class="acts-row">${C.btnSm('See Home', 'primary', 'goHome')}${C.btnSm('Undo', 'secondary', 'propUndo', b.key, 'undo')}</div>`
+    : st === 'undone' ? `<div class="resolved" style="color:var(--c-ink-secondary)">Nothing changed.</div>`
+    : `<div class="acts-row">${C.btnSm('Confirm', b.op === 'removeGoal' ? 'destructive' : 'primary', 'propDo', b.key, 'check')}${C.btnSm('Cancel', 'secondary', 'propCancel', b.key)}</div>`;
+  return `<article class="card qitem g5"><div class="bk" style="display:flex;justify-content:space-between;align-items:center"><span class="t-meta">${b.op === 'addGoal' ? 'New goal' : 'Change goal'}</span>${C.fromModel()}</div><p class="qq">${title}</p>${fields}${done}</article>`; };
+g.renderBlocks = (blocks, V, S, ctx) => (blocks || []).map(b => R[b.type] ? R[b.type](b, V, S, ctx) : `<div class="card t-meta">Unknown component “${esc(b.type)}”</div>`).join('');
+
+/* ---------------- the "model": scripted per scenario, but it only ever returns JSON ---------------- */
+const M = g.model = {};
+const goalWhy = (gl, st, V) => { const d = dom(V);
+  if (gl.kind === 'save') return st.verdict === 'needs' ? null : st.verdict === 'behind' ? (st.thisMonth === 0 && d <= 5 ? 'Your usual transfer to SCB Savings goes out around the 5th, so this should catch up this week.' : `No transfer to SCB Savings yet this month, so you’re {goal.${gl.id}.gap} behind plan.`) : st.thisMonth > 0 ? `This month’s {goal.${gl.id}.thisMonth} transfer put you ahead of plan.` : 'Right on plan.';
+  if (gl.kind === 'cap') return st.verdict === 'over' ? `You’re past the cap by {goal.${gl.id}.over}.` : st.verdict === 'hot' ? `{big.dining.payee} at {big.dining.amt} was the biggest. Keep to {goal.${gl.id}.perDay} a day to land on {goal.${gl.id}.cap}.` : `At this pace you finish around {goal.${gl.id}.projected}, with room to spare.`;
+  if (gl.kind === 'payfull') return st.verdict === 'needs' ? null : st.dup ? `{goal.${gl.id}.owed} due {goal.${gl.id}.due}. One of those charges is a duplicate Netflix, so fix that before you pay.` : st.verdict === 'short' ? `KBank would be {goal.${gl.id}.shortBy} short on {goal.${gl.id}.due}.` : st.verdict === 'paid' ? 'Nothing owed right now.' : `{goal.${gl.id}.owed} due {goal.${gl.id}.dueIn}. KBank covers it after your other bills.`;
+  if (gl.kind === 'bills') return st.n ? 'I’ll remind you the day before each one.' : null;
+  if (gl.kind === 'tax') return `{goal.${gl.id}.done} of {goal.${gl.id}.total} ready. Filing for 2026 income runs January to March.`;
+  return null; };
+M.home = (S, V) => { const scen = V.scen || 'import'; const act = g.active(S); const has = id => act.some(x => x.id === id); const st = id => g.stats(act.find(x => x.id === id), V, S);
+  const blocks = []; const off = ai.offCharges(V); const q = ai.queue(S, V);
+  const sorted = act.map(gl => ({ gl, s: g.stats(gl, V, S) })).sort((a, b) => (BAD.includes(b.s.verdict) ? 1 : 0) - (BAD.includes(a.s.verdict) ? 1 : 0));
+  const bad = sorted.filter(x => BAD.includes(x.s.verdict));
+  const billsGoal = act.find(x => x.kind === 'bills'); const up = billsGoal ? g.upcoming(V, billsGoal.over, billsGoal.within) : [];
+  let headline;
+  if (!act.length) {
+    headline = { text: 'Tell me what to keep an eye on, and I’ll organize Home around it.', sub: 'Your statements are in. {spent_mtd} spent so far this month.' };
+    blocks.push({ type: 'question', id: 'first', kick: 'Goals', text: 'What matters most right now?', choices: g.SUGGEST.map(id => ({ label: g.GOALS[id].text, value: id })) });
+    blocks.push({ type: 'chart', q: 'spend_by_cat', title: 'This month so far', limit: 4 });
+  } else if (scen === 'import') {
+    const parts = []; if (up.length) parts.push('{bill.next.payee} ({bill.next.amt}) goes out {bill.next.day}'); if (off.length) parts.push(off.length === 2 ? 'two charges on your statement look off' : 'one charge looks off');
+    headline = { text: parts.length ? parts.join(', and ').replace(/^./, c => c.toUpperCase()) + '.' : bad.length ? `{goals.ontrack} of {goals.count} goals on track.` : 'Your statements are in, and your goals look fine.', sub: 'I just read your statements. {goals.ontrack} of {goals.count} goals on track.' };
+  } else if (scen === 'over') {
+    const dg = act.find(x => x.kind === 'cap' && x.cat === 'dining');
+    const dv = dg && g.stats(dg, V, S).verdict;
+    headline = dg && BAD.includes(dv) ? { text: dv === 'over' ? `You’re already over your {goal.${dg.id}.cap} dining cap, with half of December to go.` : `Dining is running hot: on pace for {goal.${dg.id}.projected} against your {goal.${dg.id}.cap} cap.`, sub: bad.length > 1 ? `${bad.length - 1 === 1 ? 'One other goal is' : 'Two other goals are'} behind too.` : 'Everything else is on track.' }
+      : { text: bad.length ? `{goals.ontrack} of {goals.count} goals on track. Spending is up: {spent_mtd} so far.` : 'Spending is up this month, {spent_mtd} so far, but your goals are holding.', sub: 'Mid-December. Dining is your biggest category.' };
+  } else headline = bad.length ? { text: '{goals.ontrack} of {goals.count} goals on track.', sub: 'Mid-December, {spent_mtd} spent so far.' } : { text: `You’re on track for ${act.length === 1 ? 'your goal' : 'all {goals.count} goals'}. Nothing needs you right now.`, sub: 'Mid-December, {spent_mtd} spent so far.' };
+  if (act.length) {
+    if (off.length) blocks.push({ type: 'action', id: 'off', kick: 'Looks off', title: off.length === 2 ? 'Two charges look off.' : 'One charge looks off.', body: off.map(o => o.id === 'dup' ? 'Netflix charged twice ({dup.amt} each).' : 'AIS Fibre is {ais.amt}, double the usual {ais.usual}.').join(' '), actions: [{ do: 'fix', label: 'Fix' }, { do: 'snooze' }, { do: 'why' }], done: 'Fixed.' });
+    if (up.length) blocks.push({ type: 'alert', id: 'bill-' + up[0].payee.replace(/\W+/g, ''), level: 'warn', kick: 'Bill over ' + mR(billsGoal.over), text: up[0].payee.includes('payment') ? '{bill.next.payee} of {bill.next.amt} is due {bill.next.day}, {bill.next.in}.' : '{bill.next.payee} {bill.next.amt} goes out {bill.next.day}, {bill.next.in}.', sub: L.acct(V, 'chk') ? 'KBank Everyday has {chk.bal}.' : null, actions: [{ do: 'approve', label: 'Got it' }, { do: 'snooze' }] });
+    const dg = act.find(x => x.kind === 'cap'); const dgs = dg && g.stats(dg, V, S);
+    if (dg && ['hot', 'over'].includes(dgs.verdict) && dg.cat === 'dining') {
+      if (V.txns.some(t => t.payee === 'Charcoal Room')) blocks.push({ type: 'question', id: 'oneoff', kick: 'Question', text: 'Was {big.dining.payee} ({big.dining.amt}, {big.dining.day}) a one-off?', sub: 'If so, I won’t project it forward.', choices: [{ label: 'Yes, a one-off', value: 'yes', then: 'Projection updated.' }, { label: 'No, that’s normal', value: 'no' }] });
+      if (dgs.verdict === 'over') blocks.push({ type: 'action', id: 'dover', kick: 'Dining', title: `You’re {goal.${dg.id}.over} over your {goal.${dg.id}.cap} cap.`, body: 'Anything more this month adds to that. I can’t move money, but I can tell you each time dining goes on a card.', actions: [{ do: 'approve', label: 'Tell me each time' }, { do: 'snooze' }, { do: 'why' }], done: 'I’ll tell you each time dining goes on a card.' });
+      else blocks.push({ type: 'action', id: 'dplan', kick: 'Suggestion', title: `Keep dining to {goal.${dg.id}.perDay} a day for the rest of December?`, body: `That lands you on {goal.${dg.id}.cap}. I can’t move money, but I’ll nudge you on days that go over.`, actions: [{ do: 'approve', label: 'Nudge me' }, { do: 'snooze' }, { do: 'why' }], done: `I’ll nudge you when a day goes over {goal.${dg.id}.perDay}.` }); }
+    const jg = act.find(x => x.kind === 'save'); if (jg && scen !== 'import' && g.stats(jg, V, S).verdict === 'behind') blocks.push({ type: 'action', id: 'jremind', kick: jg.name || 'Saving', title: `You’re {goal.${jg.id}.gap} behind on ${esc(jg.name)}.`, body: 'Your usual transfer to SCB Savings hasn’t happened this month.', actions: [{ do: 'approve', label: 'Remind me on payday' }, { do: 'snooze' }], done: 'I’ll remind you on 1 Jan, when salary lands.' });
+    if (has('tax') && scen === 'mid' && !(S.answers || {}).ssf) blocks.push({ type: 'question', id: 'ssf', kick: 'Tax', text: 'Did you buy any SSF or RMF funds in 2026?', sub: 'I didn’t see any in your statements.', choices: [{ label: 'Yes, I’ll upload the certificate', value: 'yes', then: 'Added to your tax checklist.' }, { label: 'No', value: 'no', then: 'Marked as not needed.' }, { label: 'Not sure', value: 'unsure', then: 'I’ll ask again in January.' }] });
+    if (q.length) blocks.push({ type: 'review', text: q.length === 1 ? 'One thing from your statements to check.' : '{queue.count} things from your statements to check.' });
+    sorted.forEach(({ gl, s }) => blocks.push(Object.assign({ type: 'goal', goal: gl.id }, goalWhy(gl, s, V) ? { why: goalWhy(gl, s, V) } : {})));
+    if (scen === 'mid' && !bad.length) blocks.push({ type: 'metrics', items: [{ q: 'spent_mtd', label: 'Spent so far' }, dg ? { q: `goal.${dg.id}.left`, label: `${L.catName[dg.cat]} left` } : { q: 'subs.monthly', label: 'Subscriptions' }] });
+    if (scen === 'import') blocks.push({ type: 'sources', text: 'Read on this device. I check email for new statements every evening.' });
+    const paused = (S.goals || []).filter(x => x.status === 'paused').length; if (paused) blocks.push({ type: 'note', text: `${paused === 1 ? 'One goal is' : paused + ' goals are'} paused. Open Goals to resume.` });
+  }
+  const needs = blocks.filter(b => ['alert', 'action', 'question'].includes(b.type)).length;
+  if (needs && /Nothing needs you/.test(headline.text)) headline = { text: headline.text.replace(/ Nothing needs you right now\./, ''), sub: headline.sub + ' ' + (['', 'One thing', 'Two things', 'Three things'][needs] || needs + ' things') + ' below could use a look.' };
+  return { surface: 'home', scenario: scen, headline, blocks }; };
+M.goal = (S, V, id) => { const gl = (S.goals || []).find(x => x.id === id); if (!gl) return { surface: 'goal', headline: { text: 'This goal is gone.' }, blocks: [] }; const st = g.stats(gl, V, S); const why = goalWhy(gl, st, V);
+  const b = [Object.assign({ type: 'goal', goal: id }, why ? { why } : {})];
+  if (gl.kind === 'save') { b.push({ type: 'chart', q: 'save_by_month', goal: id, title: 'Saved each month' }); b.push({ type: 'metrics', items: [{ q: `goal.${id}.need`, label: 'Needed a month' }, { q: `goal.${id}.monthsLeft`, label: 'Months left' }] }); b.push({ type: 'txns', filter: { goal: id }, title: 'Transfers counted' }); b.push({ type: 'note', text: 'I count transfers into SCB Savings that mention ' + (gl.name || 'this goal') + '. Savings before December came from your Sep–Nov statements.' }); }
+  if (gl.kind === 'cap') { b.push({ type: 'chart', q: 'cap_trend', goal: id, title: `${L.catName[gl.cat]} this month` }); b.push({ type: 'metrics', items: [{ q: `goal.${id}.left`, label: 'Left this month' }, { q: `goal.${id}.perDay`, label: 'Per day to stay under' }] }); b.push({ type: 'txns', filter: { cat: gl.cat }, sort: 'amount', limit: 4, title: `Biggest ${L.catName[gl.cat].toLowerCase()}` }); }
+  if (gl.kind === 'payfull') { if (st.verdict !== 'needs') { b.push({ type: 'txns', filter: { acct: 'visa' }, limit: 6, title: 'On the card this cycle' }); if (st.dup) b.push({ type: 'action', id: 'off', kick: 'Before you pay', title: 'Netflix charged twice ({dup.amt} each).', actions: [{ do: 'fix', label: 'Fix' }, { do: 'why' }], done: 'Fixed.' }); b.push({ type: 'note', text: 'I can’t pay it for you. I’ll remind you two days before {goal.' + id + '.due}.' }); } }
+  if (gl.kind === 'bills') b.push({ type: 'table', q: 'upcoming', over: gl.over, within: 31, title: 'Bills over ' + mR(gl.over) + ', next 31 days' });
+  if (gl.kind === 'tax') { if (!(S.answers || {}).ssf) b.push({ type: 'question', id: 'ssf', kick: 'Tax', text: 'Did you buy any SSF or RMF funds in 2026?', choices: [{ label: 'Yes', value: 'yes', then: 'Added to your tax checklist.' }, { label: 'No', value: 'no', then: 'Marked as not needed.' }, { label: 'Not sure', value: 'unsure', then: 'I’ll ask again in January.' }] }); b.push({ type: 'checklist', goal: id, title: 'Deductions for 2026 income' }); b.push({ type: 'note', text: 'Upload certificates as PDFs in Sources. I only read what you give me.' }); }
+  return { surface: 'goal', goal: id, headline: { text: gl.text }, blocks: b }; };
+const WHY = {
+  off: S => ({ headline: { text: 'Why these look off', sub: 'Compared with the same payees in Sep–Nov.' }, blocks: [{ type: 'table', q: 'off', title: 'This month' }] }),
+  dover: S => { const dg = g.active(S).find(x => x.kind === 'cap') || { id: 'dining' }; return { headline: { text: `How you went over {goal.${dg.id}.cap}`, sub: 'Totals computed by the app from your card and bank lines.' }, blocks: [{ type: 'chart', q: 'cap_trend', goal: dg.id, title: 'Dining this month' }, { type: 'txns', filter: { cat: 'dining' }, sort: 'amount', limit: 4, title: 'Biggest dining' }] }; },
+  dplan: S => { const dg = g.active(S).find(x => x.kind === 'cap') || { id: 'dining' }; return { headline: { text: `Why {goal.${dg.id}.perDay} a day`, sub: `It’s what’s left of your {goal.${dg.id}.cap} cap, spread over the rest of December.` }, blocks: [{ type: 'chart', q: 'cap_trend', goal: dg.id, title: 'Dining this month' }, { type: 'txns', filter: { cat: 'dining' }, sort: 'amount', limit: 4, title: 'Biggest dining' }] }; },
+  jremind: S => ({ headline: { text: 'Why I flagged Japan', sub: 'Your plan needs a steady amount each month.' }, blocks: [{ type: 'chart', q: 'save_by_month', goal: 'japan', title: 'Saved each month' }] })
+};
+M.why = (S, V, id) => Object.assign({ surface: 'answer', pinnable: false }, (WHY[id] || WHY.off)(S));
+g.suggestions = ['How are my goals doing?', 'Where did my money go this month?', 'Can I afford a ฿12,000 trip in January?', 'What subscriptions do I have?', 'Get my tax deductions ready for March', 'Drop the dining goal'];
+ai.suggestions = g.suggestions;
+let pk = 0; const key = () => 'k' + (++pk) + Date.now().toString(36);
+M.answer = (S, V, text) => { const s = text.toLowerCase().trim(); const act = S.goals || []; const k = key(); let m;
+  const findGoal = w => act.find(gl => gl.id.includes(w) || gl.text.toLowerCase().includes(w) || (g.KIND[gl.kind] || '').toLowerCase().includes(w) || (gl.cat && L.catName[gl.cat].toLowerCase().includes(w)));
+  if ((m = s.match(/^(?:drop|remove|delete|stop|forget)\s+(?:the\s+|my\s+)?(.+?)\s+goal$/) || s.match(/^(?:drop|remove|delete|stop tracking)\s+(?:the\s+|my\s+)?(.+)$/)) && !/to\s/.test(s)) {
+    const gl = findGoal(m[1].replace(/\s+goal$/, '').split(' ')[0]); if (!gl) return { k: 'note', text: `I don’t have a goal about “${esc(m[1])}”. Say “how are my goals doing?” to see them.` };
+    return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, blocks: [{ type: 'proposal', key: k, op: 'removeGoal', goalId: gl.id }] } }; }
+  if ((m = s.match(/^pause\s+(?:the\s+|my\s+)?(.+?)(?:\s+goal)?$/))) { const gl = findGoal(m[1].split(' ')[0]); if (gl) return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, blocks: [{ type: 'proposal', key: k, op: 'pauseGoal', goalId: gl.id }] } }; }
+  const parsed = g.parseGoal(text.replace(/^(?:add a goal:?|new goal:?|i want to|help me|please)\s*/i, ''));
+  if (parsed) { if (act.some(x => x.id === parsed.id)) { if (parsed.kind === 'tax') return { k: 'layout', key: k, layout: Object.assign({ surface: 'answer', pinnable: true }, { headline: { text: 'Your tax checklist', sub: '{goal.tax.done} of {goal.tax.total} ready.' }, blocks: [{ type: 'checklist', goal: 'tax', title: 'Deductions for 2026 income' }] }) }; return { k: 'note', text: 'You already have that goal. Open Goals to change it.' }; }
+    return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, blocks: [{ type: 'proposal', key: k, op: 'addGoal', goal: parsed }] } }; }
+  if (/^(add|new|set)\s+(a\s+)?goal/.test(s)) return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, headline: { text: 'What should I keep an eye on?', sub: 'Pick one, or type it in your own words, like “save ฿20,000 for a laptop by June”.' }, blocks: [{ type: 'question', id: 'first', kick: 'Goals', text: 'Ideas from your statements', choices: g.SUGGEST.filter(id => !act.some(x => x.id === id)).map(id => ({ label: g.GOALS[id].text, value: id, then: 'Added.' })) }] } };
+  const mv = ai.match(text); if (mv.kind === 'fix') { const r = ai.respond(S, V.__D || V, text); if (r.k === 'fix') return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, blocks: [{ type: 'proposal', key: k, op: 'move', txn: r.txn, cat: r.cat }] } }; return r; }
+  if (mv.kind === 'dup') return { k: 'layout', key: k, layout: { surface: 'answer', pinnable: false, headline: { text: 'The duplicate Netflix charge', sub: 'Open Fix to remove it.' }, blocks: [{ type: 'table', q: 'off', title: 'This month' }, { type: 'action', id: 'off', kick: 'Fix', title: 'Netflix charged twice ({dup.amt} each).', actions: [{ do: 'fix', label: 'Fix' }], done: 'Fixed.' }] } };
+  let id = /goal|on track|how am i doing|progress/.test(s) ? 'goals' : mv.id; const fb = id !== 'goals' && mv.fallback;
+  const L5 = {
+    goals: () => ({ headline: { text: act.length ? '{goals.ontrack} of {goals.count} goals on track' : 'You haven’t set any goals yet', sub: act.length ? 'Tap one for the detail.' : 'Try “keep dining under ฿8,000/month”.' }, blocks: g.active(S).map(gl => ({ type: 'goal', goal: gl.id, compact: true })) }),
+    spend: () => ({ headline: { text: '{date}: {spent_mtd} spent this month', sub: 'Across {acct.count} accounts. Transfers to savings aren’t spending.' }, blocks: [{ type: 'chart', q: 'spend_by_cat', title: 'By category' }].concat(act.some(x => x.id === 'dining' && x.status !== 'paused') ? [{ type: 'goal', goal: 'dining', compact: true }] : []) }),
+    trip: () => { const t = tripCalc(V); return { headline: { text: !t ? 'I need your bank account for this' : t.ok ? 'Yes, if December stays normal' : 'Tight, but possible', sub: 'Projected from your ledger and recurring bills. Savings are left out on purpose.' }, blocks: t ? [{ type: 'table', q: 'trip', title: 'Through 31 December' }, { type: 'alert', id: 'tripv', level: t.ok ? 'info' : 'warn', kick: 'Verdict', text: `About {trip.left} left after the trip, ${t.ok ? 'above' : 'below'} your {trip.cushion} cushion. Salary lands 1 Jan.` }].concat(act.some(x => x.id === 'japan' && x.status !== 'paused') ? [{ type: 'goal', goal: 'japan', compact: true, why: 'Your Japan savings stay untouched either way.' }] : []) : [] }; },
+    subs: () => ({ headline: { text: '{subs.count} subscriptions and bills, {subs.monthly} a month', sub: 'That’s {subs.yearly} a year. Phone and internet included.' }, blocks: [{ type: 'table', q: 'subs', title: 'Recurring' }].concat(V.txns.filter(t => t.payee === 'Netflix').length > 1 ? [{ type: 'action', id: 'off', kick: 'Looks off', title: 'Netflix charged you twice this month.', actions: [{ do: 'fix', label: 'Fix' }], done: 'Fixed.' }] : []) }),
+    balance: () => ({ headline: { text: 'Net worth {net}', sub: 'From your statements and bank connection.' }, blocks: [{ type: 'table', q: 'balances', title: 'Accounts' }] })
+  };
+  return { k: 'layout', key: k, fallback: fb, layout: Object.assign({ surface: 'answer', pinnable: true }, L5[id] ? L5[id]() : L5.spend()) }; };
+
+/* ---------------- surfaces ---------------- */
+const SC = g.screens = {};
+const answerGroup = (it, V, S, { pinned } = {}) => { const lay = it.layout; const isPinned = (S.pins || []).some(p => p.key === it.key);
+  return `<section class="g5ans${pinned ? ' pinned' : ''}"><div class="gh">${C.fromModel(null, it.fallback ? 'closest answer' : pinned ? 'pinned answer' : 'answer')}<button class="tbtn sm" ${A('json', it.key)}>${L.icon('code', 'sm')}Layout</button></div>${lay.headline ? R.headline(lay.headline, V, S) : ''}<div class="stack">${g.renderBlocks(lay.blocks, V, S)}</div>
+  ${lay.pinnable || pinned ? `<div class="gfoot">${C.calcNote('Totals computed by the app, not the model.')}${pinned ? C.textBtn('Unpin', 'unpin', it.key, 'sm') : isPinned ? `<span class="pinned-tag">${L.icon('pin')}On Home</span>` : C.btnSm('Pin to Home', 'secondary', 'pin', it.key, 'pin')}</div>` : ''}</section>`; };
+g.answerGroup = answerGroup;
+SC.home = (S, D, V) => { const lay = M.home(S, V); S._home = lay;
+  const pins = (S.pins || []).map(p => answerGroup(p, V, S, { pinned: true })).join('');
+  return `<div class="g5-head"><div class="kickrow"><span class="t-section">Home · ${dLong(V.today)}</span><div class="trail">${C.helpBtn(S)}${C.iconBtn('flag', 'Goals', 'go', 'goals')}${C.statusChip('On this device', 'model')}</div></div>
+  <h1 class="g5-hl">${g.fill(lay.headline.text, V, S, { bold: false })}</h1>${lay.headline.sub ? `<p class="g5-sub">${g.fill(lay.headline.sub, V, S)}</p>` : ''}<div class="hlmark">${C.fromModel(null, 'composed by the on-device model')}<button class="tbtn sm" ${A('json', 'home')}>${L.icon('code', 'sm')}Layout</button></div></div>
+  <div class="stack">${g.renderBlocks(lay.blocks, V, S)}</div>${pins ? `${C.sectionLabel('Pinned')}<div class="stack">${pins}</div>` : ''}<div style="margin-top:16px">${C.calcNote()}</div>`; };
+const goalRow = (gl, V, S) => { const st = g.stats(gl, V, S);
+  return `<article class="card g5 goalc${gl.status === 'paused' ? ' paused' : ''}" ${A('openGoal', gl.id)} role="button" tabindex="0"><div class="gk"><span class="t-section">${g.KIND[gl.kind]}</span><span style="display:flex;align-items:center;gap:4px">${gl.status === 'paused' ? '<span class="status unused">Paused</span>' : verdictChip(st)}${C.iconBtn('more', 'More for this goal', 'sheet', 'goalMenu:' + gl.id, 'bare')}</span></div><p class="gtitle">“${esc(gl.text)}”</p><p class="gnum t-meta">${st.line}</p></article>`; };
+SC.goals = (S, D, V) => { const a = (S.goals || []).filter(x => x.status !== 'paused'), p = (S.goals || []).filter(x => x.status === 'paused');
+  return `${C.navrow('Goals', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 0">What you asked me to keep an eye on. Home is built around these.</p>
+  ${C.sectionLabel('Active', `<span class="t-meta">${a.length}</span>`)}<div class="stack">${a.map(gl => goalRow(gl, V, S)).join('') || '<p class="empty-note">No active goals. Home falls back to a plain summary.</p>'}</div>
+  ${p.length ? `${C.sectionLabel('Paused')}<div class="stack">${p.map(gl => goalRow(gl, V, S)).join('')}</div>` : ''}
+  <div class="acts">${C.btn('Add a goal', 'primary', 'sheet', 'addGoal', { icon: 'add', block: true })}</div><p class="t-meta" style="margin:10px 2px 0">Or tell me below: “save ฿20,000 for a laptop by June”, “drop the dining goal”.</p>`; };
+SC.goal = (S, D, V) => { const lay = M.goal(S, V, S.goalId); S._goal = lay; const gl = (S.goals || []).find(x => x.id === S.goalId);
+  return `${C.navrow(gl ? g.KIND[gl.kind] : 'Goal', { back: 'back', trail: C.helpBtn(S) + (gl ? C.iconBtn('more', 'More for this goal', 'sheet', 'goalMenu:' + gl.id) : '') })}
+  <div class="hlmark" style="margin:2px 0 10px">${C.fromModel(null, 'composed by the on-device model')}<button class="tbtn sm" ${A('json', 'goal')}>${L.icon('code', 'sm')}Layout</button></div>
+  <div class="stack">${g.renderBlocks(lay.blocks, V, S, { inGoal: true })}</div>${gl ? `<div class="acts two" style="margin-top:16px">${C.btn(gl.status === 'paused' ? 'Resume' : 'Pause', 'secondary', 'pauseGoal', gl.id, { icon: gl.status === 'paused' ? 'play' : 'pause' })}${C.btn('Remove', 'destructive', 'sheet', 'confirmRemoveGoal:' + gl.id, { icon: 'del' })}</div>` : ''}<div style="margin-top:14px">${C.calcNote()}</div>`; };
+SC.setup = (S, D, V) => { const sel = S.setupSel || []; const custom = S.setupCustom || [];
+  return `<div class="onb setup"><p class="t-section" style="color:var(--c-accent);margin:22px 0 0">Step 2 of 2 · goals</p><h1 class="lede">What should I keep an eye on?</h1><p class="t-body mut" style="margin:0">Say it the way you’d tell an accountant. I’ll build Home around it, and you can change it anytime.</p>
+  ${C.sectionLabel('Ideas from your statements')}<div class="chips g5chips">${g.SUGGEST.map(id => C.chip(esc(g.GOALS[id].text), { pressed: sel.includes(id), act: 'setupToggle', arg: id })).join('')}</div>
+  ${C.sectionLabel('Or in your own words')}<div class="searchrow"><label class="input">${S.proto ? `<input id="goal-input" placeholder="e.g. Keep shopping under ฿3,000/month" autocomplete="off" value="${esc(S.goalDraft || '')}">` : `<span class="${S.goalDraft ? '' : 'ph'}" style="flex:1;font:400 15px var(--ff-ui);color:${S.goalDraft ? 'var(--c-ink-primary)' : 'var(--c-ink-tertiary)'}">${esc(S.goalDraft || 'e.g. Keep shopping under ฿3,000/month')}</span>`}</label>${C.btnSm('Add', 'secondary', 'setupAdd', '', 'add')}</div>
+  ${custom.length ? `<div class="stack" style="margin-top:10px">${custom.map((c, i) => `<div class="learned">${L.icon('check')}<span>“${esc(c.text)}”${c.kind === 'custom' ? ' · I’ll watch for it' : ' · ' + g.KIND[c.kind]}</span>${C.textBtn('Remove', 'setupRemove', i, 'sm')}</div>`).join('')}</div>` : ''}
+  <div class="acts" style="margin-top:20px">${C.btn(sel.length + custom.length ? `Build my Home (${sel.length + custom.length})` : 'Build my Home', 'primary', 'setupDone', '', { block: true, disabled: !(sel.length + custom.length) })}</div><div style="text-align:center;margin-top:8px">${C.textBtn('Skip for now', 'setupSkip')}</div></div>`; };
+SC.onboarding = (S, D, V) => ai.screens.onboarding(S, D, V).replace('<h1 class="lede">', '<p class="t-section" style="color:var(--c-accent);margin:18px 0 0">Step 1 of 2 · sources</p><h1 class="lede">');
+
+/* ---------------- sheets ---------------- */
+const SH = g.sheets = {};
+SH.addGoal = (S, D) => { const have = (S.goals || []).map(x => x.id);
+  return `<div class="sh-head"><h2 class="t-screenTitle">Add a goal</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">In your own words. I’ll turn it into something I can track.</p>
+  <div class="searchrow"><label class="input">${S.proto ? '<input id="goal-input" placeholder="e.g. Save ฿20,000 for a laptop by June" autocomplete="off">' : '<span style="flex:1;color:var(--c-ink-tertiary)">e.g. Save ฿20,000 for a laptop by June</span>'}</label>${C.btnSm('Add', 'primary', 'addGoalText', '', 'add')}</div>
+  ${C.sectionLabel('Ideas')}<div class="chips g5chips">${g.SUGGEST.filter(id => !have.includes(id)).map(id => C.chip(esc(g.GOALS[id].text), { act: 'addGoalChip', arg: id })).join('') || '<span class="t-meta">You have all of these.</span>'}</div>`; };
+SH.goalMenu = (S, D, id) => { const gl = (S.goals || []).find(x => x.id === id); if (!gl) return '';
+  return `<p class="t-meta" style="margin:0 0 4px">${g.KIND[gl.kind]}</p><h2 class="t-headline" style="margin:0 0 10px">“${esc(gl.text)}”</h2><div class="menu">
+  <button class="mi" ${A('openGoal', id)}>${L.icon('chevR')}Open</button>${['save', 'cap', 'bills'].includes(gl.kind) ? `<button class="mi" ${A('sheet', 'editGoal:' + id)}>${L.icon('edit')}Change the amount</button>` : ''}
+  <button class="mi" ${A('pauseGoal', id)}>${L.icon(gl.status === 'paused' ? 'play' : 'pause')}${gl.status === 'paused' ? 'Resume' : 'Pause'}</button><button class="mi neg" ${A('sheet', 'confirmRemoveGoal:' + id)}>${L.icon('del')}Remove</button></div>`; };
+SH.editGoal = (S, D, id) => { const gl = (S.goals || []).find(x => x.id === id); if (!gl) return ''; const f = gl.kind === 'save' ? 'target' : gl.kind === 'cap' ? 'cap' : 'over';
+  return `<h2 class="t-headline" style="margin:4px 0 12px">Change the amount</h2>${S.proto ? `<div class="field"><span class="lbl t-meta">${{ target: 'Target', cap: 'Monthly cap', over: 'Bills over' }[f]}</span><label class="input money"><span class="cur">฿</span><input id="goal-amt" inputmode="numeric" value="${gl[f]}"></label></div>` : C.field({ target: 'Target', cap: 'Monthly cap', over: 'Bills over' }[f], mR(gl[f]), { money: true, focus: true })}
+  <p class="t-meta" style="margin:8px 2px 0">I’ll rewrite the goal in your words and rebuild Home.</p><div class="acts">${C.btn('Save', 'primary', 'saveGoal', id, { block: true })}</div>`; };
+SH.confirmRemoveGoal = (S, D, id) => { const gl = (S.goals || []).find(x => x.id === id); if (!gl) return '';
+  return `<h2 class="t-headline" style="margin-top:4px">Remove “${esc(gl.text)}”?</h2><p class="t-body mut" style="margin:8px 0 0">Home stops tracking it. Your transactions don’t change, and you can undo.</p><div class="acts two">${C.btn('Cancel', 'secondary', 'closeSheet')}${C.btn('Remove', 'destructive', 'removeGoal', id)}</div>`; };
+const hiJSON = o => esc(JSON.stringify(o, null, 2)).replace(/&quot;([^&]*?)&quot;(\s*:)/g, '<span class="jk">"$1"</span>$2').replace(/: &quot;(.*?)&quot;/g, ': <span class="js">"$1"</span>');
+SH.json = (S, D, k) => { const V = L.view(D); const lay = k === 'home' ? M.home(S, V) : k === 'goal' ? M.goal(S, V, S.goalId) : ((S.thread || []).concat(S.pins || []).find(x => x.key === k) || {}).layout || {};
+  return `<div class="sh-head"><h2 class="t-screenTitle">Layout from the model</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 10px">This is all the model sends: component names, ids and words. Every number in <code>{braces}</code> is filled in by the app from your ledger.</p><pre class="json">${hiJSON(lay)}</pre>`; };
+SH.model = S => L.sheets.model(S) + `<div class="demo-scen">${C.sectionLabel('Demo · what the model sees')}<p class="t-meta" style="margin:-4px 0 8px">Switch the data behind the prototype. Your goals stay; Home is recomposed.</p><div role="radiogroup">${Object.entries(g.SCEN).map(([k, [l, d]]) => `<button class="radio" role="radio" aria-checked="${(S.scen || 'import') === k}" ${A('scen', k)}><span class="dot"></span><span><div class="t-title">${l}</div><div class="t-meta">${d}</div></span></button>`).join('')}</div></div>`;
+SH.connectEmail = (S, D) => { const st = S.flow || {}; const step = st.step || 'pick'; if (step !== 'found') return ai.sheets.connectEmail(S, D);
+  const found = [['KBank', 'chk', 'KBank e-Statement · Nov 2026', 'KBank Everyday · PDF'], ['SCB', 'sav', 'SCB e-Statement · Nov 2026', 'SCB Savings · PDF'], ['KTC', 'visa', 'KTC credit card statement · Dec 2026', 'KTC Visa · PDF']];
+  const sel = st.sel || {}; const n = found.filter(([k, a]) => sel[k] && !g.haveFrom(D, a)).length;
+  return `<div class="sh-head"><h2 class="t-screenTitle">Found 3 statements</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">From KBank, SCB and KTC. Pick what to import.</p>${found.map(([k, a, t, d]) => { const had = g.haveFrom(D, a);
+    return had ? `<div class="pick dis"><span class="box">${L.icon('check')}</span><span class="mid"><div class="t-title">${t}</div><div class="t-meta">Already have this statement, from ${had}. Skipped.</div></span></div>` : `<button class="pick" ${A('flow', 'email:toggle:' + k)}><span class="box${sel[k] ? ' on' : ''}">${sel[k] ? L.icon('check') : ''}</span><span class="mid"><div class="t-title">${t}</div><div class="t-meta">${d}</div></span></button>`; }).join('')}
+  <div class="acts">${C.btn(`Import ${n} statement${n === 1 ? '' : 's'}`, 'primary', 'flow', 'email:import', { block: true, disabled: !n })}</div>`; };
+SH.upload = (S, D) => { const st = S.flow || {}; const step = st.step || 'pick';
+  if (step === 'pick') return `<div class="sh-head"><h2 class="t-screenTitle">Upload a statement</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">PDF or CSV, straight from your bank app or Files. Recent files:</p>${g.FILES.map(F => { const had = g.haveFrom(D, F.acct); return `<button class="pick" ${A('flow', 'file:pick:' + F.acct)}><span class="mono">${L.icon('file')}</span><span class="mid"><div class="t-title">${F.f}</div><div class="t-meta">${F.d}${had ? ' · already imported' : ''}</div></span>${L.icon('chevR')}</button>`; }).join('')}
+    <div class="acts">${C.btn('Browse Files…', 'secondary', 'flow', 'file:pick:visa', { block: true, icon: 'file' })}</div>`;
+  const F = g.FILES.find(x => x.acct === st.acct) || g.FILES[0];
+  if (step === 'dup') return `<div class="sh-head"><h2 class="t-screenTitle">Already have this statement</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 0">${F.f}</p>
+    <div class="learned" style="margin-top:14px">${L.icon('check')}<span>${F.label} came in from ${g.haveFrom(D, F.acct)}. I skipped it, so nothing is counted twice.</span></div><div class="acts two">${C.btn('Pick another file', 'secondary', 'flow', 'file:back')}${C.btn('Done', 'primary', 'closeSheet')}</div>`;
+  const n = D.txns.filter(t => t.acct === F.acct).length;
+  return `<h2 class="t-screenTitle">Reading statement…</h2><p class="t-body mut" style="margin:4px 0 0">${F.f}</p><div class="progress"><i style="width:${(st.at || 0) / 3 * 100}%"></i></div><ul class="steps-list">${['Opened the file on this device', `Found ${n} transaction lines`, 'Checking for ones you already have'].map((s, i) => `<li class="${i < (st.at || 0) ? 'done' : ''}">${i < (st.at || 0) ? L.icon('check') : i === (st.at || 0) ? '<span class="spin"></span>' : '<span class="todo"></span>'}${s}</li>`).join('')}</ul>`; };
+
+/* ---------------- thread + phone ---------------- */
+ai.threadHTML = (S, V) => (S.thread || []).map(m => {
+  if (m.k === 'user') return `<div class="bub user" style="animation:none">${esc(m.text)}</div>`;
+  if (m.k === 'typing') return C.bubbleBot('', '', true);
+  if (m.k === 'layout') return answerGroup(m, V, S);
+  if (m.k === 'note') return C.bubbleBot(m.text, m.cap);
+  return ''; }).join('');
+g.navbar = active => `<nav class="navbar two" role="tablist">${[['home', 'Home'], ['ledger', 'Ledger']].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${active === k}" ${A('tab', k)}>${L.icon(k)}<span>${l}</span></button>`).join('')}</nav>`;
+g.phoneInner = (S, D) => { const V = L.view(D); let r = L.hasData(D) ? S.route : 'onboarding'; if (r !== 'onboarding' && !S.setupDone) r = 'setup';
+  const SCR = Object.assign({}, ai.screens, SC); const html = SCR[r](S, D, V); const tabbed = !['onboarding', 'setup'].includes(r);
+  let sheet = ''; if (S.sheet) { const [k, ...rest] = S.sheet.split(':'); const arg = rest.join(':'); const fn = SH[k] || ai.sheets[k]; const inner = fn ? fn(S, D, arg) : (L.sheets[k] ? L.sheets[k](S, V, arg) : '');
+    sheet = C.sheet(inner, { id: S.sheet, open: !S.sheetClosed }); if (k === 'thread') sheet = sheet.replace('class="sheet"', 'class="sheet thread"'); }
+  const dock = tabbed ? C.composerAI(S) : ''; const tab = ['home', 'goals', 'goal'].includes(r) ? 'home' : 'ledger';
+  const pad = tabbed ? ` style="padding-bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + ${S.showSuggest ? 120 : 84}px)"` : '';
+  return `${C.statusbar(D.time)}<main class="screen${tabbed ? '' : ' no-tabs'}" data-route="${r}"${pad}>${html}</main>${dock}${tabbed ? g.navbar(tab) : ''}${S.toast ? `<div class="toast" role="status"${tabbed ? '' : ' style="bottom:24px"'}><span>${S.toast}</span>${S.undo ? C.textBtn('Undo', 'undoToast') : ''}</div>` : ''}${sheet}<div class="homebar"></div>`; };
+g.phone = (S, D) => `<div class="phone lx" data-theme="${S.theme}">${g.phoneInner(S, D)}</div>`;
+})(window);
+</script>
 <script>Lumen.applyTokens(JSON.parse(document.getElementById('tokens').textContent));</script>
 <script>(function () {
-const L = Lumen, T = L.T, ai = L.ai;
+const L = Lumen, T = L.T, ai = L.ai, g = L.gen;
 const app = document.getElementById('app');
 const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-let D = L.seed();
-const fresh = () => ({ route: 'today', stack: [], ledgerSeg: 0, thread: [], draft: '', sheet: null, swipeOpen: null, model: 'preview', brief: {}, qdone: {}, learned: {}, pins: [], fixed: {}, flow: null, filterAcct: null, query: '' });
+const fresh = () => ({ route: 'home', stack: [], ledgerSeg: 0, thread: [], draft: '', sheet: null, swipeOpen: null, model: 'preview', acts: {}, qdone: {}, learned: {}, pins: [], fixed: {}, flow: null, filterAcct: null, query: '',
+  scen: 'import', srcLog: [], goals: [], setupDone: false, setupSel: [], setupCustom: [], answers: {}, props: {}, oneoff: [], goalId: null });
 const S = Object.assign({ theme: LS.get('lumen-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), proto: true }, fresh());
-const seen = new Set(LS.get('lumen4-wt-seen', []));
+let D = g.build(S);
+const seen = new Set(LS.get('lumen5-wt-seen', []));
 let anim = '', toastTimer = null, undoFn = null, busy = false, suppressClick = false;
 const WT = {
-  onboarding: ['Bring your money in, don’t type it', ['Three ways in: connect your bank, connect email so Lumen finds your e-statements, or upload a PDF/CSV statement.', 'Everything is read-only and parsed on this device.', 'No sample data yet? Tap “Try it with sample data”.']],
-  today: ['Today is a briefing, not a dashboard', ['The on-device model writes 2–4 lines a day. Each one is a card you can act on: approve, fix, snooze or ask why.', 'No balance up top. Balances show up only when you ask, or in Accounts.', '“To check” collects what came in from statements. The composer at the bottom is for questions and quick fixes like “move Grab to Transport”.', 'Answers come back as charts and tables. Pin one and it lives here.']],
+  onboarding: ['Bring your money in, don’t type it', ['Three ways in: connect your bank, connect email so Lumen finds your e-statements, or upload a PDF/CSV statement.', 'Everything is read-only and parsed on this device.', 'Next you’ll tell the accountant what to keep an eye on.']],
+  setup: ['Tell it what matters', ['Goals and tasks in plain words: save for something, cap a category, pay a card in full, get warned about big bills, get tax paperwork ready.', 'Pick ideas or type your own. Home is built around whatever you choose.']],
+  home: ['Home is the current state, as the model sees it', ['The on-device model composes this screen. It doesn’t get a fixed layout, only a set of components: goal progress, alerts, questions, charts, tables, actions.', 'Every number comes from the app’s ledger. The model only names which number to show. Tap “Layout” to see the JSON it sent.', 'Try the composer: “Get my tax deductions ready for March” or “drop the dining goal”. Home changes.', 'Demo: tap “On this device” to switch scenarios and watch Home recompose.']],
+  goals: ['Your goals', ['Everything you asked the accountant to watch. Pause, change the amount or remove any of them.', 'You can also just say it in the composer.']],
+  goal: ['One goal, in detail', ['Composed by the model from the same components: progress, a chart, the transactions behind it, questions.', 'Pause and Remove are app controls, always in the same place.']],
   ledger: ['Ledger is the raw record', ['Every imported transaction, with search and account filters. A ✦ means the model picked the category.', 'Swipe left to delete; it asks first and you can undo.', 'Budgets and Recurring are segments here. Sources and Accounts are the two icons up top.']],
   accounts: ['Balances on demand', ['Each account with its balance. Tap one to see just its transactions.', 'Totals are computed by the app from the ledger, never by the model.']],
-  sources: ['Where the data comes from', ['Connected sources with their last sync. Sync now pulls anything new.', 'Add the sources you skipped during setup.']]
+  sources: ['Where the data comes from', ['Connected sources with their last sync. Sync now pulls anything new.', 'Statements you already have are skipped, so nothing is counted twice.']]
 };
-const wtKey = () => L.hasData(D) ? S.route : 'onboarding';
+const curRoute = () => !L.hasData(D) ? 'onboarding' : !S.setupDone ? 'setup' : S.route;
 const setTheme = t => { S.theme = t; LS.set('lumen-theme', t); document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = T.color[t].paper; };
 function render() {
-  const sc = app.querySelector('.screen'); const keep = sc && sc.dataset.route === S.route && !anim ? sc.scrollTop : 0;
-  const ts = app.querySelector('#tscroll'); const hadThread = !!ts;
+  const sc = app.querySelector('.screen'); const keep = sc && sc.dataset.route === curRoute() && !anim ? sc.scrollTop : 0;
   const focused = document.activeElement && document.activeElement.id;
   app.dataset.theme = S.theme;
-  let html = ai.phoneInner(S, D); if (S.wt) html += wtSheet();
+  let html = g.phoneInner(S, D); if (S.wt) html += wtSheet();
   app.innerHTML = html;
   const ns = app.querySelector('.screen'); if (ns) { ns.scrollTop = keep; if (anim) { ns.classList.add(anim); anim = ''; } }
   const nt = app.querySelector('#tscroll'); if (nt) nt.scrollTop = nt.scrollHeight;
   if (focused === 'ai-input' && app.querySelector('#ai-input')) app.querySelector('#ai-input').focus();
   wire();
 }
-function wtSheet() { const k = wtKey(); const [title, pts] = WT[k]; const keys = Object.keys(WT);
+function wtSheet() { const k = curRoute(); const [title, pts] = WT[k] || WT.home; const keys = Object.keys(WT);
   return `<div class="sheet-layer wt${S.wtClosed ? ' closed' : ''}" data-sheet="wt"><div class="scrim" data-act="wtClose"></div><div class="sheet" role="dialog" aria-label="About this screen"><div class="grab"><div class="handle"></div></div>
   <p class="t-section" style="color:var(--c-accent)">About this screen · ${keys.indexOf(k) + 1} of ${keys.length}</p><h2 class="t-screenTitle" style="margin-top:8px">${title}</h2>
   <ul class="wt-list">${pts.map(p => `<li>${p}</li>`).join('')}</ul><div class="acts">${L.C.btn('Got it', 'primary', 'wtClose', '', { block: true })}</div>
-  <div class="wt-links"><button class="tbtn" data-act="theme">${S.theme === 'dark' ? 'Light' : 'Dark'} mode</button><a class="tbtn" href="design-system.html">Design system</a><a class="tbtn" href="storyboard.html">Storyboard</a><a class="tbtn" href="v1-dashboard.html">Old v1</a><button class="tbtn" data-act="reset">Start over</button></div></div></div>`; }
-function maybeWT() { const k = wtKey(); if (!seen.has(k)) { seen.add(k); LS.set('lumen4-wt-seen', [...seen]); openWT(); } }
+  <div class="wt-links"><button class="tbtn" data-act="theme">${S.theme === 'dark' ? 'Light' : 'Dark'} mode</button><a class="tbtn" href="design-system.html">Design system</a><a class="tbtn" href="storyboard.html">Storyboard</a><a class="tbtn" href="v4-today.html">Old v4</a><button class="tbtn" data-act="reset">Start over</button></div></div></div>`; }
+function maybeWT() { const k = curRoute(); if (!seen.has(k)) { seen.add(k); LS.set('lumen5-wt-seen', [...seen]); openWT(); } }
 function openWT() { S.wt = true; S.wtClosed = true; render(); requestAnimationFrame(() => requestAnimationFrame(() => { S.wtClosed = false; const l = app.querySelector('.wt'); l && l.classList.remove('closed'); })); }
 function closeWT() { const l = app.querySelector('.wt'); if (!l) { S.wt = false; return; } l.classList.add('closed'); setTimeout(() => { S.wt = false; render(); }, T.motion.sheet.exitMs); }
 function openSheet(id) { S.sheet = id; S.sheetClosed = true; render(); requestAnimationFrame(() => requestAnimationFrame(() => { S.sheetClosed = false; const l = app.querySelector('.sheet-layer:not(.wt)'); l && l.classList.remove('closed'); })); }
 function swapSheet(id) { S.sheet = id; S.sheetClosed = false; render(); }
+function sheet(id) { if (S.sheet) swapSheet(id); else openSheet(id); }
 function closeSheet(then) { const l = app.querySelector('.sheet-layer:not(.wt)'); if (!l) { S.sheet = null; then && then(); render(); return; } l.classList.add('closed'); busy = true; setTimeout(() => { busy = false; S.sheet = null; S.flow = null; if (then) then(); render(); }, T.motion.sheet.exitMs); }
 function toast(msg, undo) { S.toast = msg; undoFn = undo || null; S.undo = !!undo; render(); clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast = null; S.undo = false; undoFn = null; render(); }, undo ? 5000 : 2600); }
 function go(route, { push } = {}) { if (push) S.stack.push(S.route); else S.stack = []; anim = push ? 'push' : 'fade'; S.route = route; S.swipeOpen = null; render(); maybeWT(); }
-function finishImport(src, msg, after) { L.importSource(D, src); if (src === 'email') D.sources.email.accts = S.emailAccts || ['chk', 'sav', 'visa'];
-  closeSheet(() => { S.route = after || 'today'; S.stack = []; toast(msg); setTimeout(maybeWT, 600); }); }
+function addSrc(e, msg) { S.srcLog.push(e); g.applySrc(D, e); closeSheet(() => { if (S.setupDone) { S.route = 'home'; S.stack = []; } toast(msg); setTimeout(maybeWT, 600); }); }
 function runSteps(n, ms, done) { S.flow.at = 0; render(); let i = 0; const tick = () => { i++; if (!S.flow) return; S.flow.at = i; render(); if (i < n) setTimeout(tick, ms); else setTimeout(done, ms * 0.7); }; setTimeout(tick, ms); }
-function threadPush(m) { S.thread.push(m); }
-function askAI(q) { q = (q || '').trim(); if (!q) return; S.draft = ''; S.showSuggest = false; if (!S.sheet || !S.sheet.startsWith('thread')) { S.thread = S.thread || []; threadPush({ k: 'user', text: q }); threadPush({ k: 'typing' }); openSheet('thread'); }
-  else { threadPush({ k: 'user', text: q }); threadPush({ k: 'typing' }); render(); }
-  setTimeout(() => { const i = S.thread.findIndex(m => m.k === 'typing'); if (i >= 0) S.thread.splice(i, 1, ai.respond(S, D, q)); render(); }, 850 + Math.random() * 400); }
-const WHY = { rent: 'Why did you flag rent?', dining: 'Why is dining under usual?', off: 'Why do these charges look off?' };
+const V = () => L.view(D);
+function askAI(q) { q = (q || '').trim(); if (!q) return; S.draft = ''; S.showSuggest = false;
+  S.thread.push({ k: 'user', text: q }, { k: 'typing' }); if (!S.sheet || !S.sheet.startsWith('thread')) openSheet('thread'); else render();
+  setTimeout(() => { const i = S.thread.findIndex(m => m.k === 'typing'); if (i >= 0) S.thread.splice(i, 1, g.model.answer(S, V(), q)); render(); }, 850 + Math.random() * 400); }
+const findBlock = key => { for (const m of S.thread.concat(S.pins)) { if (!m.layout) continue; const b = (m.layout.blocks || []).find(x => x.key === key); if (b) return b; } return null; };
+const goalById = id => S.goals.find(x => x.id === id);
+const goalText = gl => gl.kind === 'save' ? `Save ${L.money(gl.target, { plain: true, cents: false })} for ${gl.name} by ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+gl.by.slice(5, 7) - 1]}` : gl.kind === 'cap' ? `Keep ${L.catName[gl.cat].toLowerCase()} under ${L.money(gl.cap, { plain: true, cents: false })}/month` : gl.kind === 'bills' ? `Tell me before any bill over ${L.money(gl.over, { plain: true, cents: false })}` : gl.text;
+function addGoal(gl, msg = 'Added. Home is rebuilt around it.') { if (goalById(gl.id)) { toast('You already have that goal'); return; } S.goals.push(gl); toast(msg, () => { S.goals = S.goals.filter(x => x !== gl); }); }
+const WHYQ = { off: 'Why do these charges look off?', dplan: 'Why that much a day?', jremind: 'Why did you flag Japan?' };
 const ACT = {
-  noop() {}, tab(r) { if (S.sheet) S.sheet = null; go(r); }, go(r) { go(r, { push: true }); }, back() { S.route = S.stack.pop() || 'ledger'; anim = 'pop'; render(); },
+  noop() {}, tab(r) { if (S.sheet) S.sheet = null; go(r); }, go(r) { go(r, { push: true }); }, back() { S.route = S.stack.pop() || 'home'; anim = 'pop'; render(); },
   theme() { setTheme(S.theme === 'dark' ? 'light' : 'dark'); render(); }, help() { openWT(); }, wtClose() { closeWT(); },
-  sheet(a) { if (S.sheet) swapSheet(a); else openSheet(a); }, closeSheet() { closeSheet(); },
-  reset() { D = L.seed(); Object.assign(S, fresh()); seen.clear(); LS.set('lumen4-wt-seen', []); S.wt = false; render(); maybeWT(); },
-  sample() { L.importSource(D, 'bank'); L.importSource(D, 'email'); S.route = 'today'; toast('Loaded sample statements from KBank, SCB and KTC'); setTimeout(maybeWT, 500); },
-  connect(src) { S.flow = { step: 'pick' }; const id = { bank: 'connectBank', email: 'connectEmail', file: 'upload' }[src]; if (S.sheet) swapSheet(id); else openSheet(id); },
+  sheet(a) { sheet(a); }, closeSheet() { closeSheet(); },
+  reset() { const th = S.theme; Object.assign(S, fresh()); S.theme = th; D = g.build(S); seen.clear(); LS.set('lumen5-wt-seen', []); S.wt = false; render(); maybeWT(); },
+  sample() { S.srcLog = [{ type: 'bank' }, { type: 'email', accts: ['chk', 'sav', 'visa'] }]; S.goals = ['japan', 'dining', 'ktc', 'bills'].map(g.newGoal); S.setupDone = true; S.scen = 'mid'; D = g.build(S); S.route = 'home'; toast('Sample data: Mara, mid-December, 4 goals'); setTimeout(maybeWT, 500); },
+  connect(src) { S.flow = { step: 'pick' }; sheet({ bank: 'connectBank', email: 'connectEmail', file: 'upload' }[src]); },
   flow(a) { const [src, step, x] = a.split(':');
-    if (src === 'bank') { if (step === 'consent') { S.flow = { step: 'consent' }; render(); } if (step === 'progress') { S.flow = { step: 'progress' }; runSteps(3, 700, () => finishImport('bank', `Pulled ${D.txns.filter(t => t.acct === 'chk').length} transactions from KBank`)); } }
+    if (src === 'bank') { if (step === 'consent') { S.flow = { step: 'consent' }; render(); } if (step === 'progress') { S.flow = { step: 'progress' }; runSteps(3, 700, () => addSrc({ type: 'bank' }, `Connected KBank · ${D.txns.filter(t => t.acct === 'chk').length} transactions`)); } }
     if (src === 'email') { if (step === 'search') { S.flow = { step: 'search' }; render(); setTimeout(() => { if (S.flow) { S.flow.step = 'found'; S.flow.sel = { KBank: true, SCB: true, KTC: true }; render(); } }, 1400); }
       if (step === 'toggle') { S.flow.sel[x] = !S.flow.sel[x]; render(); }
-      if (step === 'import') { const map = { KBank: 'chk', SCB: 'sav', KTC: 'visa' }; S.emailAccts = Object.keys(S.flow.sel).filter(k => S.flow.sel[k]).map(k => map[k]); if (!S.emailAccts.length) return; finishImport('email', `Imported ${S.emailAccts.length} statements · ${D.txns.filter(t => S.emailAccts.includes(t.acct)).length} transactions`); } }
-    if (src === 'file') { S.flow = { step: 'read' }; runSteps(3, 750, () => finishImport('file', `${D.txns.filter(t => t.acct === 'visa').length} transactions proposed. Check them in Today.`)); } },
+      if (step === 'import') { const map = { KBank: 'chk', SCB: 'sav', KTC: 'visa' }; const all = Object.keys(S.flow.sel).filter(k => S.flow.sel[k]).map(k => map[k]); const nw = all.filter(a => !g.haveFrom(D, a)); const skipped = Object.values(map).filter(a => g.haveFrom(D, a)).length; if (!nw.length) return;
+        const prev = (D.sources.email && D.sources.email.accts) || []; addSrc({ type: 'email', accts: prev.concat(nw) }, `Imported ${nw.length} statement${nw.length > 1 ? 's' : ''}${skipped ? ` · skipped ${skipped} you already had` : ''}`); } }
+    if (src === 'file') { if (step === 'back') { S.flow = { step: 'pick' }; render(); return; }
+      if (step === 'pick') { if (g.haveFrom(D, x)) { S.flow = { step: 'dup', acct: x }; render(); return; } S.flow = { step: 'read', acct: x }; runSteps(3, 750, () => addSrc({ type: 'file', acct: x }, `${D.txns.filter(t => t.acct === x).length} transactions read. Check them on Home.`)); } } },
   syncNow(src) { const srcs = src === 'all' ? Object.keys(D.sources).filter(k => D.sources[k]) : [src]; srcs.forEach(k => D.sources[k].syncing = true); render();
-    setTimeout(() => { srcs.forEach(k => { D.sources[k].syncing = false; D.sources[k].at = '19:14'; D.sources[k].when = 'Today'; });
-      const vis = L.visibleAccts(D); let n = 0; if (vis.has('chk') && !D.txns.find(t => t.id === 't14')) { D.txns.splice(12, 0, Object.assign({}, D.syncExtra)); n = 1; }
+    setTimeout(() => { srcs.forEach(k => { D.sources[k].syncing = false; D.sources[k].at = D.time; D.sources[k].when = ''; });
+      let n = 0; if (L.visibleAccts(D).has('chk') && !D.txns.find(t => t.id === 't14')) { D.txns.push(Object.assign({}, D.syncExtra)); n = 1; }
       toast(n ? 'Synced. 1 new transaction: Tops Daily −฿312' : 'Synced. Nothing new.'); }, 1200); },
-  brief(a) { const [id, st] = a.split(':'); S.brief[id] = st; if (st === 'snooze') toast('Snoozed until tomorrow', () => { delete S.brief[id]; }); else render(); },
-  briefUndo(id) { delete S.brief[id]; render(); },
-  why(id) { S.thread = [{ k: 'user', text: WHY[id] }, { k: 'typing' }]; openSheet('thread'); setTimeout(() => { S.thread.splice(1, 1, { k: 'answer', id }); render(); }, 900); },
-  fixCharge(a) { const V = L.view(D); const o = ai.offCharges(V);
+  setupToggle(id) { const s = S.setupSel; const i = s.indexOf(id); if (i >= 0) s.splice(i, 1); else s.push(id); render(); },
+  setupAdd() { const el = app.querySelector('#goal-input'); const t = el && el.value.trim(); if (!t) return; const p = g.parseGoal(t) || { id: 'c' + Date.now().toString(36), kind: 'custom', status: 'active', text: t }; S.setupCustom.push(p); S.goalDraft = ''; render(); },
+  setupRemove(i) { S.setupCustom.splice(+i, 1); render(); },
+  setupDone() { const ids = S.setupSel.slice(); S.goals = ids.map(g.newGoal).concat(S.setupCustom.filter(c => !ids.includes(c.id))); S.setupDone = true; S.route = 'home'; anim = 'fade'; render(); toast(`Home is built around ${S.goals.length} goal${S.goals.length > 1 ? 's' : ''}`); setTimeout(maybeWT, 500); },
+  setupSkip() { S.setupDone = true; S.route = 'home'; render(); setTimeout(maybeWT, 300); },
+  act(a) { const [id, st] = a.split(':'); S.acts[id] = st; if (st === 'snooze') toast('Snoozed until tomorrow', () => { delete S.acts[id]; }); else render(); },
+  actUndo(id) { delete S.acts[id]; render(); },
+  why(id) { S.thread.push({ k: 'user', text: WHYQ[id] || 'Why?' }, { k: 'typing' }); openSheet('thread'); setTimeout(() => { const i = S.thread.findIndex(m => m.k === 'typing'); S.thread.splice(i, 1, { k: 'layout', key: 'why' + Date.now(), layout: g.model.why(S, V(), id) }); render(); }, 900); },
+  answerQ(a) { const [id, v] = a.split(':'); if (id === 'first') { const gl = g.newGoal(v); if (!goalById(v)) S.goals.push(gl); S.answers = Object.assign({}, S.answers); render(); toast('Added. Home is rebuilt around it.', () => { S.goals = S.goals.filter(x => x !== gl); }); return; }
+    S.answers[id] = v; if (id === 'oneoff' && v === 'yes') { const t = D.txns.find(x => x.payee === 'Charcoal Room'); if (t) S.oneoff = [t.id]; }
+    const tax = goalById('tax'); if (id === 'ssf' && tax) { const it = tax.items.find(i => i.id === 'ssf'); it.na = v === 'no'; it.d = v === 'yes' ? 'Upload the certificate PDF in Sources' : v === 'unsure' ? 'I’ll ask again in January' : it.d; } render(); },
+  qUndo(id) { delete S.answers[id]; if (id === 'oneoff') S.oneoff = []; const tax = goalById('tax'); if (id === 'ssf' && tax) { const it = tax.items.find(i => i.id === 'ssf'); it.na = false; it.d = g.GOALS.tax.items[1].d; } render(); },
+  taxItem(id) { const it = goalById('tax').items.find(i => i.id === id); if (it.na) { it.na = false; delete S.answers.ssf; } else it.done = !it.done; render(); },
+  openGoal(id) { S.goalId = id; if (S.sheet) closeSheet(() => go('goal', { push: true })); else go('goal', { push: true }); },
+  pauseGoal(id) { const gl = goalById(id); gl.status = gl.status === 'paused' ? 'active' : 'paused'; const p = gl.status === 'paused'; const after = () => toast(p ? 'Paused. Home hides it.' : 'Resumed', () => { gl.status = p ? 'active' : 'paused'; }); if (S.sheet) closeSheet(after); else after(); },
+  removeGoal(id) { const i = S.goals.findIndex(x => x.id === id); const gl = S.goals[i]; S.goals.splice(i, 1); closeSheet(() => { if (S.route === 'goal') { S.route = S.stack.pop() || 'goals'; } toast('Goal removed', () => S.goals.splice(i, 0, gl)); }); },
+  saveGoal(id) { const gl = goalById(id); const el = app.querySelector('#goal-amt'); const v = Math.round(+String(el ? el.value : '').replace(/[^\d.]/g, '')); if (!v) return; const f = gl.kind === 'save' ? 'target' : gl.kind === 'cap' ? 'cap' : 'over'; const old = [gl[f], gl.text]; gl[f] = v; gl.text = goalText(gl); closeSheet(() => toast('Updated. Home is rebuilt.', () => { gl[f] = old[0]; gl.text = old[1]; })); },
+  addGoalChip(id) { const gl = g.newGoal(id); closeSheet(() => addGoal(gl)); },
+  addGoalText() { const el = app.querySelector('#goal-input'); const t = el && el.value.trim(); if (!t) return; const gl = g.parseGoal(t) || { id: 'c' + Date.now().toString(36), kind: 'custom', status: 'active', text: t }; closeSheet(() => addGoal(gl)); },
+  propDo(k) { const b = findBlock(k); if (!b) return;
+    if (b.op === 'addGoal') { if (!goalById(b.goal.id)) S.goals.push(b.goal); }
+    if (b.op === 'removeGoal') { b.idx = S.goals.findIndex(x => x.id === b.goalId); b.removed = S.goals[b.idx]; S.goals.splice(b.idx, 1); }
+    if (b.op === 'pauseGoal') goalById(b.goalId).status = 'paused';
+    if (b.op === 'move') { const f = { type: 'move', txn: b.txn, cat: b.cat }; ai.applyFix(D, f); b.from = f.from; b._f = f; if (b.txn === 't6') { S.qdone.grab = true; } }
+    S.props[k] = 'done'; render(); },
+  propUndo(k) { const b = findBlock(k); if (!b) return;
+    if (b.op === 'addGoal') S.goals = S.goals.filter(x => x.id !== b.goal.id);
+    if (b.op === 'removeGoal' && b.removed) S.goals.splice(b.idx, 0, b.removed);
+    if (b.op === 'pauseGoal') goalById(b.goalId).status = 'active';
+    if (b.op === 'move' && b._f) { ai.revertFix(D, b._f); if (b.txn === 't6') { delete S.qdone.grab; D.txns.find(t => t.id === 't6').auto = 0.62; } }
+    S.props[k] = 'undone'; render(); },
+  propCancel(k) { S.props[k] = 'undone'; render(); },
+  fixDo(k) { ACT.propDo(k); }, fixUndo(k) { ACT.propUndo(k); }, fixCancel(k) { ACT.propCancel(k); },
+  goHome() { closeSheet(() => { S.route = 'home'; S.stack = []; anim = 'fade'; }); },
+  json(k) { sheet('json:' + k); },
+  fixCharge(a) { const o = ai.offCharges(V());
     if (a === 'dup') { const x = o.find(z => z.id === 'dup'); const f = { type: 'dup', txn: x.txn }; ai.applyFix(D, f); S.fixed = { any: true, dup: true, last: f }; }
     else { const t = D.txns.find(z => z.payee === 'AIS Fibre'); t.ok = true; S.fixed = Object.assign(S.fixed, { any: true, last: { type: 'ok', t } }); if (a === 'aiscall') toast('Reminder set: call AIS tomorrow'); }
-    if (!ai.offCharges(L.view(D)).length) S.brief.off = 'approve'; render(); },
-  fixUndoCharge() { const f = S.fixed.last; if (!f) return; if (f.type === 'ok') f.t.ok = false; else ai.revertFix(D, f); delete S.brief.off; S.fixed = {}; render(); },
+    render(); },
+  fixUndoCharge() { const f = S.fixed.last; if (!f) return; if (f.type === 'ok') f.t.ok = false; else ai.revertFix(D, f); S.fixed = {}; render(); },
   queue(a) { const [id, v] = a.split(':'); const t6 = D.txns.find(t => t.id === 't6');
     if (id === 'grab') { if (v === t6.cat) { t6.auto = null; S.learned.grab = 'Kept Grab as Dining.'; } else { const f = { type: 'move', txn: 't6', cat: v }; ai.applyFix(D, f); S.qfix = f; S.learned.grab = `Got it, Grab is ${L.catName[v]} from now on.`; } S.qdone.grab = true; }
     if (id === 'spotify') { if (v === 'approve') { D.recurring.splice(4, 0, { id: 'r4', payee: 'Spotify', cat: 'subscriptions', acct: 'visa', amt: -149, next: '2027-01-03', cadence: 'Monthly' }); S.learned.spotify = 'Tracking Spotify as monthly. It’s in Ledger › Recurring.'; } else S.learned.spotify = 'Okay, Spotify isn’t recurring.'; S.qdone.spotify = true; }
@@ -1060,31 +1568,30 @@ const ACT = {
     if (id === 'spotify') D.recurring = D.recurring.filter(r => r.id !== 'r4'); if (id === 'transport') D.budgets = D.budgets.filter(b => b.cat !== 'transport'); if (id === 'batch') D.pending = S.batchUndo || [];
     delete S.learned[id]; delete S.qdone[id]; render(); },
   askAI(q) { askAI(q); }, sendAI() { const i = app.querySelector('#ai-input'); askAI(i ? i.value : S.draft); },
-  fixDo(k) { const f = S.thread.find(m => m.key === k); ai.applyFix(D, f); f.status = 'done'; if (f.type === 'move' && f.txn === 't6') { S.qdone.grab = true; S.learned.grab = `Got it, Grab is ${L.catName[f.cat]} from now on.`; } if (f.type === 'dup' && !ai.offCharges(L.view(D)).length) S.brief.off = 'approve'; render(); },
-  fixUndo(k) { const f = S.thread.find(m => m.key === k); ai.revertFix(D, f); f.status = 'undone'; if (f.txn === 't6') { delete S.qdone.grab; delete S.learned.grab; D.txns.find(t => t.id === 't6').auto = 0.62; } delete S.brief.off; render(); },
-  fixCancel(k) { const f = S.thread.find(m => m.key === k); f.status = 'undone'; render(); },
-  pin(id) { if (!S.pins.includes(id)) S.pins.unshift(id); toast('Pinned to Today', () => { S.pins = S.pins.filter(x => x !== id); }); },
-  unpin(id) { S.pins = S.pins.filter(x => x !== id); toast('Unpinned', () => S.pins.unshift(id)); },
-  model() { if (S.sheet) swapSheet('model'); else openSheet('model'); }, pickModel(k) { S.model = k; render(); },
+  pin(k) { const it = S.thread.find(m => m.key === k); if (!it || S.pins.some(p => p.key === k)) return; S.pins.unshift({ key: k, layout: it.layout }); toast('Pinned to Home', () => { S.pins = S.pins.filter(x => x.key !== k); }); },
+  unpin(k) { const i = S.pins.findIndex(x => x.key === k); const p = S.pins[i]; S.pins.splice(i, 1); toast('Unpinned', () => S.pins.splice(i, 0, p)); },
+  model() { sheet('model'); }, pickModel(k) { S.model = k; render(); },
+  scen(k) { S.scen = k; D = g.build(S); S.acts = {}; S.answers = {}; S.oneoff = []; S.qdone = {}; S.learned = {}; S.fixed = {}; S.thread = []; closeSheet(() => { S.route = 'home'; S.stack = []; anim = 'fade'; toast(`${g.SCEN[k][0]}. Home recomposed.`); }); },
   saved(msg) { closeSheet(() => toast(msg)); },
   lseg(i) { S.ledgerSeg = +i; render(); }, filter(a) { S.filterAcct = a || null; render(); },
   acctFilter(id) { S.filterAcct = id; S.ledgerSeg = 0; S.stack = []; anim = 'pop'; S.route = 'ledger'; render(); },
-  txn(id) { if (S.swipeOpen) { S.swipeOpen = null; render(); return; } openSheet('txn:' + id); },
-  confirmDelete(id) { if (S.sheet) swapSheet('confirmDelete:' + id); else openSheet('confirmDelete:' + id); },
-  doDelete(id) { const i = D.txns.findIndex(t => t.id === id); if (i < 0) return; const t = D.txns[i]; D.txns.splice(i, 1); S.swipeOpen = null;
-    closeSheet(() => toast(`Deleted ${t.payee}`, () => D.txns.splice(i, 0, t))); },
+  txn(id) { if (S.swipeOpen) { S.swipeOpen = null; render(); return; } sheet('txn:' + id); },
+  confirmDelete(id) { sheet('confirmDelete:' + id); },
+  doDelete(id) { const i = D.txns.findIndex(t => t.id === id); if (i < 0) return; const t = D.txns[i]; D.txns.splice(i, 1); S.swipeOpen = null; closeSheet(() => toast(`Deleted ${t.payee}`, () => D.txns.splice(i, 0, t))); },
   undoToast() { if (undoFn) undoFn(); undoFn = null; S.toast = null; S.undo = false; render(); },
   editTxn() {}, viewActivity(id) { closeSheet(() => { S.filterAcct = id; S.ledgerSeg = 0; S.stack = []; S.route = 'ledger'; }); }, undo() { ACT.undoToast(); }, clearFilter() { ACT.filter(''); },
   formCat(c) { S.form = Object.assign(S.form || {}, { cat: c }); render(); }, formAcct(a) { S.form = Object.assign(S.form || {}, { acct: a }); render(); }
 };
 app.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || !app.contains(el) || busy) return; if (suppressClick) { suppressClick = false; e.preventDefault(); return; }
-  const a = el.dataset.act; if (ACT[a]) { e.preventDefault(); ACT[a](el.dataset.arg); } });
+  const a = el.dataset.act; if (ACT[a]) { e.preventDefault(); e.stopPropagation(); ACT[a](el.dataset.arg); } });
 app.addEventListener('focusin', e => { if (e.target.id === 'ai-input' && !S.showSuggest && !(S.sheet || '').startsWith('thread')) { S.showSuggest = true; render(); } });
 app.addEventListener('focusout', e => { if (e.target.id === 'ai-input') setTimeout(() => { if (document.activeElement && document.activeElement.id === 'ai-input') return; if (S.showSuggest) { S.showSuggest = false; render(); } }, 250); });
 app.addEventListener('input', e => {
   if (e.target.id === 'search-input') { S.query = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = ai.screens.ledger(S, D, L.view(D)); app.querySelector('#act-list').innerHTML = tmp.querySelector('#act-list').innerHTML; wireSwipe(); }
+  if (e.target.id === 'goal-input') S.goalDraft = e.target.value;
   if (e.target.id === 'ai-input') { S.draft = e.target.value; app.querySelectorAll('.composer .send').forEach(b => b.disabled = !e.target.value.trim()); } });
-app.addEventListener('keydown', e => { if (e.target.id === 'ai-input' && e.key === 'Enter') { e.preventDefault(); askAI(e.target.value); } });
+app.addEventListener('keydown', e => { if (e.target.id === 'ai-input' && e.key === 'Enter') { e.preventDefault(); askAI(e.target.value); }
+  if (e.target.id === 'goal-input' && e.key === 'Enter') { e.preventDefault(); (S.sheet === 'addGoal' ? ACT.addGoalText : ACT.setupAdd)(); } });
 function wireSwipe() {
   app.querySelectorAll('.txn').forEach(row => { const fg = row.querySelector('.fg'); const id = row.dataset.txn; const R = T.motion.swipeDelete.revealWidth; let x0, y0, dx = 0, base = 0, drag = false, decided = false;
     fg.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; decided = false; base = row.classList.contains('open') ? -R : 0; });
@@ -1109,7 +1616,7 @@ function wireSheets() {
 function wire() { wireSwipe(); wireSheets(); }
 function fit() { app.classList.toggle('fill', innerWidth < 520 || matchMedia('(display-mode: standalone)').matches); }
 addEventListener('resize', fit); fit(); setTheme(S.theme);
-const qp = new URLSearchParams(location.search); if (qp.has('nowt')) Object.keys(WT).forEach(k => seen.add(k)); if (qp.has('sample')) { L.importSource(D, 'bank'); L.importSource(D, 'email'); }
+const qp = new URLSearchParams(location.search); if (qp.has('nowt')) Object.keys(WT).forEach(k => seen.add(k)); if (qp.has('sample')) ACT.sample();
 render(); maybeWT();
 window.LumenProto = { S, ACT, render, get D() { return D; } };
 })();

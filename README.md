@@ -1,4 +1,4 @@
-# Lumen design (codename) — v4 AI-first
+# Lumen design (codename) — v5 goals-first, generative UI
 
 HTML design source for an on-device personal accountant app (Compose + SwiftUI codegen target).
 
@@ -6,6 +6,7 @@ HTML design source for an on-device personal accountant app (Compose + SwiftUI c
 - Design system: https://xplode-grok.github.io/lumen-design/design-system.html
 - Storyboard: https://xplode-grok.github.io/lumen-design/storyboard.html
 - Tokens: https://xplode-grok.github.io/lumen-design/tokens.json
-- Previous dashboard prototype (v1): https://xplode-grok.github.io/lumen-design/v1-dashboard.html · storyboard: v1-storyboard.html
+- Previous v4 prototype: https://xplode-grok.github.io/lumen-design/v4-today.html · storyboard: v4-storyboard.html
+- v1 dashboard prototype: v1-dashboard.html · v1-storyboard.html
 
-Renders: renders/ai-*.png (prototype tap-through), ds-*.png, sb-*.png; v1 renders in renders/v1/.
+Renders: renders/v5-*.png (prototype tap-through), ds-*.png, sb-*.png; v4 renders in renders/v4/, v1 in renders/v1/.
