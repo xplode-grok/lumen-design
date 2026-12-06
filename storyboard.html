@@ -230,6 +230,120 @@ input,textarea{font:inherit;color:inherit}
 .toast{position:absolute;left:var(--sp-screen);right:var(--sp-screen);bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + 12px);z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--r-row);background:var(--c-ink-primary);color:var(--c-paper);font:500 14px/1.3 var(--ff-ui)}
 .toast .tbtn{color:var(--c-paper);text-decoration:underline}
 .filterbar{display:flex;gap:8px;align-items:center;margin-top:12px}
+
+/* ================= AI-first (v4) components ================= */
+.navbar.two{grid-template-columns:1fr 1fr}
+.fm{display:inline-flex;align-items:center;gap:4px;font:var(--tw-caption) var(--ts-caption)/var(--tl-caption) var(--ff-ui);letter-spacing:var(--tk-caption);color:var(--c-accent);white-space:nowrap}
+.fm .icon{width:13px;height:13px}
+.fm .conf{color:var(--c-ink-secondary)}
+.calc{display:flex;align-items:center;gap:6px;font:var(--tw-caption) var(--ts-caption)/1.35 var(--ff-ui);color:var(--c-ink-secondary)}
+.calc .icon{width:13px;height:13px;flex:none}
+.today-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:6px}
+.lede{font:400 20px/26px var(--ff-display);letter-spacing:-.2px;margin:14px 0 4px}
+.brief{padding:16px 18px}
+.brief .bk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brief .bk .t-section{display:flex;align-items:center;gap:7px}
+.brief .bt{font:400 18px/24px var(--ff-display);letter-spacing:-.2px;margin:0}
+.brief .bd{font:var(--tw-body) var(--ts-body)/var(--tl-body) var(--ff-ui);color:var(--c-ink-secondary);margin:6px 0 0}
+.brief.done{opacity:1}
+.brief.done .bt{color:var(--c-ink-secondary);text-decoration:line-through;text-decoration-thickness:1px}
+.acts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn.sm{height:36px;padding:0 14px;border-radius:18px;font-size:14px}
+.btn.sm .icon{width:16px;height:16px}
+.tbtn.sm{font-size:14px;min-height:36px;padding:0 4px}
+.resolved{display:flex;align-items:center;gap:8px;margin-top:12px;font:500 14px/1.3 var(--ff-ui);color:var(--c-positive)}
+.resolved .tbtn{margin-left:auto}
+.qcount{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--c-ink-primary);color:var(--c-paper);font:600 12px/1 var(--ff-ui)}
+/* proposal / parse card */
+.proposal{padding:16px}
+.proposal .quote{font:italic 400 15px/1.35 var(--ff-display);color:var(--c-ink-secondary);margin:6px 0 12px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pchip{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;border-radius:14px;background:var(--c-field);border:var(--st-hairline) solid var(--c-rule);text-align:left;min-width:0}
+.pchip .k{font:500 11px/1 var(--ff-ui);letter-spacing:.3px;color:var(--c-ink-secondary);display:flex;align-items:center;gap:4px}
+.pchip .k .icon{width:11px;height:11px}
+.pchip .v{font:600 15px/1.2 var(--ff-ui);display:flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip.amt{grid-column:1 / -1}.pchip.amt .v{font:600 26px/1.1 var(--ff-display);letter-spacing:-.5px}
+.pchip.edit{outline:var(--st-focus) solid var(--c-ink-primary);outline-offset:-1px}
+.pchip input{all:unset;font:inherit;width:100%}
+.opts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.opts .chip{min-height:32px;font-size:13px;padding:0 11px}
+/* review queue */
+.qitem{padding:14px 16px}
+.qitem .qq{font:var(--tw-title) var(--ts-title)/1.3 var(--ff-ui);margin:6px 0 0}
+.qitem .qd{font:400 14px/1.35 var(--ff-ui);color:var(--c-ink-secondary);margin:4px 0 0}
+.qitem .chips{margin-top:12px}
+.qitem .chip{min-height:34px;font-size:14px}
+.learned{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:14px;border:var(--st-hairline) solid var(--c-positive);color:var(--c-ink-primary);font:500 14px/1.35 var(--ff-ui)}
+.learned .icon{color:var(--c-positive);width:18px;height:18px}
+/* generated answer card */
+.gen{padding:16px 18px}
+.gen .gh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gen .gt{font:400 20px/26px var(--ff-display);letter-spacing:-.2px;margin:8px 0 2px}
+.gen .gs{font:400 14px/1.35 var(--ff-ui);color:var(--c-ink-secondary);margin:0 0 12px}
+.hbars{display:flex;flex-direction:column;gap:10px}
+.hbar .l{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 14px/1.2 var(--ff-ui)}
+.hbar .l span:first-child{display:flex;align-items:center;gap:7px}
+.hbar .tr{height:8px;border-radius:4px;background:var(--c-track);margin-top:5px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;border-radius:4px}
+.gtable{width:100%;border-collapse:collapse;font:400 14px/1.3 var(--ff-ui)}
+.gtable td{padding:9px 0;border-top:var(--st-hairline) solid var(--c-rule);vertical-align:top}
+.gtable td:last-child{text-align:right;white-space:nowrap;font-weight:500;padding-left:12px}
+.gtable tr.sum td{border-top:var(--st-focus) solid var(--c-ink-primary);font-weight:600}
+.gtable .sub{display:block;font-size:12px;color:var(--c-ink-secondary);margin-top:1px}
+.verdict{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--c-field);border:var(--st-hairline) solid var(--c-rule);margin:12px 0 0;font:500 15px/1.35 var(--ff-ui)}
+.verdict b{font-family:var(--ff-display);font-weight:600}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:var(--st-hairline) solid var(--c-rule)}
+.pinned-tag{display:inline-flex;align-items:center;gap:4px;font:600 12px/1 var(--ff-ui);color:var(--c-ink-secondary)}
+.pinned-tag .icon{width:14px;height:14px}
+/* AI composer */
+.dock{position:absolute;left:0;right:0;bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator));padding:8px var(--sp-screen) 10px;background:var(--c-paper);border-top:var(--st-hairline) solid var(--c-rule);z-index:15}
+.dock.inside{position:static;border-top:var(--st-hairline) solid var(--c-rule);margin:0 calc(-1 * var(--sp-xl));padding:8px var(--sp-xl) 0;background:var(--c-surface)}
+.composer.ai{padding:0 5px 0 5px;gap:2px}
+.composer.ai input,.composer.ai .ph,.composer.ai .val{flex:1;min-width:0;padding-left:6px}
+.composer.ai .cb{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--c-ink-primary);flex:none}
+.composer.ai .cb .icon{width:22px;height:22px}
+.composer.ai .cb.att{border:var(--st-hairline) solid var(--c-rule);background:var(--c-paper)}
+.suggest{display:flex;gap:6px;overflow-x:auto;margin:0 calc(-1 * var(--sp-screen)) 8px;padding:0 var(--sp-screen);scrollbar-width:none}
+.suggest::-webkit-scrollbar{display:none}
+.suggest .prompt{max-width:none;white-space:nowrap;min-height:32px;padding:5px 12px;font-size:13px;font-weight:500}
+/* thread sheet */
+.sheet.thread{height:calc(100% - var(--sz-status-bar) - 6px);max-height:none;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(var(--sz-home-indicator) + 10px)}
+.thread .th-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.thread .tscroll{flex:1;overflow-y:auto;margin:0 calc(-1 * var(--sp-xl));padding:6px var(--sp-xl) 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.thread .tscroll > .card,.thread .tscroll > .botwrap{animation:rise var(--mo-bubble-ms) ease-out both}
+.thread .botwrap{max-width:100%;width:100%}
+.statusline{display:flex;align-items:center;gap:10px;font:500 14px/1.3 var(--ff-ui);color:var(--c-ink-secondary);padding:4px 2px}
+.attach .mi .sub{display:block;font:400 13px/1.3 var(--ff-ui);color:var(--c-ink-secondary);margin-top:3px}
+.attach .mi{min-height:64px}
+.tag-auto{display:inline-flex;align-items:center;margin-left:4px;color:var(--c-accent)}
+.tag-auto .icon{width:11px;height:11px}
+.empty-note{font:400 14px/1.4 var(--ff-ui);color:var(--c-ink-secondary);text-align:center;padding:10px 0}
+.src-card{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start;text-align:left;width:100%}
+.src-ic{width:44px;height:44px;border-radius:50%;border:var(--st-hairline) solid var(--c-rule);background:var(--c-paper);display:flex;align-items:center;justify-content:center;grid-row:1 / span 3;color:var(--c-ink-primary)}
+.src-ic .icon{width:22px;height:22px}
+.src-card .st{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.src-card .acts-row{grid-column:2;margin-top:10px}
+.ok-pip{width:7px;height:7px;border-radius:50%;background:var(--c-positive);display:inline-block}
+.mono{width:40px;height:40px;border-radius:50%;border:var(--st-hairline) solid var(--c-rule);display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--ff-ui);letter-spacing:.3px;background:var(--c-paper);flex:none}
+.pick{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 2px;border-top:var(--st-hairline) solid var(--c-rule);text-align:left}
+.pick:last-child{border-bottom:var(--st-hairline) solid var(--c-rule)}
+.pick .mid{flex:1;min-width:0}.pick .chev{color:var(--c-ink-tertiary)}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--c-rule);display:flex;align-items:center;justify-content:center;flex:none}
+.box.on{background:var(--c-accent);border-color:var(--c-accent);color:var(--c-on-accent)}
+.box .icon{width:16px;height:16px}
+.progress{height:6px;border-radius:3px;background:var(--c-track);overflow:hidden;margin:14px 0 8px}
+.progress i{display:block;height:100%;background:var(--c-accent);border-radius:3px;transition:width 300ms linear}
+.steps-list{margin:10px 0 0;padding:0;list-style:none}
+.steps-list li{display:flex;align-items:center;gap:10px;padding:8px 0;font:400 15px/1.3 var(--ff-ui);color:var(--c-ink-secondary)}
+.steps-list li.done{color:var(--c-ink-primary)}
+.steps-list li .icon{width:18px;height:18px;color:var(--c-positive)}
+.steps-list li .spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--c-track);border-top-color:var(--c-accent);animation:spin 800ms linear infinite;margin:1px}
+.steps-list li .todo{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--c-rule);margin:1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.onb .lede{font-size:26px;line-height:32px;margin:22px 0 8px}
+.pending-tag{font:600 11px/1 var(--ff-ui);letter-spacing:.3px;color:var(--c-ink-secondary);border:var(--st-hairline) solid var(--c-rule);border-radius:8px;padding:3px 6px;margin-left:6px}
+
+.lx .dock ~ .toast{bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + 76px)}
 </style>
 <style>
 body{background:#E9E5DC;color:#1A1612;font-family:Outfit,system-ui,sans-serif;margin:0}
@@ -237,12 +351,12 @@ body{background:#E9E5DC;color:#1A1612;font-family:Outfit,system-ui,sans-serif;ma
 .sbtop a{color:#1F6F68;font-weight:600;text-decoration:none;margin-left:14px}
 #sb{padding:24px}
 .sb-sec{background:#F3F0E8;border:1px solid #8A8276;border-radius:24px;padding:28px 32px;margin:0 auto 24px;width:max-content;max-width:none}
-.sb-h h1{font:400 40px/1.1 Fraunces,serif;letter-spacing:-.8px;margin:4px 0 8px}
+.sb-h>h1{font:400 40px/1.1 Fraunces,serif;letter-spacing:-.8px;margin:4px 0 8px}
 .kick{font:600 11px/1 Outfit;letter-spacing:1.2px;text-transform:uppercase;color:#5C534C;margin:0}
 .lede{font:400 16px/1.45 Outfit;color:#5C534C;max-width:620px;margin:0 0 8px}
 .flowblock{border-top:1px solid #8A8276;margin-top:22px;padding-top:16px}
-.flowblock h2{font:400 22px/1.2 Fraunces,serif;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
-.flowblock h2 span{font:600 12px Outfit;letter-spacing:1px;color:#1F6F68}
+.flowblock>h2{font:400 22px/1.2 Fraunces,serif;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.flowblock>h2>span{font:600 12px Outfit;letter-spacing:1px;color:#1F6F68}
 .flow{display:flex;align-items:center;gap:6px;margin-bottom:14px}
 .flow figure,.duo figure{margin:0;text-align:center}
 .flow figcaption,.duo figcaption{font:600 12px/1 Outfit;letter-spacing:.6px;text-transform:uppercase;color:#5C534C;margin-top:10px}
@@ -253,9 +367,9 @@ body{background:#E9E5DC;color:#1A1612;font-family:Outfit,system-ui,sans-serif;ma
 .duo{display:flex;gap:32px}
 .phone .screen *{pointer-events:none}
 </style></head><body>
-<div class="sbtop"><span><b style="font:600 18px Fraunces,serif">Lumen</b> · storyboard</span><span><a href="index.html">Prototype</a><a href="design-system.html">Design system</a></span></div>
+<div class="sbtop"><span><b style="font:600 18px Fraunces,serif">Lumen</b> · storyboard</span><span><a href="index.html">Prototype</a><a href="v1-storyboard.html">v1 storyboard</a><a href="design-system.html">Design system</a></span></div>
 <div id="sb"></div>
-<script type="application/json" id="tokens">{"$schema":"lumen-tokens/1","meta":{"name":"Lumen design tokens (HTML source of truth)","version":"3.0.0-paper","spec":"/workspace/lumen-design/v3-paper.md + /workspace/lumen-design/tokens.json (Designer). Values here mirror Designer's v3 tokens; additions are marked in notes.","workingName":"Lumen is a codename only; rename before store submission.","material":"Flat paper. No gradients, blur, glass, translucency, grain or shadows. Only the modal scrim has alpha. Separation = 1dp rule + tonal step paper -> surface.","units":"Sizes in dp (Android) / pt (iOS); font sizes sp / pt; letterSpacing in sp / pt. CSS renders 1dp = 1px.","frame":{"width":390,"height":844},"codegen":"color.<theme>.<key> -> LumenColors.<key> (Compose ColorScheme-like data class, light+dark) / Color(\"Lumen<Key>\") assets for SwiftUI. Nested keys join camelCase (category.rent -> categoryRent). typography.<role> -> LumenType.<role> (TextStyle / Font). spacing|radius|stroke|size.<k> -> LumenDimens.<group><K>. Strings like \"{color.accent}\" are references; resolve at generation time."},"fontFamily":{"display":{"name":"Fraunces","weights":[400,600],"ios":"Bundle Fraunces; fallback Font.Design.serif (New York)"},"ui":{"name":"Outfit","weights":[400,500,600],"features":["tnum"],"ios":"Bundle Outfit"}},"typography":{"wordmark":{"family":"display","weight":600,"size":20,"lineHeight":24,"letterSpacing":0,"use":"Lumen"},"heroMoney":{"family":"display","weight":600,"size":44,"lineHeight":44,"letterSpacing":-1.0,"numeric":true,"use":"Net worth, detail amount; step to 36 before wrapping"},"screenTitle":{"family":"display","weight":400,"size":28,"lineHeight":34,"letterSpacing":-0.4,"use":"Greeting, Activity, Plan, Accounts, sheet titles"},"askTitle":{"family":"display","weight":400,"size":26,"lineHeight":32,"letterSpacing":-0.4,"use":"Ask"},"cardMoney":{"family":"display","weight":600,"size":24,"lineHeight":28,"letterSpacing":-0.4,"numeric":true,"use":"Account balances"},"headline":{"family":"display","weight":400,"size":20,"lineHeight":26,"letterSpacing":-0.2,"use":"Confirm titles, chart footnote. (Addition: not in Designer's list.)"},"section":{"family":"ui","weight":600,"size":11,"lineHeight":16,"letterSpacing":1.2,"case":"upper","color":"inkSecondary","use":"Section labels as small caps. Outfit has no smcp feature, so small caps = uppercase at 11 (cap height of 12pt small caps). Copy stays sentence case in source."},"title":{"family":"ui","weight":600,"size":16,"lineHeight":19,"letterSpacing":0,"use":"Payee, account name, button label"},"body":{"family":"ui","weight":400,"size":15,"lineHeight":20,"letterSpacing":0,"use":"Privacy line, chat body, sheet copy"},"numeric":{"family":"ui","weight":500,"size":15,"lineHeight":18,"letterSpacing":0,"numeric":true,"use":"Row amounts, budget $spent of $limit (tnum)"},"meta":{"family":"ui","weight":500,"size":12,"lineHeight":16,"letterSpacing":0.2,"color":"inkSecondary","use":"Eyebrows, dates, type labels, Category · Account"},"caption":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0.2,"use":"Tool caption above assistant bubbles"},"tab":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0,"selectedWeight":600,"use":"Tab labels"}},"color":{"light":{"paper":"#F3F0E8","surface":"#FBF9F4","field":"#E8E3D9","rule":"#8A8276","track":"#E4DED4","tabIndicator":"#E4DDD2","inkPrimary":"#1A1612","inkSecondary":"#5C534C","inkTertiary":"#746C64","disabled":"#9A9286","accent":"#1F6F68","onAccent":"#FFFFFF","positive":"#1C6B52","negative":"#8E342C","scrim":{"hex":"#1A1612","alpha":0.45},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#1C6B52"},"account":{"checking":"#2F7D57","savings":"#1F6F68","credit":"#C46B3A","cash":"#6E7C8A"}},"dark":{"paper":"#1C1916","surface":"#26221E","field":"#1A1714","rule":"#7A7167","track":"#3A342E","tabIndicator":"#3A342E","inkPrimary":"#F3EEE6","inkSecondary":"#C8BBA9","inkTertiary":"#A89F93","disabled":"#7A7167","accent":"#7ED3C1","onAccent":"#1A1612","positive":"#9BE0CB","negative":"#F0B2A6","scrim":{"hex":"#0C0B0A","alpha":0.62},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#9BE0CB"},"account":{"checking":"#2F7D57","savings":"#7ED3C1","credit":"#C46B3A","cash":"#6E7C8A"}},"notes":{"tints":"Category/account tints are pips and swatches only (Designer rule). Never text. All pass 3:1 as graphics on paper and surface in both themes, except dark savings #1F6F68 (2.9:1), so dark savings uses the accent #7ED3C1.","disabled":"Exempt from 4.5:1. Dark disabled #7A7167 is distinct from inkSecondary #C8BBA9."}},"spacing":{"xxs":2,"xs":4,"sm":8,"md":12,"lg":16,"xl":20,"xxl":24,"xxxl":32,"screen":20,"cardPad":20,"rowPad":14,"sectionBefore":24,"sectionAfter":10,"cardGap":10,"iconText":8,"chipGap":8,"bubbleGap":12},"radius":{"card":24,"row":20,"button":20,"buttonPressed":18,"field":16,"chip":20,"segment":20,"composer":28,"bubble":20,"sheetTop":20,"sheetBottom":0,"navBar":0,"iconButton":999},"stroke":{"hairline":1,"focus":2,"tabUnderline":2,"ring":12,"bar":6},"size":{"statusBar":47,"navRow":56,"tabBar":64,"tabUnderlineWidth":22,"iconButton":44,"icon":22,"button":48,"field":48,"composer":52,"chip":40,"segment":40,"rowMin":64,"pip":8,"swatch":8,"ring":96,"amountColumn":88,"accountCard":200,"sheetHandle":36,"homeIndicator":34},"elevation":{"all":0,"note":"No shadows. Overlap = rule stroke + surface step + scrim for modals."},"motion":{"press":{"scale":0.97,"radius":18,"spring":{"dampingRatio":0.6,"stiffness":500}},"tabIndicator":{"spring":{"dampingRatio":0.72,"stiffness":320},"cssEasing":"cubic-bezier(0.3, 1.25, 0.5, 1)","cssMs":320},"sheet":{"spring":{"dampingRatio":0.78,"stiffness":280},"cssEasing":"cubic-bezier(0.2, 0.85, 0.25, 1)","enterMs":300,"exitMs":220,"dismiss":"tap scrim, or drag down > 25% of height / fast flick"},"swipeDelete":{"revealWidth":88,"commitFraction":0.5},"bubble":{"rise":12,"ms":200},"reduceMotion":"crossfade only"},"components":{"navBar":{"height":"{size.tabBar}","container":"{color.paper}","topRule":"{stroke.hairline} {color.rule}","radius":0,"selected":"{color.inkPrimary} + weight 600 + {stroke.tabUnderline}x{size.tabUnderlineWidth} underline in {color.inkPrimary}","unselected":"{color.inkSecondary}","items":{"home":"Home","activity":"ReceiptLong","plan":"EventNote","ask":"Forum"}},"navRow":{"height":"{size.navRow}","back":"44 circle icon button, chevron, a11y 'Back'","title":"{typography.screenTitle}"},"sectionLabel":{"type":"{typography.section}","before":"{spacing.sectionBefore}","after":"{spacing.sectionAfter}","trailing":"text button in {color.accent}"},"card":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.card}","padding":"{spacing.cardPad}"},"row":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.row}","padding":"{spacing.rowPad}","gap":"{spacing.cardGap}"},"accountCard":{"width":"{size.accountCard}","snap":"start","peek":"30-40 of the third card","type":"pip + {typography.meta}","name":"{typography.title}","last4":"{typography.meta}","balance":"{typography.cardMoney}"},"transactionRow":{"pip":"{size.pip}","payee":"{typography.title}","meta":"{typography.meta}","amount":"{typography.numeric}","amountColumn":"{size.amountColumn}","income":"{color.positive} with +","expense":"{color.inkPrimary} figure, minus in {color.negative}","swipe":"left reveals Delete ({color.negative} label on {color.surface}), opens confirm"},"dateHeader":{"type":"{typography.section}","sticky":true,"padding":8,"trailing":"day total {typography.meta}"},"budgetRow":{"bar":"{stroke.bar}","track":"{color.track}","fill":"{color.accent}; over = {color.negative}","status":"chip: On track | Tight (>= 80%, includes at limit) | Over (> limit, {color.negative}) | Unused","sort":["over","tight","onTrack","unused"],"overflow":"Edit limit, Remove"},"recurringRow":{"overflow":"Edit, Skip once, Remove","meta":"Monthly · Next 15 Dec"},"segmented":{"height":"{size.segment}","container":"{color.surface}","border":"{color.rule}","radius":"{radius.segment}","indicator":"{color.tabIndicator}","selectedWeight":600},"monthPicker":{"container":"{color.surface}","border":"{color.rule}","radius":"{radius.chip}","disabledChevron":"{color.disabled}"},"chip":{"height":"{size.chip}","radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","selected":"{color.inkPrimary} fill, {color.paper} label"},"promptChip":{"layout":"2x2 grid, hug text, max 2 lines, gap {spacing.chipGap}","radius":"{radius.chip}"},"statusChip":{"height":32,"radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","dot":"{color.positive}","label":"{typography.meta}"},"buttonPrimary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.accent}","content":"{color.onAccent}"},"buttonSecondary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.inkPrimary}"},"buttonDestructive":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.negative}","note":"never filled red"},"buttonText":{"content":"{color.accent}","minTouch":"{size.iconButton}"},"iconButton":{"size":"{size.iconButton}","shape":"circle","container":"{color.surface}","border":"{color.rule}","icon":"{color.inkPrimary}"},"textField":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","focus":"{stroke.focus} {color.inkPrimary}","label":"{typography.meta}","error":"{color.negative} message under the field"},"search":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","placeholder":"Search payees or categories"},"sheet":{"container":"{color.surface}","radiusTop":"{radius.sheetTop}","flush":"left, right, bottom","topRule":"{stroke.hairline} {color.rule}","padding":20,"handle":"{size.sheetHandle}x4 {color.rule}","scrim":"{color.scrim}"},"bubbleUser":{"align":"trailing","maxWidth":"80%","container":"{color.accent}","content":"{color.onAccent}","radius":"{radius.bubble}"},"bubbleAssistant":{"align":"leading","maxWidth":"80%","container":"{color.surface}","border":"{color.rule}","radius":"{radius.bubble}","caption":"{typography.caption} in {color.accent}","streaming":"three-dot pulse"},"composer":{"height":"{size.composer}","radius":"{radius.composer}","container":"{color.surface}","border":"{color.rule}","placeholder":"Ask about your books","send":"inside trailing edge; {color.accent} with text, {color.disabled} empty"},"donutRing":{"size":"{size.ring}","stroke":"{stroke.ring}","track":"{color.track}","gapDegrees":2,"center":"16/600 numeric figure without cents + meta 'spent'","dominantNote":">= 60%: one footnote line","otherUnderPercent":5}},"copy":{"trustLine":"Private · on this device","askStatus":"On this device · Preview","askPrivacy":"Questions stay on this device. Figures come from your ledger.","planSubtitle":"Set limits and see what’s due. All calculated on this device.","loading":"Opening your books…","upcomingEmpty":"No upcoming bills.","deleteConfirm":"Delete {payee}, {amount}?","banned":"Never use Apple’s trademarked glass material name in UI, store or marketing copy."}}</script>
+<script type="application/json" id="tokens">{"$schema":"lumen-tokens/1","meta":{"name":"Lumen design tokens (HTML source of truth)","version":"3.0.0-paper","spec":"/workspace/lumen-design/v3-paper.md + /workspace/lumen-design/tokens.json (Designer). Values here mirror Designer's v3 tokens; additions are marked in notes.","workingName":"Lumen is a codename only; rename before store submission.","material":"Flat paper. No gradients, blur, glass, translucency, grain or shadows. Only the modal scrim has alpha. Separation = 1dp rule + tonal step paper -> surface.","units":"Sizes in dp (Android) / pt (iOS); font sizes sp / pt; letterSpacing in sp / pt. CSS renders 1dp = 1px.","frame":{"width":390,"height":844},"codegen":"color.<theme>.<key> -> LumenColors.<key> (Compose ColorScheme-like data class, light+dark) / Color(\"Lumen<Key>\") assets for SwiftUI. Nested keys join camelCase (category.rent -> categoryRent). typography.<role> -> LumenType.<role> (TextStyle / Font). spacing|radius|stroke|size.<k> -> LumenDimens.<group><K>. Strings like \"{color.accent}\" are references; resolve at generation time."},"fontFamily":{"display":{"name":"Fraunces","weights":[400,600],"ios":"Bundle Fraunces; fallback Font.Design.serif (New York)"},"ui":{"name":"Outfit","weights":[400,500,600],"features":["tnum"],"ios":"Bundle Outfit"}},"typography":{"wordmark":{"family":"display","weight":600,"size":20,"lineHeight":24,"letterSpacing":0,"use":"Lumen"},"heroMoney":{"family":"display","weight":600,"size":44,"lineHeight":44,"letterSpacing":-1.0,"numeric":true,"use":"Net worth, detail amount; step to 36 before wrapping"},"screenTitle":{"family":"display","weight":400,"size":28,"lineHeight":34,"letterSpacing":-0.4,"use":"Greeting, Activity, Plan, Accounts, sheet titles"},"askTitle":{"family":"display","weight":400,"size":26,"lineHeight":32,"letterSpacing":-0.4,"use":"Ask"},"cardMoney":{"family":"display","weight":600,"size":24,"lineHeight":28,"letterSpacing":-0.4,"numeric":true,"use":"Account balances"},"headline":{"family":"display","weight":400,"size":20,"lineHeight":26,"letterSpacing":-0.2,"use":"Confirm titles, chart footnote. (Addition: not in Designer's list.)"},"section":{"family":"ui","weight":600,"size":11,"lineHeight":16,"letterSpacing":1.2,"case":"upper","color":"inkSecondary","use":"Section labels as small caps. Outfit has no smcp feature, so small caps = uppercase at 11 (cap height of 12pt small caps). Copy stays sentence case in source."},"title":{"family":"ui","weight":600,"size":16,"lineHeight":19,"letterSpacing":0,"use":"Payee, account name, button label"},"body":{"family":"ui","weight":400,"size":15,"lineHeight":20,"letterSpacing":0,"use":"Privacy line, chat body, sheet copy"},"numeric":{"family":"ui","weight":500,"size":15,"lineHeight":18,"letterSpacing":0,"numeric":true,"use":"Row amounts, budget $spent of $limit (tnum)"},"meta":{"family":"ui","weight":500,"size":12,"lineHeight":16,"letterSpacing":0.2,"color":"inkSecondary","use":"Eyebrows, dates, type labels, Category · Account"},"caption":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0.2,"use":"Tool caption above assistant bubbles"},"tab":{"family":"ui","weight":500,"size":11,"lineHeight":14,"letterSpacing":0,"selectedWeight":600,"use":"Tab labels"}},"color":{"light":{"paper":"#F3F0E8","surface":"#FBF9F4","field":"#E8E3D9","rule":"#8A8276","track":"#E4DED4","tabIndicator":"#E4DDD2","inkPrimary":"#1A1612","inkSecondary":"#5C534C","inkTertiary":"#746C64","disabled":"#9A9286","accent":"#1F6F68","onAccent":"#FFFFFF","positive":"#1C6B52","negative":"#8E342C","scrim":{"hex":"#1A1612","alpha":0.45},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#1C6B52"},"account":{"checking":"#2F7D57","savings":"#1F6F68","credit":"#C46B3A","cash":"#6E7C8A"}},"dark":{"paper":"#1C1916","surface":"#26221E","field":"#1A1714","rule":"#7A7167","track":"#3A342E","tabIndicator":"#3A342E","inkPrimary":"#F3EEE6","inkSecondary":"#C8BBA9","inkTertiary":"#A89F93","disabled":"#7A7167","accent":"#7ED3C1","onAccent":"#1A1612","positive":"#9BE0CB","negative":"#F0B2A6","scrim":{"hex":"#0C0B0A","alpha":0.62},"category":{"rent":"#A85A45","dining":"#C46B3A","groceries":"#2F7D57","transport":"#3E6FB5","utilities":"#7A68B0","entertainment":"#3E8CA8","shopping":"#C46B3A","health":"#6E7C8A","subscriptions":"#6E7C8A","transfers":"#6E7C8A","income":"#9BE0CB"},"account":{"checking":"#2F7D57","savings":"#7ED3C1","credit":"#C46B3A","cash":"#6E7C8A"}},"notes":{"tints":"Category/account tints are pips and swatches only (Designer rule). Never text. All pass 3:1 as graphics on paper and surface in both themes, except dark savings #1F6F68 (2.9:1), so dark savings uses the accent #7ED3C1.","disabled":"Exempt from 4.5:1. Dark disabled #7A7167 is distinct from inkSecondary #C8BBA9."}},"spacing":{"xxs":2,"xs":4,"sm":8,"md":12,"lg":16,"xl":20,"xxl":24,"xxxl":32,"screen":20,"cardPad":20,"rowPad":14,"sectionBefore":24,"sectionAfter":10,"cardGap":10,"iconText":8,"chipGap":8,"bubbleGap":12},"radius":{"card":24,"row":20,"button":20,"buttonPressed":18,"field":16,"chip":20,"segment":20,"composer":28,"bubble":20,"sheetTop":20,"sheetBottom":0,"navBar":0,"iconButton":999},"stroke":{"hairline":1,"focus":2,"tabUnderline":2,"ring":12,"bar":6},"size":{"statusBar":47,"navRow":56,"tabBar":64,"tabUnderlineWidth":22,"iconButton":44,"icon":22,"button":48,"field":48,"composer":52,"chip":40,"segment":40,"rowMin":64,"pip":8,"swatch":8,"ring":96,"amountColumn":88,"accountCard":200,"sheetHandle":36,"homeIndicator":34},"elevation":{"all":0,"note":"No shadows. Overlap = rule stroke + surface step + scrim for modals."},"motion":{"press":{"scale":0.97,"radius":18,"spring":{"dampingRatio":0.6,"stiffness":500}},"tabIndicator":{"spring":{"dampingRatio":0.72,"stiffness":320},"cssEasing":"cubic-bezier(0.3, 1.25, 0.5, 1)","cssMs":320},"sheet":{"spring":{"dampingRatio":0.78,"stiffness":280},"cssEasing":"cubic-bezier(0.2, 0.85, 0.25, 1)","enterMs":300,"exitMs":220,"dismiss":"tap scrim, or drag down > 25% of height / fast flick"},"swipeDelete":{"revealWidth":88,"commitFraction":0.5},"bubble":{"rise":12,"ms":200},"reduceMotion":"crossfade only"},"components":{"navBar":{"height":"{size.tabBar}","container":"{color.paper}","topRule":"{stroke.hairline} {color.rule}","radius":0,"selected":"{color.inkPrimary} + weight 600 + {stroke.tabUnderline}x{size.tabUnderlineWidth} underline in {color.inkPrimary}","unselected":"{color.inkSecondary}","items":{"today":"Today","ledger":"ListAlt"},"note":"v4: two tabs, Today and Ledger. Accounts and Sources are pushed from Ledger."},"navRow":{"height":"{size.navRow}","back":"44 circle icon button, chevron, a11y 'Back'","title":"{typography.screenTitle}"},"sectionLabel":{"type":"{typography.section}","before":"{spacing.sectionBefore}","after":"{spacing.sectionAfter}","trailing":"text button in {color.accent}"},"card":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.card}","padding":"{spacing.cardPad}"},"row":{"container":"{color.surface}","border":"{stroke.hairline} {color.rule}","radius":"{radius.row}","padding":"{spacing.rowPad}","gap":"{spacing.cardGap}"},"accountCard":{"width":"{size.accountCard}","snap":"start","peek":"30-40 of the third card","type":"pip + {typography.meta}","name":"{typography.title}","last4":"{typography.meta}","balance":"{typography.cardMoney}"},"transactionRow":{"pip":"{size.pip}","payee":"{typography.title}","meta":"{typography.meta}","amount":"{typography.numeric}","amountColumn":"{size.amountColumn}","income":"{color.positive} with +","expense":"{color.inkPrimary} figure, minus in {color.negative}","swipe":"left reveals Delete ({color.negative} label on {color.surface}), opens confirm"},"dateHeader":{"type":"{typography.section}","sticky":true,"padding":8,"trailing":"day total {typography.meta}"},"budgetRow":{"bar":"{stroke.bar}","track":"{color.track}","fill":"{color.accent}; over = {color.negative}","status":"chip: On track | Tight (>= 80%, includes at limit) | Over (> limit, {color.negative}) | Unused","sort":["over","tight","onTrack","unused"],"overflow":"Edit limit, Remove"},"recurringRow":{"overflow":"Edit, Skip once, Remove","meta":"Monthly · Next 15 Dec"},"segmented":{"height":"{size.segment}","container":"{color.surface}","border":"{color.rule}","radius":"{radius.segment}","indicator":"{color.tabIndicator}","selectedWeight":600},"monthPicker":{"container":"{color.surface}","border":"{color.rule}","radius":"{radius.chip}","disabledChevron":"{color.disabled}"},"chip":{"height":"{size.chip}","radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","selected":"{color.inkPrimary} fill, {color.paper} label"},"promptChip":{"layout":"2x2 grid, hug text, max 2 lines, gap {spacing.chipGap}","radius":"{radius.chip}"},"statusChip":{"height":32,"radius":"{radius.chip}","container":"{color.surface}","border":"{color.rule}","dot":"{color.positive}","label":"{typography.meta}"},"buttonPrimary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.accent}","content":"{color.onAccent}"},"buttonSecondary":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.inkPrimary}"},"buttonDestructive":{"height":"{size.button}","radius":"{radius.button}","container":"{color.surface}","border":"{color.rule}","content":"{color.negative}","note":"never filled red"},"buttonText":{"content":"{color.accent}","minTouch":"{size.iconButton}"},"iconButton":{"size":"{size.iconButton}","shape":"circle","container":"{color.surface}","border":"{color.rule}","icon":"{color.inkPrimary}"},"textField":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","focus":"{stroke.focus} {color.inkPrimary}","label":"{typography.meta}","error":"{color.negative} message under the field"},"search":{"height":"{size.field}","radius":"{radius.field}","container":"{color.field}","border":"{color.rule}","placeholder":"Search payees or categories"},"sheet":{"container":"{color.surface}","radiusTop":"{radius.sheetTop}","flush":"left, right, bottom","topRule":"{stroke.hairline} {color.rule}","padding":20,"handle":"{size.sheetHandle}x4 {color.rule}","scrim":"{color.scrim}"},"bubbleUser":{"align":"trailing","maxWidth":"80%","container":"{color.accent}","content":"{color.onAccent}","radius":"{radius.bubble}"},"bubbleAssistant":{"align":"leading","maxWidth":"80%","container":"{color.surface}","border":"{color.rule}","radius":"{radius.bubble}","caption":"{typography.caption} in {color.accent}","streaming":"three-dot pulse"},"composer":{"height":"{size.composer}","radius":"{radius.composer}","container":"{color.surface}","border":"{color.rule}","placeholder":"Ask about your books","send":"inside trailing edge; {color.accent} with text, {color.disabled} empty"},"donutRing":{"size":"{size.ring}","stroke":"{stroke.ring}","track":"{color.track}","gapDegrees":2,"center":"16/600 numeric figure without cents + meta 'spent'","dominantNote":">= 60%: one footnote line","otherUnderPercent":5},"ai":{"fromModel":{"icon":"AutoAwesome","label":"from model","style":"caption, accent"},"calcNote":"Totals computed by the app from your ledger, not by the model.","composer":{"placeholder":"Ask, or fix something…","input":"text only","radius":"{radius.composer}"},"sources":["bank","email","file"],"noImageInput":"No camera, photos or image input anywhere. Data comes from bank connections, email e-statements, or uploaded PDF/CSV statements."}},"copy":{"trustLine":"Private · on this device","askStatus":"On this device · Preview","askPrivacy":"Questions stay on this device. Figures come from your ledger.","planSubtitle":"Set limits and see what’s due. All calculated on this device.","loading":"Opening your books…","upcomingEmpty":"No upcoming bills.","deleteConfirm":"Delete {payee}, {amount}?","banned":"Never use Apple’s trademarked glass material name in UI, store or marketing copy."}}</script>
 <script>/* Lumen v3 paper — tokens -> CSS variables, seed data, components and screens.
    Shared by design-system.html, storyboard.html and prototype.html. No framework. */
 (function (G) {
@@ -363,10 +477,12 @@ L.typeName = { checking: 'Checking', savings: 'Savings', credit: 'Credit', cash:
 /* ---------------- formatting / derived ---------------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 L.esc = esc;
+L.CUR = '$';
 L.money = (n, { sign = false, cents = true, plain = false } = {}) => {
-  const a = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
-  if (n < 0) return plain ? `−$${a}` : `<span class="minus">−</span>$${a}`;
-  return (sign && n > 0 ? '+' : '') + '$' + a;
+  const c = cents === 'auto' ? Math.round(n * 100) % 100 !== 0 : cents;
+  const a = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 });
+  if (n < 0) return plain ? `−${L.CUR}${a}` : `<span class="minus">−</span>${L.CUR}${a}`;
+  return (sign && n > 0 ? '+' : '') + L.CUR + a;
 };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -377,6 +493,7 @@ L.dLong = s => { const d = dt(s); return `${DOWL[d.getUTCDay()]} ${d.getUTCDate(
 L.dHead = (s, today) => { const diff = (dt(today) - dt(s)) / 864e5; if (diff === 0) return 'Today'; if (diff === 1) return 'Yesterday'; const d = dt(s); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
 L.acct = (D, id) => D.accounts.find(a => a.id === id);
 L.derive = D => {
+  D.accounts.forEach(a => { if (a.open !== undefined) a.bal = Math.round((a.open + D.txns.filter(t => t.acct === a.id).reduce((s, t) => s + t.amt, 0)) * 100) / 100; });
   const tx = D.txns;
   const inn = tx.filter(t => t.amt > 0).reduce((a, t) => a + t.amt, 0);
   const out = tx.filter(t => t.amt < 0).reduce((a, t) => a + t.amt, 0);
@@ -434,7 +551,7 @@ C.budgetRow = (b, { overflow, act } = {}) => `<div class="row budget" ${act ? A(
 C.txnRow = (t, D, { open, act = 'txn' } = {}) => {
   const a = L.acct(D, t.acct);
   return `<div class="txn${open ? ' open' : ''}" data-txn="${t.id}"><div class="reveal"><button ${A('confirmDelete', t.id)} aria-label="Delete ${esc(t.payee)}">${L.icon('del', 'sm')}Delete</button></div>
-  <button class="fg" ${A(act, t.id)}><span class="pip" style="background:${L.catTint(t.cat)}"></span><span class="mid"><div class="t-title">${esc(t.payee)}</div><div class="t-meta" style="margin-top:3px">${L.catName[t.cat]} · ${a.name}</div></span><span class="amt t-numeric${t.amt > 0 ? ' pos' : ''}">${L.money(t.amt, { sign: true })}</span></button></div>`;
+  <button class="fg" ${A(act, t.id)}><span class="pip" style="background:${L.catTint(t.cat)}"></span><span class="mid"><div class="t-title">${esc(t.payee)}</div><div class="t-meta" style="margin-top:3px">${L.catName[t.cat]}${t.auto ? `<span class="tag-auto" title="Category from model">${L.icon('spark')}</span>` : ''} · ${a.name}${D.pending && D.pending.includes(t.id) ? '<span class="pending-tag">To check</span>' : ''}</div></span><span class="amt t-numeric${t.amt > 0 ? ' pos' : ''}">${L.money(t.amt, { sign: true })}</span></button></div>`;
 };
 C.dayGroups = (txns, D, opts = {}) => {
   const days = {}; txns.forEach(t => (days[t.date] = days[t.date] || []).push(t));
@@ -578,47 +695,341 @@ L.phoneInner = (S, D) => {
 L.phone = (S, D) => `<div class="phone lx" data-theme="${S.theme}">${L.phoneInner(S, D)}</div>`;
 })(window);
 </script>
+<script>/* Lumen v4 — AI-first layer. Uses lumen.js tokens/components. Data comes in only from:
+   bank connection, email e-statements, uploaded statement files (PDF/CSV). No camera, no images. */
+(function (G) {
+'use strict';
+const L = G.Lumen, C = L.C, A = L.A, esc = L.esc;
+L.CUR = '฿';
+Object.assign(L.icons, {
+  today: 'M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z',
+  ledger: L.icons.activity,
+  mail: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z',
+  file: 'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+  sync: 'M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z',
+  pin: 'M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z',
+  snooze: 'M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',
+  calc: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z',
+  undo: 'M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z'
+});
+L.catName.transfers = 'Transfers';
+
+/* ---------------- seed: Mara, Bangkok, December 2026 (THB) ---------------- */
+L.seed = () => ({
+  user: 'Mara', today: '2026-12-04', month: 'December 2026', time: '7:14',
+  accounts: [
+    { id: 'chk', type: 'checking', name: 'KBank Everyday', inst: 'KBank', last4: '4412', open: 21340.00, src: 'bank' },
+    { id: 'sav', type: 'savings', name: 'SCB Savings', inst: 'SCB', last4: '2281', open: 120000.00, src: 'email' },
+    { id: 'visa', type: 'credit', name: 'KTC Visa', inst: 'KTC', last4: '9033', open: 0, src: 'file' }
+  ],
+  txns: [
+    { id: 't1', date: '2026-12-01', payee: 'Northwind Studio', cat: 'salary', acct: 'chk', amt: 65000.00, note: 'Salary' },
+    { id: 't2', date: '2026-12-01', payee: 'SCB interest', cat: 'otherIncome', acct: 'sav', amt: 95.40, note: '' },
+    { id: 't3', date: '2026-12-02', payee: 'Gourmet Market', cat: 'groceries', acct: 'chk', amt: -1284.50, note: 'EmQuartier' },
+    { id: 't4', date: '2026-12-02', payee: 'BTS Rabbit top-up', cat: 'transport', acct: 'chk', amt: -500.00, note: '' },
+    { id: 't5', date: '2026-12-02', payee: 'Netflix', cat: 'subscriptions', acct: 'visa', amt: -419.00, note: '' },
+    { id: 't6', date: '2026-12-03', payee: 'Grab', cat: 'dining', acct: 'visa', amt: -186.00, note: '', auto: 0.62 },
+    { id: 't7', date: '2026-12-03', payee: 'Spotify', cat: 'subscriptions', acct: 'visa', amt: -149.00, note: '' },
+    { id: 't8', date: '2026-12-03', payee: 'Somtam Nua', cat: 'dining', acct: 'chk', amt: -240.00, note: 'PromptPay', auto: 0.97 },
+    { id: 't9', date: '2026-12-03', payee: '7-Eleven', cat: 'groceries', acct: 'chk', amt: -89.00, note: '', auto: 0.9 },
+    { id: 't10', date: '2026-12-04', payee: 'Starbucks Siam Paragon', cat: 'dining', acct: 'visa', amt: -165.00, note: '', auto: 0.95 },
+    { id: 't11', date: '2026-12-04', payee: 'Netflix', cat: 'subscriptions', acct: 'visa', amt: -419.00, note: 'Second charge this month' },
+    { id: 't12', date: '2026-12-04', payee: 'AIS Fibre', cat: 'utilities', acct: 'chk', amt: -1198.00, note: 'Usually ฿599' },
+    { id: 't13', date: '2026-12-04', payee: 'Café Amazon', cat: 'dining', acct: 'chk', amt: -75.00, note: '', auto: 0.93 }
+  ],
+  syncExtra: { id: 't14', date: '2026-12-04', payee: 'Tops Daily', cat: 'groceries', acct: 'chk', amt: -312.00, note: 'Synced just now', auto: 0.91 },
+  budgets: [
+    { cat: 'rent', limit: 18500 }, { cat: 'dining', limit: 6000 }, { cat: 'groceries', limit: 7000 }, { cat: 'utilities', limit: 2000 },
+    { cat: 'subscriptions', limit: 800 }, { cat: 'shopping', limit: 4000 }, { cat: 'entertainment', limit: 2500 }, { cat: 'health', limit: 1500 }
+  ],
+  recurring: [
+    { id: 'r1', payee: 'The Base Condo', cat: 'rent', acct: 'chk', amt: -18500.00, next: '2026-12-07', cadence: 'Monthly' },
+    { id: 'r6', payee: 'True Move H', cat: 'utilities', acct: 'chk', amt: -399.00, next: '2026-12-15', cadence: 'Monthly' },
+    { id: 'r2', payee: 'Northwind Studio', cat: 'salary', acct: 'chk', amt: 65000.00, next: '2027-01-01', cadence: 'Monthly' },
+    { id: 'r3', payee: 'Netflix', cat: 'subscriptions', acct: 'visa', amt: -419.00, next: '2027-01-02', cadence: 'Monthly' },
+    { id: 'r5', payee: 'AIS Fibre', cat: 'utilities', acct: 'chk', amt: -599.00, next: '2027-01-04', cadence: 'Monthly' }
+  ],
+  history: { months: 'Sep–Nov', dining: 7850, groceries: 6400, transport: 2870, shopping: 3200, utilities: 1050, subscriptions: 568 },
+  cushion: 20000,
+  sources: { bank: false, email: false, file: false },
+  pending: [], rules: {}
+});
+L.srcInfo = {
+  bank: { icon: 'bank', name: 'Bank connection', sub: 'KBank Everyday · •••• 4412', how: 'Pulls transactions directly, read-only.' },
+  email: { icon: 'mail', name: 'Email statements', sub: 'mara.k@gmail.com · read-only', how: 'Finds e-statements from your banks and imports them.' },
+  file: { icon: 'file', name: 'Uploaded statement', sub: 'KTC_Statement_Dec2026.pdf', how: 'PDF or CSV from your bank app.' }
+};
+/* What each source brings in */
+L.importSource = (D, src) => {
+  D.sources[src] = { at: '18:40', when: 'Today' };
+  if (src === 'email') { D.sources.email.found = ['KBank', 'SCB', 'KTC']; }
+  if (src === 'file') { D.pending = D.txns.filter(t => t.acct === 'visa').map(t => t.id); }
+};
+L.visibleAccts = D => { const s = D.sources; const ids = new Set();
+  if (s.bank) ids.add('chk'); if (s.file) ids.add('visa'); if (s.email) (s.email.accts || ['chk', 'sav', 'visa']).forEach(x => ids.add(x)); return ids; };
+L.view = D => { const ids = L.visibleAccts(D);
+  const V = Object.assign({}, D, { accounts: D.accounts.filter(a => ids.has(a.id)), txns: D.txns.filter(t => ids.has(t.acct)), recurring: D.recurring.filter(r => ids.has(r.acct)) });
+  V.derived = L.derive(V); return V; };
+L.hasData = D => L.visibleAccts(D).size > 0;
+
+/* ---------------- small AI components ---------------- */
+C.fromModel = (conf, label = 'from model') => `<span class="fm" title="Proposed by the on-device model">${L.icon('spark')}${label}${conf ? `<span class="conf">· ${Math.round(conf * 100)}% sure</span>` : ''}</span>`;
+C.calcNote = (t = 'Totals computed by the app from your ledger, not by the model.') => `<div class="calc">${L.icon('calc')}${t}</div>`;
+C.btnSm = (label, kind, act, arg, icon) => `<button class="btn sm ${kind}" ${act ? A(act, arg) : ''}>${icon ? L.icon(icon) : ''}${label}</button>`;
+C.navbar2 = active => `<nav class="navbar two" role="tablist">${[['today', 'Today'], ['ledger', 'Ledger']].map(([k, l]) => `<button class="tab" role="tab" aria-selected="${active === k}" ${A('tab', k)}>${L.icon(k)}<span>${l}</span></button>`).join('')}</nav>`;
+C.modelChip = () => C.statusChip('On this device', 'model');
+C.composerAI = (S, { inside } = {}) => {
+  const v = S.draft || '';
+  const field = S.proto ? `<input id="ai-input" placeholder="Ask, or fix something…" value="${esc(v)}" enterkeyhint="send" autocomplete="off">` : (v ? `<span class="val">${esc(v)}</span>` : '<span class="ph">Ask, or fix something…</span>');
+  const sug = S.showSuggest ? `<div class="suggest">${L.ai.suggestions.map(q => C.prompt(q, 'askAI')).join('')}</div>` : '';
+  return `<div class="dock${inside ? ' inside' : ''}">${sug}<div class="composer ai">${field}<button class="send" aria-label="Send" ${A('sendAI')}${v ? '' : ' disabled'}>${L.icon('send')}</button></div></div>`;
+};
+C.sourceCard = (D, src, { connect } = {}) => { const i = L.srcInfo[src]; const st = D.sources[src];
+  return `<div class="card src-card"><span class="src-ic">${L.icon(i.icon)}</span><div class="t-title">${i.name}</div>
+  <div class="t-meta">${st ? (src === 'email' ? `Found statements from ${st.found.join(', ')}` : i.sub) : i.how}</div>
+  <div class="st t-meta">${st ? `<span class="ok-pip"></span>Connected · last sync ${st.when.toLowerCase()} ${st.at}` : '<span class="ter">Not connected</span>'}</div>
+  <div class="acts-row">${st ? C.btnSm(st.syncing ? 'Syncing…' : 'Sync now', 'secondary', 'syncNow', src, 'sync') + C.textBtn('Disconnect', 'noop', '', 'sm') : C.btnSm(src === 'file' ? 'Upload statement' : 'Connect', 'primary', 'connect', src, src === 'file' ? 'file' : 'add')}</div></div>`; };
+
+/* ---------------- briefing (computed facts, model-written sentences) ---------------- */
+const ai = L.ai = {};
+const m0 = n => L.money(n, { plain: true, cents: 'auto' });
+const mR = n => L.money(Math.round(n), { plain: true, cents: false });
+ai.suggestions = ['Where did my money go this month?', 'Can I afford a ฿12,000 trip in January?', 'What subscriptions do I have?', 'Move Grab to Transport'];
+ai.daysTo = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+ai.briefing = (S, V) => {
+  const X = V.derived, out = [], D = V, hasChk = V.accounts.some(a => a.id === 'chk'), hasVisa = V.accounts.some(a => a.id === 'visa');
+  if (hasChk) { const r = D.recurring.find(x => x.cat === 'rent'); const d = ai.daysTo(D.today, r.next); const chk = L.acct(D, 'chk');
+    out.push({ id: 'rent', kick: 'Due soon', icon: 'snooze', t: `Rent ${m0(-r.amt)} is due in ${d} days.`, d: `${r.payee}, Mon 7 Dec, from ${chk.name}. You’ll have ${mR(chk.bal + r.amt)} left after it.`,
+      acts: [['Set reminder', 'primary', 'brief', 'rent:approve'], ['Snooze', 'secondary', 'brief', 'rent:snooze'], ['Ask why', 'text', 'why', 'rent']], done: 'Reminder set for Sun 6 Dec.' }); }
+  const dining = X.cats.find(c => c.cat === 'dining'); if (dining) { const usual = D.history.dining * 4 / 31;
+    if (dining.v < usual) out.push({ id: 'dining', kick: 'Spending', icon: 'spark', t: 'Dining is under your usual.', d: `${m0(dining.v)} so far, against about ${mR(usual)} by the 4th in ${D.history.months}.`, acts: [['Nice, hide', 'secondary', 'brief', 'dining:approve'], ['Snooze', 'secondary', 'brief', 'dining:snooze'], ['Ask why', 'text', 'why', 'dining']], done: 'Hidden for this month.' }); }
+  const off = ai.offCharges(V); if (off.length) out.push({ id: 'off', kick: 'Looks off', icon: 'help', t: `${off.length === 1 ? 'One charge looks' : ['', '', 'Two', 'Three'][off.length] + ' charges look'} off.`, d: off.map(o => o.short).join(' '),
+    acts: [['Fix', 'primary', 'sheet', 'fix'], ['Snooze', 'secondary', 'brief', 'off:snooze'], ['Ask why', 'text', 'why', 'off']], done: 'Fixed.' });
+  return out;
+};
+ai.offCharges = V => { const o = []; const nf = V.txns.filter(t => t.payee === 'Netflix');
+  if (nf.length > 1) o.push({ id: 'dup', txn: nf[nf.length - 1].id, short: `Netflix charged twice (2 and 4 Dec, ${m0(-nf[0].amt)} each).` });
+  const ais = V.txns.find(t => t.payee === 'AIS Fibre' && !t.ok); if (ais && -ais.amt > 1.5 * 599) o.push({ id: 'ais', txn: ais.id, short: `AIS Fibre ${m0(-ais.amt)} is double the usual ${m0(599)}.` });
+  return o; };
+ai.queue = (S, V) => { const q = [], has = id => V.accounts.some(a => a.id === id), done = S.qdone || {};
+  if (V.pending && V.pending.length && has('visa') && !done.batch) q.push({ id: 'batch', kind: 'batch', src: 'KTC_Statement_Dec2026.pdf', n: V.pending.length });
+  const grab = V.txns.find(t => t.id === 't6'); if (grab && !done.grab) q.push({ id: 'grab', kind: 'cat', src: 'KTC statement', txn: grab });
+  if (has('visa') && !done.spotify) q.push({ id: 'spotify', kind: 'rec', src: 'KTC statement' });
+  if (has('chk') && !done.transport) q.push({ id: 'transport', kind: 'budget', src: 'KBank, Sep–Dec' });
+  return q; };
+C.briefCard = (b, st) => { if (st === 'snooze') return '';
+  return `<article class="card brief${st === 'approve' ? ' done' : ''}"><div class="bk"><span class="t-section">${b.kick}</span>${C.fromModel()}</div><p class="bt">${b.t}</p><p class="bd">${b.d}</p>
+  ${st === 'approve' ? `<div class="resolved">${L.icon('check', 'sm')}${b.done}${C.textBtn('Undo', 'briefUndo', b.id, 'sm')}</div>` : `<div class="acts-row">${b.acts.map(([l, k, a, g]) => k === 'text' ? C.textBtn(l, a, g, 'sm') : C.btnSm(l, k, a, g)).join('')}</div>`}</article>`; };
+C.queueItem = (q, S) => { const head = `<div class="bk" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="t-meta">From ${esc(q.src)}</span>${C.fromModel(q.kind === 'cat' ? q.txn.auto : null)}</div>`;
+  const learned = S.learned && S.learned[q.id];
+  if (q.kind === 'batch') return `<div class="card qitem">${head}<p class="qq">${q.n} transactions read from your statement.</p><p class="qd">Dates, payees and amounts came from the PDF. Categories are my guesses.</p><div class="acts-row">${C.btnSm('Approve all', 'primary', 'queue', 'batch:approve', 'check')}${C.btnSm('Review in Ledger', 'secondary', 'queue', 'batch:review')}</div></div>`;
+  if (q.kind === 'cat') { const t = q.txn; return `<div class="card qitem">${head}<p class="qq">${esc(t.payee)} ${m0(-t.amt)} · ${L.dShort(t.date)}</p><p class="qd">I filed it under ${L.catName[t.cat]}. Was it a ride?</p>
+    <div class="chips">${['dining', 'transport', 'shopping'].map(c => C.chip(`<span class="pip" style="background:${L.catTint(c)}"></span>${L.catName[c]}`, { pressed: t.cat === c && !learned, act: 'queue', arg: 'grab:' + c })).join('')}</div></div>`; }
+  if (q.kind === 'rec') return `<div class="card qitem">${head}<p class="qq">Spotify ${m0(149)} looks monthly.</p><p class="qd">Charged on the 3rd for three months running. Track it as recurring?</p><div class="acts-row">${C.btnSm('Track it', 'primary', 'queue', 'spotify:approve')}${C.btnSm('Not recurring', 'secondary', 'queue', 'spotify:no')}</div></div>`;
+  return `<div class="card qitem">${head}<p class="qq">Add a Transport budget of ${m0(3000)}?</p><p class="qd">You spent about ${m0(2870)} a month on BTS and rides in Sep–Nov.</p><div class="acts-row">${C.btnSm('Add ฿3,000', 'primary', 'queue', 'transport:approve')}${C.btnSm('Make it ฿2,500', 'secondary', 'queue', 'transport:2500')}${C.textBtn('Not now', 'queue', 'transport:no', 'sm')}</div></div>`; };
+
+/* ---------------- generated answers (UI, not just text) ---------------- */
+ai.match = q => { const s = q.toLowerCase();
+  const fix = s.match(/^(move|put|change|recategori[sz]e)\s+(.+?)\s+(to|into|as)\s+(\w[\w ]*)$/); if (fix) return { kind: 'fix', payee: fix[2], cat: fix[4] };
+  if (/duplicate|charged twice|double/.test(s) && /netflix/.test(s)) return { kind: 'dup' };
+  const score = { spend: /(where|money|spen[dt]|went|go|breakdown|categor)/g, trip: /(afford|trip|travel|holiday|vacation|january|12,?000|budget for)/g, subs: /(subscri|netflix|spotify|recurring|monthly|bills?)/g, balance: /(balance|how much (do i|i) have|net worth|accounts?)/g };
+  let best = 'spend', bs = 0; for (const k in score) { const n = (s.match(score[k]) || []).length; if (n > bs) { bs = n; best = k; } }
+  return { kind: 'answer', id: best, fallback: bs === 0 }; };
+ai.catFrom = w => { const s = w.toLowerCase(); return Object.keys(L.catName).find(k => L.catName[k].toLowerCase() === s || L.catName[k].toLowerCase().startsWith(s)); };
+const hb = (rows, total, tint) => `<div class="hbars">${rows.map(r => `<div class="hbar"><div class="l"><span><span class="pip" style="background:${tint(r)}"></span>${r.label}</span><span class="num">${m0(r.v)}</span></div><div class="tr"><i style="width:${Math.max(2, r.v / total * 100)}%;background:${tint(r)}"></i></div></div>`).join('')}</div>`;
+ai.answers = {
+  spend: V => { const X = V.derived; const rent = V.recurring.find(r => r.cat === 'rent');
+    return { title: `December so far: ${m0(X.spent)} spent`, sub: `${X.cats.length} categories across ${V.accounts.length} account${V.accounts.length > 1 ? 's' : ''}.${rent ? ' Rent isn’t due until 7 Dec, so it isn’t in here yet.' : ''}`,
+      body: hb(X.cats.map(c => ({ label: L.catName[c.cat], v: c.v, cat: c.cat })), X.cats[0] ? X.cats[0].v : 1, r => L.catTint(r.cat)) }; },
+  trip: V => { const chk = L.acct(V, 'chk'), visa = V.accounts.find(a => a.id === 'visa'); if (!chk) return { title: 'I need your bank account for this', sub: 'Connect your bank or email statements so I can see what’s coming in and going out.', body: '' };
+    const H = V.history; const owed = visa && visa.bal < 0 ? -visa.bal : 0;
+    const bills = V.recurring.filter(r => r.amt < 0 && r.next <= '2026-12-31'); const billSum = bills.reduce((a, r) => a - r.amt, 0);
+    const usual = (H.dining + H.groceries + H.transport + H.shopping) * 27 / 31; const left = chk.bal - owed - billSum - usual; const after = left - 12000;
+    const rows = [[`${chk.name} today`, chk.bal, ''], owed ? ['KTC Visa statement', -owed, 'Due 20 Dec'] : null, ...bills.map(r => [r.payee, r.amt, `Due ${L.dShort(r.next)}`]), ['Usual spending, rest of December', -usual, `${H.months} average, 27 days`], ['Trip in January', -12000, 'Paid before payday']].filter(Boolean);
+    const ok = after >= V.cushion;
+    return { title: ok ? 'Yes, if you keep December normal' : 'Tight, but possible', sub: 'Projected from your ledger and recurring bills. SCB Savings is left out on purpose.',
+      body: `<table class="gtable">${rows.map(([k, v, s]) => `<tr><td>${k}${s ? `<span class="sub">${s}</span>` : ''}</td><td class="num">${L.money(v, { sign: v < 0, plain: true, cents: false })}</td></tr>`).join('')}<tr class="sum"><td>Left on 31 Dec</td><td class="num">${mR(after)}</td></tr></table>
+      <div class="verdict">${L.icon(ok ? 'check' : 'help', 'sm')}<span>About <b>${mR(after)}</b> left after the trip, ${ok ? 'above' : 'below'} your ${mR(V.cushion)} cushion. Salary of ${m0(65000)} lands 1 Jan.</span></div>` }; },
+  subs: V => { const subs = V.recurring.filter(r => r.amt < 0 && (r.cat === 'subscriptions' || r.cat === 'utilities')).map(r => ({ ...r }));
+    if (V.accounts.some(a => a.id === 'visa') && !subs.find(r => r.payee === 'Spotify')) subs.push({ payee: 'Spotify', amt: -149, cadence: 'Monthly', next: '2027-01-03', acct: 'visa', guess: true });
+    const mo = subs.reduce((a, r) => a - r.amt, 0); const dup = V.txns.filter(t => t.payee === 'Netflix').length > 1;
+    return { title: `${subs.length} subscriptions and bills, ${m0(mo)} a month`, sub: `That’s ${m0(mo * 12)} a year.${dup ? ' Netflix charged you twice this month.' : ''}`,
+      body: `<table class="gtable">${subs.map(r => `<tr><td>${esc(r.payee)}${r.guess ? ' ' + C.fromModel(null, 'detected') : ''}<span class="sub">${r.cadence} · next ${L.dShort(r.next)} · ${L.acct(V, r.acct).name}${r.payee === 'Netflix' && dup ? ' · charged twice in Dec' : ''}</span></td><td class="num">${m0(-r.amt)}</td></tr>`).join('')}<tr class="sum"><td>Per month</td><td class="num">${m0(mo)}</td></tr></table>` }; },
+  balance: V => { const X = V.derived; return { title: `Net worth ${m0(X.net)}`, sub: 'Balances only show when you ask.', body: `<table class="gtable">${V.accounts.map(a => `<tr><td>${a.name}<span class="sub">${L.typeName[a.type]} · •••• ${a.last4}</span></td><td class="num">${a.bal < 0 ? 'Owed ' + m0(-a.bal) : m0(a.bal)}</td></tr>`).join('')}</table>` }; },
+  rent: V => { const chk = L.acct(V, 'chk'); return { title: 'Why I flagged rent', sub: 'It’s your biggest bill and it’s close.', body: `<table class="gtable"><tr><td>The Base Condo<span class="sub">Monthly on the 7th, seen in Sep, Oct, Nov</span></td><td class="num">${m0(18500)}</td></tr><tr><td>${chk.name} now</td><td class="num">${m0(chk.bal)}</td></tr><tr class="sum"><td>After rent</td><td class="num">${m0(chk.bal - 18500)}</td></tr></table>` }; },
+  dining: V => { const X = V.derived, d = X.cats.find(c => c.cat === 'dining'); const rows = V.txns.filter(t => t.cat === 'dining').map(t => ({ label: esc(t.payee), v: -t.amt, cat: 'dining' }));
+    return { title: 'Dining, 1–4 December', sub: `${m0(d ? d.v : 0)} so far. Your ${V.history.months} pace was about ${mR(V.history.dining * 4 / 31)} by now.`, body: hb(rows, Math.max(...rows.map(r => r.v)), () => L.catTint('dining')) }; },
+  off: V => { const o = ai.offCharges(V); return { title: 'Why these look off', sub: 'Compared with the same payees in Sep–Nov.', body: `<table class="gtable">${o.map(x => `<tr><td>${x.short}</td><td class="num">${x.id === 'dup' ? m0(419) : m0(599)}<span class="sub">${x.id === 'dup' ? 'extra' : 'over usual'}</span></td></tr>`).join('')}</table>` }; }
+};
+C.genCard = (id, V, { pinned, inThread = true, fallback } = {}) => { const a = ai.answers[id](V); const pinnable = ['spend', 'trip', 'subs', 'balance'].includes(id);
+  return `<article class="card gen" data-gen="${id}"><div class="gh">${C.fromModel(null, fallback ? 'closest answer' : 'answer')}${pinned && !inThread ? `<span class="pinned-tag">${L.icon('pin')}Pinned</span>` : ''}</div><h3 class="gt">${a.title}</h3><p class="gs">${a.sub}</p>${a.body}
+  <div class="gfoot">${C.calcNote('Totals computed by the app, not the model.')}${pinnable ? (inThread ? (pinned ? `<span class="pinned-tag">${L.icon('pin')}On Today</span>` : C.btnSm('Pin to Today', 'secondary', 'pin', id, 'pin')) : C.textBtn('Unpin', 'unpin', id, 'sm')) : ''}</div></article>`; };
+C.fixCard = (f, V) => { const t = V.txns.find(x => x.id === f.txn) || f.t; if (!t) return '';
+  const body = f.type === 'move' ? `<p class="qq">Move ${esc(t.payee)} ${m0(-t.amt)} (${L.dShort(t.date)}) to ${L.catName[f.cat]}?</p><p class="qd">From ${L.catName[f.from || t.cat]}. ${f.future ? `Future ${esc(t.payee)} charges will go to ${L.catName[f.cat]} too.` : ''}</p>`
+    : `<p class="qq">Remove the second Netflix charge?</p><p class="qd">${m0(419)} on 4 Dec matches 2 Dec exactly. I’ll keep the first one.</p>`;
+  const done = f.status === 'done' ? `<div class="learned">${L.icon('check')}<span>${f.type === 'move' ? `Got it, ${esc(t.payee)} is ${L.catName[f.cat]} from now on.` : 'Removed. Subscriptions are back under budget.'}</span></div><div class="acts-row">${C.btnSm('Undo', 'secondary', 'fixUndo', f.key, 'undo')}</div>`
+    : f.status === 'undone' ? `<div class="resolved" style="color:var(--c-ink-secondary)">Undone. Nothing changed.</div>`
+    : `<div class="acts-row">${C.btnSm('Confirm', 'primary', 'fixDo', f.key, 'check')}${C.btnSm('Cancel', 'secondary', 'fixCancel', f.key)}</div>`;
+  return `<article class="card qitem"><div class="bk" style="display:flex;justify-content:space-between;align-items:center"><span class="t-meta">Quick fix</span>${C.fromModel()}</div>${body}${done}</article>`; };
+ai.threadHTML = (S, V) => (S.thread || []).map(m => {
+  if (m.k === 'user') return `<div class="bub user" style="animation:none">${esc(m.text)}</div>`;
+  if (m.k === 'typing') return C.bubbleBot('', '', true);
+  if (m.k === 'answer') return C.genCard(m.id, V, { pinned: (S.pins || []).includes(m.id), fallback: m.fallback });
+  if (m.k === 'fix') return C.fixCard(m, V);
+  if (m.k === 'note') return C.bubbleBot(m.text, m.cap);
+  return ''; }).join('');
+
+/* ---------------- screens ---------------- */
+const SC = ai.screens = {};
+SC.onboarding = (S, D) => `<div class="onb"><header class="masthead"><div><div class="wm">Lumen</div><div class="trust t-meta">Private · on this device</div></div><div class="acts">${C.helpBtn(S)}${C.iconBtn(S.theme === 'dark' ? 'sun' : 'moon', 'Switch theme', 'theme')}</div></header>
+  <h1 class="lede">Your accountant reads your statements, so you don’t type them.</h1><p class="t-body mut" style="margin:0">Pick one way in. You can add the others later from Sources.</p>
+  ${C.sectionLabel('Bring in your money')}<div class="stack">${['bank', 'email', 'file'].map(s => C.sourceCard(D, s)).join('')}</div>
+  <div class="calc" style="margin-top:16px">${L.icon('lock')}Statements are read and categorized on this device. Nothing is uploaded.</div>
+  <div style="text-align:center;margin-top:10px">${C.textBtn('Try it with sample data', 'sample')}</div></div>`;
+SC.today = (S, D, V) => { const B = ai.briefing(S, V); const bs = S.brief || {}; const live = B.filter(b => bs[b.id] !== 'snooze'); const q = ai.queue(S, V); const open = live.filter(b => bs[b.id] !== 'approve').length;
+  const pins = (S.pins || []).map(id => C.genCard(id, V, { pinned: true, inThread: false })).join('');
+  return `<div class="today-head"><div><h1 class="t-screenTitle">Today</h1><div class="t-meta" style="margin-top:2px">Friday 4 December</div></div><div class="trail" style="display:flex;gap:6px;align-items:center">${C.helpBtn(S)}${C.modelChip()}</div></div>
+  <p class="lede">Good evening, ${D.user}. ${open ? `${['Nothing', 'One thing', 'Two things', 'Three things', 'Four things'][open]} for you today.` : 'You’re all caught up.'}</p><div style="margin-bottom:14px">${C.fromModel(null, 'written by the on-device model')}</div>
+  <div class="stack">${live.map(b => C.briefCard(b, bs[b.id])).join('')}
+  ${q.length ? `<button class="card brief" style="text-align:left;width:100%" ${A('sheet', 'queue')}><div class="bk"><span class="t-section">From your statements</span><span class="qcount">${q.length}</span></div><p class="bt">${['', 'One thing', 'Two things', 'Three things', 'Four things'][q.length] || q.length + ' things'} to check</p><p class="bd">${q.map(x => x.kind === 'batch' ? `${x.n} new transactions` : x.kind === 'cat' ? 'a category guess' : x.kind === 'rec' ? 'a new recurring charge' : 'a budget suggestion').join(', ')}.</p><div class="acts-row"><span class="btn sm primary">Review</span></div></button>` : `<div class="card brief"><p class="bt" style="color:var(--c-ink-secondary)">Nothing to check.</p><p class="bd">New statements land here first.</p></div>`}</div>
+  ${pins ? `${C.sectionLabel('Pinned')}<div class="stack">${pins}</div>` : ''}
+  <div style="margin-top:16px">${C.calcNote()}</div>`; };
+SC.ledger = (S, D, V) => { const seg = S.ledgerSeg || 0; const X = V.derived;
+  const head = `${C.navrow('Ledger', { trail: C.helpBtn(S) + C.iconBtn('sync', 'Sources', 'go', 'sources') + C.iconBtn('bank', 'Accounts', 'go', 'accounts') })}<div style="margin-top:8px">${C.segmented3(['Transactions', 'Budgets', 'Recurring'], seg, 'lseg')}</div>`;
+  if (seg === 1) return `${head}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span class="t-meta">${m0(X.spent)} of ${m0(X.limitTotal)} budgeted</span>${C.textBtn('Add budget', 'sheet', 'addBudget')}</div><div class="stack" style="margin-top:12px">${X.budgets.map(b => C.budgetRow(b, { overflow: true })).join('')}</div>`;
+  if (seg === 2) { const now = V.recurring.filter(r => r.next.startsWith('2026-12')), later = V.recurring.filter(r => !r.next.startsWith('2026-12'));
+    return `${head}${C.sectionLabel('Due this month')}<div class="stack">${now.map(r => C.recRow(r, V)).join('') || `<div class="row t-body mut">${L.T.copy.upcomingEmpty}</div>`}</div>${C.sectionLabel('Then later')}<div class="stack">${later.map(r => C.recRow(r, V)).join('')}</div><p class="t-meta" style="margin:14px 2px 0">Recurring items are detected from your statements. New ones show up in Today to confirm.</p>`; }
+  let tx = V.txns; const fa = S.filterAcct; if (fa) tx = tx.filter(t => t.acct === fa);
+  if (S.query) { const qq = S.query.toLowerCase(); tx = tx.filter(t => t.payee.toLowerCase().includes(qq) || L.catName[t.cat].toLowerCase().includes(qq)); }
+  const chips = `<div class="chips" style="margin-top:10px;flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px;scrollbar-width:none">${C.chip('All', { pressed: !fa, act: 'filter', arg: '' })}${V.accounts.map(a => C.chip(a.name, { pressed: fa === a.id, act: 'filter', arg: a.id })).join('')}</div>`;
+  const list = tx.length ? C.dayGroups(tx, V, { open: S.swipeOpen }) : `<div class="card empty"><p class="t-headline">${S.query ? `Nothing matches ‘${esc(S.query)}’.` : 'No transactions yet.'}</p></div>`;
+  return `${head}<div style="margin-top:12px">${S.proto ? `<div class="searchrow"><label class="input">${L.icon('search')}<input id="search-input" placeholder="Search payees or categories" value="${esc(S.query || '')}" autocomplete="off"></label></div>` : C.search(S.query).replace(/<button[\s\S]*<\/button>/, '')}</div>${chips}<div id="act-list" style="margin-top:6px">${list}</div>`; };
+SC.accounts = (S, D, V) => `${C.navrow('Accounts', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 14px">Balances live here and in answers, not on Today.</p>
+  <div class="stack">${V.accounts.map(a => C.accountCard(a, { full: true, act: 'acctFilter' })).join('')}</div><p class="t-meta" style="margin:14px 2px 0">Net worth ${m0(V.derived.net)} across ${V.accounts.length} accounts. ${C.calcNote().replace('<div class="calc">', '<span class="calc" style="display:inline-flex">').replace('</div>', '</span>')}</p>`;
+SC.sources = (S, D) => { const on = ['bank', 'email', 'file'].filter(s => D.sources[s]), off = ['bank', 'email', 'file'].filter(s => !D.sources[s]);
+  return `${C.navrow('Sources', { back: 'back', trail: C.helpBtn(S) })}<p class="t-body mut" style="margin:4px 0 0">Where your transactions come from. Everything is read-only and parsed on this device.</p>
+  ${C.sectionLabel('Connected', on.length ? C.textBtn('Sync all', 'syncNow', 'all') : '')}<div class="stack">${on.map(s => C.sourceCard(D, s)).join('') || '<div class="row t-body mut">No sources yet.</div>'}</div>
+  ${off.length ? `${C.sectionLabel('Add a source')}<div class="stack">${off.map(s => C.sourceCard(D, s)).join('')}</div>` : ''}`; };
+C.segmented3 = (labels, i, act) => `<div class="seg" role="tablist" style="grid-template-columns:repeat(${labels.length},1fr)" data-i="${i}"><span class="ind" style="width:calc(${100 / labels.length}% - 2px);transform:translateX(${i * 100}%)"></span>${labels.map((l, k) => `<button role="tab" aria-selected="${k === i}" ${A(act, k)}>${l}</button>`).join('')}</div>`;
+
+/* ---------------- sheets ---------------- */
+const SH = ai.sheets = {};
+const BANKS = [['KB', 'Kasikornbank (KBank)'], ['SCB', 'Siam Commercial Bank'], ['BBL', 'Bangkok Bank'], ['KTB', 'Krungthai Bank'], ['BAY', 'Krungsri'], ['TTB', 'TMBThanachart']];
+const progressSteps = (steps, at) => `<ul class="steps-list">${steps.map((s, i) => `<li class="${i < at ? 'done' : ''}">${i < at ? L.icon('check') : i === at ? '<span class="spin"></span>' : '<span class="todo"></span>'}${s}</li>`).join('')}</ul>`;
+SH.connectBank = (S, D) => { const st = S.flow || {}; const step = st.step || 'pick';
+  if (step === 'pick') return `<div class="sh-head"><h2 class="t-screenTitle">Connect your bank</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">Read-only. Lumen can see transactions and statements, never move money.</p>${BANKS.map(([m, n]) => `<button class="pick" ${A('flow', 'bank:consent:' + m)}><span class="mono">${m}</span><span class="mid"><div class="t-title">${n}</div><div class="t-meta">Statements and transactions</div></span>${L.icon('chevR', 'chev')}</button>`).join('')}`;
+  if (step === 'consent') return `<div class="sh-head"><h2 class="t-screenTitle">Kasikornbank</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 0">You’ll sign in with your bank, then come back here.</p>
+    <div class="dl"><div class="r"><span class="k">Access</span><span class="v">Read-only</span></div><div class="r"><span class="k">Accounts</span><span class="v">KBank Everyday · •••• 4412</span></div><div class="r"><span class="k">History</span><span class="v">Last 90 days, then daily</span></div><div class="r"><span class="k">Revoke</span><span class="v">Anytime in Sources</span></div></div>
+    <div class="acts">${C.btn('Continue to KBank', 'primary', 'flow', 'bank:progress', { block: true })}</div>`;
+  return `<h2 class="t-screenTitle">Pulling transactions</h2><p class="t-body mut" style="margin:4px 0 0">KBank Everyday · •••• 4412</p><div class="progress"><i style="width:${(st.at || 0) / 3 * 100}%"></i></div>${progressSteps(['Signed in, read-only', 'Downloading 90 days of activity', 'Categorizing on this device'], st.at || 0)}`; };
+SH.connectEmail = (S, D) => { const st = S.flow || {}; const step = st.step || 'pick'; const sel = st.sel || { KBank: true, SCB: true, KTC: true };
+  if (step === 'pick') return `<div class="sh-head"><h2 class="t-screenTitle">Connect email</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">Lumen only looks for e-statements from banks and cards. It doesn’t read anything else.</p>${['Gmail', 'Outlook', 'iCloud Mail', 'Other (IMAP)'].map(p => `<button class="pick" ${A('flow', 'email:search')}><span class="mono">${L.icon('mail')}</span><span class="mid"><div class="t-title">${p}</div></span>${L.icon('chevR', 'chev')}</button>`).join('')}`;
+  if (step === 'search') return `<h2 class="t-screenTitle">Looking for statements</h2><p class="t-body mut" style="margin:4px 0 0">mara.k@gmail.com · read-only</p><div class="progress"><i style="width:55%"></i></div>${progressSteps(['Connected', 'Searching for bank e-statements', 'Matching them to accounts'], 1)}`;
+  const found = [['KBank', 'KBank e-Statement · Nov 2026', 'KBank Everyday · PDF'], ['SCB', 'SCB e-Statement · Nov 2026', 'SCB Savings · PDF'], ['KTC', 'KTC credit card statement · Dec 2026', 'KTC Visa · PDF']];
+  return `<div class="sh-head"><h2 class="t-screenTitle">Found 3 statements</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">From KBank, SCB and KTC. Pick what to import.</p>${found.map(([k, t, d]) => `<button class="pick" ${A('flow', 'email:toggle:' + k)}><span class="box${sel[k] ? ' on' : ''}">${sel[k] ? L.icon('check') : ''}</span><span class="mid"><div class="t-title">${t}</div><div class="t-meta">${d}</div></span></button>`).join('')}
+    <div class="acts">${C.btn(`Import ${Object.values(sel).filter(Boolean).length} statements`, 'primary', 'flow', 'email:import', { block: true })}</div>`; };
+SH.upload = (S, D) => { const st = S.flow || {}; const step = st.step || 'pick';
+  if (step === 'pick') return `<div class="sh-head"><h2 class="t-screenTitle">Upload a statement</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">PDF or CSV, straight from your bank app or Files. Recent files:</p>${[['KTC_Statement_Dec2026.pdf', 'PDF · 212 KB · Downloads'], ['SCB_Savings_Nov2026.csv', 'CSV · 8 KB · Files'], ['KBank_Nov2026.pdf', 'PDF · 340 KB · Downloads']].map(([f, d], i) => `<button class="pick" ${A('flow', 'file:read')}><span class="mono">${L.icon('file')}</span><span class="mid"><div class="t-title">${f}</div><div class="t-meta">${d}</div></span>${L.icon('chevR', 'chev')}</button>`).join('')}
+    <div class="acts">${C.btn('Browse Files…', 'secondary', 'flow', 'file:read', { block: true, icon: 'file' })}</div>`;
+  return `<h2 class="t-screenTitle">Reading statement…</h2><p class="t-body mut" style="margin:4px 0 0">KTC_Statement_Dec2026.pdf</p><div class="progress"><i style="width:${(st.at || 0) / 3 * 100}%"></i></div>${progressSteps(['Opened the PDF on this device', `Found ${D.txns.filter(t => t.acct === 'visa').length} transaction lines`, 'Guessing categories'], st.at || 0)}`; };
+SH.queue = (S, D) => { const V = L.view(D); const q = ai.queue(S, V); const learned = Object.entries(S.learned || {}).map(([k, msg]) => `<div class="learned">${L.icon('check')}<span>${msg}</span>${C.textBtn('Undo', 'queueUndo', k, 'sm')}</div>`).join('');
+  return `<div class="sh-head"><h2 class="t-screenTitle">${q.length ? `${q.length} to check` : 'All checked'}</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><p class="t-body mut" style="margin:4px 0 12px">From your imported statements. Approve or correct; corrections teach the model.</p>${learned}<div class="stack" style="margin-top:${learned ? 10 : 0}px">${q.map(x => C.queueItem(x, S)).join('') || '<p class="empty-note">Nothing left. New statements land here first.</p>'}</div>`; };
+SH.fix = (S, D) => { const V = L.view(D); const o = ai.offCharges(V); const fx = S.fixed || {};
+  return `<div class="sh-head"><h2 class="t-screenTitle">Fix charges</h2>${C.iconBtn('close', 'Close', 'closeSheet')}</div><div class="stack" style="margin-top:10px">${o.map(x => `<div class="card qitem"><div class="bk" style="display:flex;justify-content:space-between"><span class="t-meta">${x.id === 'dup' ? 'KTC Visa · 4 Dec' : 'KBank Everyday · 4 Dec'}</span>${C.fromModel()}</div><p class="qq">${x.short}</p>
+    <div class="acts-row">${x.id === 'dup' ? C.btnSm('Remove duplicate', 'destructive', 'fixCharge', 'dup', 'del') : C.btnSm('It’s expected', 'secondary', 'fixCharge', 'ais', 'check') + C.btnSm('Remind me to call AIS', 'secondary', 'fixCharge', 'aiscall')}</div></div>`).join('') || `<div class="learned">${L.icon('check')}<span>All fixed. ${fx.dup ? 'The duplicate Netflix charge is gone.' : ''}</span></div>`}</div>
+    ${fx.any ? `<div class="acts">${C.btn('Undo last fix', 'secondary', 'fixUndoCharge', '', { block: true, icon: 'undo' })}</div>` : ''}`; };
+SH.thread = (S, D) => { const V = L.view(D);
+  return `<div class="th-head"><h2 class="t-askTitle">Ask</h2><div style="display:flex;gap:8px;align-items:center">${C.modelChip()}${C.iconBtn('close', 'Close', 'closeSheet')}</div></div><div class="tscroll" id="tscroll">${S.thread && S.thread.length ? ai.threadHTML(S, V) : `<p class="t-body mut" style="margin:0">Ask about your money, or tell me what to fix.</p><div class="prompts" style="grid-template-columns:1fr">${ai.suggestions.map(q => C.prompt(q, 'askAI')).join('')}</div>`}</div>${C.composerAI(S, { inside: true })}`; };
+SH.txn = (S, D, id) => L.sheets.txn(S, L.view(D), id);
+SH.confirmDelete = (S, D, id) => L.sheets.confirmDelete(S, L.view(D), id);
+SH.model = S => L.sheets.model(S);
+SH.acctSheet = (S, D, id) => L.sheets.acctSheet(S, L.view(D), id);
+
+/* ---------------- phone ---------------- */
+ai.phoneInner = (S, D) => {
+  const V = L.view(D); const r = L.hasData(D) ? S.route : 'onboarding';
+  const html = SC[r](S, D, V); const tabbed = r !== 'onboarding';
+  let sheet = ''; if (S.sheet) { const [k, ...rest] = S.sheet.split(':'); const arg = rest.join(':'); const inner = SH[k] ? SH[k](S, D, arg) : (L.sheets[k] ? L.sheets[k](S, V, arg) : '');
+    sheet = C.sheet(inner, { id: S.sheet, open: !S.sheetClosed }); if (k === 'thread') sheet = sheet.replace('class="sheet"', 'class="sheet thread"'); }
+  const dock = tabbed ? C.composerAI(S) : '';
+  const tab = r === 'accounts' || r === 'sources' ? 'ledger' : r;
+  const pad = tabbed ? ` style="padding-bottom:calc(var(--sz-tab-bar) + var(--sz-home-indicator) + ${S.showSuggest ? 120 : 84}px)"` : ' class-pad="1"';
+  return `${C.statusbar(D.time)}<main class="screen${tabbed ? '' : ' no-tabs'}" data-route="${r}"${pad}>${html}</main>${dock}${tabbed ? C.navbar2(tab) : ''}${S.toast ? `<div class="toast" role="status"${tabbed ? '' : ' style="bottom:24px"'}><span>${S.toast}</span>${S.undo ? C.textBtn('Undo', 'undoToast') : ''}</div>` : ''}${sheet}<div class="homebar"></div>`;
+};
+ai.phone = (S, D) => `<div class="phone lx" data-theme="${S.theme}">${ai.phoneInner(S, D)}</div>`;
+
+/* ---------------- state machine shared by prototype + storyboard presets ---------------- */
+ai.applyFix = (D, f) => { const t = D.txns.find(x => x.id === f.txn); if (!t) return; if (f.type === 'move') { f.from = t.cat; t.cat = f.cat; t.auto = null; D.rules[t.payee] = f.cat; } if (f.type === 'dup') { f.t = t; f.idx = D.txns.indexOf(t); D.txns.splice(f.idx, 1); } };
+ai.revertFix = (D, f) => { if (f.type === 'move') { const t = D.txns.find(x => x.id === f.txn); if (t) t.cat = f.from; delete D.rules[t.payee]; } if (f.type === 'dup' && f.t) D.txns.splice(f.idx, 0, f.t); };
+ai.respond = (S, D, q) => { const V = L.view(D); const m = ai.match(q);
+  if (m.kind === 'fix') { const t = V.txns.find(x => x.payee.toLowerCase().includes(m.payee.toLowerCase())); const cat = ai.catFrom(m.cat);
+    if (t && cat && t.cat === cat) return { k: 'note', text: `${esc(t.payee)} is already in ${L.catName[cat]}. Nothing to change.` };
+    if (t && cat) return { k: 'fix', type: 'move', txn: t.id, cat, future: true, status: 'pending', key: 'f' + Date.now() + Math.random().toString(36).slice(2, 5) };
+    return { k: 'note', text: `I couldn’t find “${esc(m.payee)}” or the category “${esc(m.cat)}”. Try “move Grab to Transport”.` }; }
+  if (m.kind === 'dup') { const o = ai.offCharges(V).find(x => x.id === 'dup'); return o ? { k: 'fix', type: 'dup', txn: o.txn, status: 'pending', key: 'f' + Date.now() } : { k: 'note', text: 'I don’t see a duplicate Netflix charge anymore.' }; }
+  return { k: 'answer', id: m.id, fallback: m.fallback }; };
+})(window);
+</script>
 <script>Lumen.applyTokens(JSON.parse(document.getElementById('tokens').textContent));</script>
 <script>(function () {
-const L = Lumen, D0 = L.seed();
-const convo2 = (() => { const q1 = L.prompts[1], q2 = L.prompts[2]; const a1 = L.answer(q1, D0), a2 = L.answer(q2, D0);
-  return [{ role: 'user', text: q1 }, { role: 'bot', text: a1.text, cap: a1.cap }, { role: 'user', text: q2 }, { role: 'bot', text: a2.text, cap: a2.cap }]; })();
+const L = Lumen, ai = L.ai;
+const imp = D => { L.importSource(D, 'bank'); L.importSource(D, 'email'); L.importSource(D, 'file'); };
+const all = (S, D) => imp(D);
+const caught = (S, D) => { imp(D); D.pending = []; S.qdone = { batch: true }; };
 const F = {
-  home:        { t: 'Home', s: { route: 'home' }, n: 'The briefing: net worth, In/Out, all three accounts peeking, spend ring with the total in the hole, only tight budgets, next bills.' },
-  spend:       { t: 'Spend by category', s: { route: 'home', sheet: 'spend' }, n: 'From “4 categories ›”. Full list, same tints, share of spend.' },
-  accounts:    { t: 'Accounts', s: { route: 'accounts' }, n: 'Push from Home (bank icon or See all). Back chevron, balance is the hero of each card, institution and last 4.' },
-  acctSheet:   { t: 'Account sheet', s: { route: 'accounts', selAcct: 'chk', sheet: 'acctSheet:chk' }, n: 'Tap a card: View activity or Edit account. Card keeps a selected outline.' },
-  actFiltered: { t: 'Activity, filtered', s: { route: 'activity', filterAcct: 'chk' }, n: 'View activity lands on the Activity tab with an account chip. Tap ✕ to clear.' },
-  activity:    { t: 'Activity', s: { route: 'activity' }, n: 'The ledger. Search, one primary action, More menu for CSV and sample data. Amounts share one column.' },
-  swipe:       { t: 'Swipe to delete', s: { route: 'activity', swipeOpen: 't1' }, n: 'Swipe a row left to reveal Delete. It always asks first.' },
-  txn:         { t: 'Transaction detail', s: { route: 'activity', sheet: 'txn:t1' }, n: 'Tap a row: payee, amount, account, category, date, note. Edit and Delete.' },
-  confirm:     { t: 'Delete confirm', s: { route: 'activity', sheet: 'confirmDelete:t1' }, n: '“Delete Little Owl, −$16.80?” Cancel sits first; Delete is outlined, never a filled red button.' },
-  addTxn:      { t: 'Add transaction', s: { route: 'activity', sheet: 'addTxn', form: { amount: '24.50', payee: 'Greenmarket', cat: 'groceries' } }, n: 'Expense / Income, amount first, account and category as chips. Errors show under the field.' },
-  planB:       { t: 'Plan · Budgets', s: { route: 'plan' }, n: 'Sorted Over, Tight, On track, Unused, so Entertainment at $0 is last. Every row has ⋮.' },
-  editBudget:  { t: 'Edit budget', s: { route: 'plan', sheet: 'editBudget:transport' }, n: '⋮ › Edit limit. Shows what is already spent against the limit you type.' },
-  planR:       { t: 'Plan · Recurring', s: { route: 'plan', planSeg: 1 }, n: 'Due this month, then later. Cadence and a friendly next date on every row.' },
-  recMenu:     { t: 'Recurring menu', s: { route: 'plan', planSeg: 1, sheet: 'recMenu:r1' }, n: '⋮ on a recurring row: Edit, Skip once, Remove.' },
-  askEmpty:    { t: 'Ask', s: { route: 'ask' }, n: 'Privacy line first. Four questions as hugging chips in a 2×2 grid. Composer is one pill.' },
-  askConvo:    { t: 'Ask · conversation', s: { route: 'ask', convo: convo2 }, n: 'Your questions trail in teal; answers lead on paper with a small “what I looked at” caption.' },
-  model:       { t: 'On-device model', s: { route: 'ask', convo: convo2, sheet: 'model' }, n: 'Tap the status chip. Pick Preview or a stand-in; one primary action.' }
+  onb:        { t: 'Onboarding', n: 'Empty state. Three ways in, and no typing: connect your bank, connect email to find e-statements, or upload a PDF/CSV. A sample-data link for the curious.' },
+  bankPick:   { t: 'Connect bank · pick', s: { sheet: 'connectBank', flow: { step: 'pick' } }, n: 'Generic Thai bank list, monogram tiles instead of logos. Read-only is said up front.' },
+  bankConsent:{ t: 'Connect bank · consent', s: { sheet: 'connectBank', flow: { step: 'consent' } }, n: 'What Lumen gets: read-only, which account, how far back, how to revoke.' },
+  bankProg:   { t: 'Connect bank · progress', s: { sheet: 'connectBank', flow: { step: 'progress', at: 2 } }, n: 'Import progress with named steps. Categorizing happens on the device.' },
+  emailPick:  { t: 'Connect email · pick', s: { sheet: 'connectEmail', flow: { step: 'pick' } }, n: 'Only bank and card e-statements are read. Nothing else in the mailbox.' },
+  emailSearch:{ t: 'Connect email · searching', s: { sheet: 'connectEmail', flow: { step: 'search' } }, n: 'Looking for statements in mara.k@gmail.com (placeholder address).' },
+  emailFound: { t: 'Connect email · found 3', s: { sheet: 'connectEmail', flow: { step: 'found', sel: { KBank: true, SCB: true, KTC: true } } }, n: '“Found 3 statements” from KBank, SCB and KTC. Untick any, then import.' },
+  upload:     { t: 'Upload · file picker', s: { sheet: 'upload', flow: { step: 'pick' } }, n: 'Recent PDFs and CSVs, plus Browse Files. No camera, no photos.' },
+  uploadRead: { t: 'Upload · reading statement', s: { sheet: 'upload', flow: { step: 'read', at: 2 } }, n: '“Reading statement…”: lines found, then category guesses. Results land in the review queue, not straight in the ledger.' },
+  today:      { t: 'Today', p: all, n: 'The briefing. Two to four lines from the on-device model, each an action card. No balance hero. “To check” collects what came in from statements. Composer docked on every screen.' },
+  fix:        { t: 'Fix sheet', p: all, s: { sheet: 'fix' }, n: 'From “Two charges look off” › Fix. Each problem has its own action.' },
+  fixed:      { t: 'Fix · done', p: (S, D) => { imp(D); const f = { type: 'dup', txn: 't11' }; ai.applyFix(D, f); S.fixed = { any: true, dup: true, last: f }; }, s: { sheet: 'fix' }, n: 'Duplicate removed, AIS left to decide. Undo last fix is always there.' },
+  queue:      { t: 'Review queue', p: all, s: { sheet: 'queue' }, n: 'Four things from the imported statements: a batch of 5 KTC lines, a category guess, a recurring guess, a budget suggestion.' },
+  learned:    { t: 'Correction teaches', p: (S, D) => { imp(D); ai.applyFix(D, { type: 'move', txn: 't6', cat: 'transport' }); S.qdone = { grab: true }; S.learned = { grab: 'Got it, Grab is Transport from now on.' }; }, s: { sheet: 'queue' }, n: 'Tap Transport on the Grab card: “Got it, Grab is Transport from now on.” with Undo.' },
+  typing:     { t: 'Composer · quick fix', p: all, s: { draft: 'move Grab to Transport', showSuggest: true }, n: 'Typed text is for questions and quick fixes, not data entry. Suggestions show on focus.' },
+  quickfix:   { t: 'Quick-fix card', p: all, s: { sheet: 'thread', thread: [{ k: 'user', text: 'move Grab to Transport' }, { k: 'fix', type: 'move', txn: 't6', cat: 'transport', future: true, status: 'pending', key: 'f1' }] }, n: 'The model proposes the change as a card. Nothing changes until Confirm.' },
+  quickDone:  { t: 'Quick fix · confirmed', p: (S, D) => { imp(D); const f = { k: 'fix', type: 'move', txn: 't6', cat: 'transport', future: true, status: 'done', key: 'f1' }; ai.applyFix(D, f); S.thread = [{ k: 'user', text: 'move Grab to Transport' }, f]; S.qdone = { grab: true }; }, s: { sheet: 'thread' }, n: 'Confirmed, with a rule for next time and Undo.' },
+  spend:      { t: 'Ask · where did my money go', p: all, s: { sheet: 'thread', thread: [{ k: 'user', text: 'Where did my money go this month?' }, { k: 'answer', id: 'spend' }] }, n: 'The answer is UI: a bar chart from the ledger. “From model” mark on the card; totals are computed by the app.' },
+  pinned:     { t: 'Today with a pin', p: caught, s: { pins: ['spend'], brief: { rent: 'approve' } }, n: 'Pin to Today puts the chart under the briefing. It recomputes as the ledger changes.' },
+  trip:       { t: 'Ask · ฿12,000 trip', p: all, s: { sheet: 'thread', thread: [{ k: 'user', text: 'Can I afford a ฿12,000 trip in January?' }, { k: 'answer', id: 'trip' }] }, n: 'A projection table and a verdict against a ฿20,000 cushion. Savings left out on purpose.' },
+  subs:       { t: 'Ask · subscriptions', p: all, s: { sheet: 'thread', thread: [{ k: 'user', text: 'What subscriptions do I have?' }, { k: 'answer', id: 'subs' }] }, n: 'Recurring list with a monthly and yearly total. Spotify is marked as detected.' },
+  ledger:     { t: 'Ledger', p: all, s: { route: 'ledger' }, n: 'The raw record: search, account chips, ✦ for model-picked categories, “To check” on statement lines not yet approved.' },
+  swipe:      { t: 'Swipe to delete', p: all, s: { route: 'ledger', swipeOpen: 't7' }, n: 'Swipe left to reveal Delete. It always asks first.' },
+  confirm:    { t: 'Delete confirm', p: all, s: { route: 'ledger', sheet: 'confirmDelete:t7' }, n: 'Cancel first, Delete outlined. A toast offers Undo after.' },
+  budgets:    { t: 'Ledger · Budgets', p: all, s: { route: 'ledger', ledgerSeg: 1 }, n: 'Approved budgets as v3, now in baht. Every row has ⋮.' },
+  recurring:  { t: 'Ledger · Recurring', p: all, s: { route: 'ledger', ledgerSeg: 2 }, n: 'Rent, phone, salary, Netflix, AIS, all detected from statements.' },
+  sources:    { t: 'Sources', p: (S, D) => { L.importSource(D, 'email'); L.importSource(D, 'file'); }, s: { route: 'sources', stack: ['ledger'] }, n: 'From the sync icon on Ledger. Connected sources, last sync, Sync now. Bank is not connected here, so it offers Connect.' },
+  syncing:    { t: 'Sources · syncing', p: (S, D) => { imp(D); D.sources.bank.syncing = true; }, s: { route: 'sources', stack: ['ledger'] }, n: 'Sync now in progress. When done, “Synced. 1 new transaction” in a toast.' },
+  accounts:   { t: 'Accounts on demand', p: all, s: { route: 'accounts', stack: ['ledger'] }, n: 'Balances live here, not on Today. Tap a card to filter the ledger.' },
+  model:      { t: 'On-device model', p: all, s: { sheet: 'model' }, n: 'The “On this device” chip. Pick the model; nothing leaves the phone.' }
 };
 const flows = [
-  { t: 'Accounts: Home › Accounts › filtered Activity', steps: [['home', 'Tap the bank icon or “See all”'], ['accounts', 'Tap Everyday Checking'], ['acctSheet', 'View activity'], ['actFiltered']] },
-  { t: 'Activity: inspect and delete safely', steps: [['activity', 'Swipe a row left'], ['swipe', '…or tap the row'], ['txn', 'Delete'], ['confirm']] },
-  { t: 'Add a transaction', steps: [['activity', 'Add transaction'], ['addTxn']] },
-  { t: 'Plan: budgets and recurring', steps: [['planB', '⋮ › Edit limit'], ['editBudget']], extra: [['planB', 'Recurring segment'], ['planR', '⋮ on a row'], ['recMenu']] },
-  { t: 'Ask: question › answer › model', steps: [['askEmpty', 'Tap a suggestion'], ['askConvo', 'Tap the status chip'], ['model']] },
-  { t: 'Home detail', steps: [['home', '“4 categories ›”'], ['spend']] }
+  { t: 'Onboarding · connect a bank', steps: [['onb', 'Connect bank'], ['bankPick', 'Pick KBank'], ['bankConsent', 'Continue'], ['bankProg', 'Done'], ['today']] },
+  { t: 'Onboarding · connect email', steps: [['onb', 'Connect email'], ['emailPick', 'Gmail'], ['emailSearch', ''], ['emailFound', 'Import 3']] },
+  { t: 'Onboarding · upload a statement', steps: [['onb', 'Upload statement'], ['upload', 'Pick the KTC PDF'], ['uploadRead', 'Lands in To check'], ['queue']] },
+  { t: 'Today · act on a briefing card', steps: [['today', 'Fix'], ['fix', 'Remove duplicate'], ['fixed']] },
+  { t: 'Review queue · correct and teach', steps: [['today', 'Review'], ['queue', 'Grab › Transport'], ['learned']] },
+  { t: 'Composer · quick fix', steps: [['typing', 'Send'], ['quickfix', 'Confirm'], ['quickDone']] },
+  { t: 'Ask · answers as UI, pinned to Today', steps: [['spend', 'Pin to Today'], ['pinned']], extra: [['trip', ''], ['subs']] },
+  { t: 'Ledger · delete safely, budgets, recurring', steps: [['ledger', 'Swipe left'], ['swipe', 'Delete'], ['confirm']], extra: [['budgets', 'Recurring'], ['recurring']] },
+  { t: 'Sources and accounts', steps: [['ledger', 'Sync icon'], ['sources', 'Sync now'], ['syncing']], extra: [['ledger', 'Bank icon'], ['accounts']] }
 ];
-const phone = (k, theme, scale) => { const st = Object.assign({ theme, proto: false }, F[k].s); const D = L.seed(); const html = L.phone(st, D);
+const state = (k, theme) => { const D = L.seed(); const S = Object.assign({ theme, proto: false, route: 'today', stack: [], brief: {}, qdone: {}, learned: {}, pins: [], fixed: {}, thread: [], ledgerSeg: 0 }, JSON.parse(JSON.stringify(F[k].s || {}))); if (F[k].p) F[k].p(S, D); return { S, D }; };
+const phone = (k, theme, scale) => { const { S, D } = state(k, theme); const html = ai.phone(S, D);
   return scale ? `<div class="mini" style="width:${390 * scale}px;height:${844 * scale}px"><div style="transform:scale(${scale});transform-origin:0 0">${html}</div></div>` : html; };
 const arrow = label => `<div class="arrow"><span>${label}</span><svg width="56" height="14" viewBox="0 0 56 14"><path d="M0 7h52M46 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>`;
-const flowRow = steps => `<div class="flow">${steps.map(([k, lab]) => `<figure>${phone(k, 'light', 0.42)}<figcaption>${F[k].t}</figcaption></figure>${lab ? arrow(lab) : ''}`).join('')}</div>`;
-let html = `<section id="overview" class="sb-sec"><header class="sb-h"><p class="kick">Lumen · storyboard · v3 paper</p><h1>How the app flows</h1><p class="lede">Every frame below is live HTML built from the same tokens and components as the design system, not images. 390×844, seeded with Mara’s December 2026.</p></header>
+const flowRow = steps => `<div class="flow">${steps.map(([k, lab], i) => `<figure>${phone(k, 'light', 0.42)}<figcaption>${F[k].t}</figcaption></figure>${i < steps.length - 1 ? arrow(lab || '') : ''}`).join('')}</div>`;
+let html = `<section id="overview" class="sb-sec"><header class="sb-h"><p class="kick">Lumen · storyboard · v4 AI-first</p><h1>How the app flows</h1><p class="lede">Data comes in three ways only: connect a bank, connect email for e-statements, or upload a PDF/CSV. Today is a briefing you act on; Ledger is the record. Every frame is live HTML from the same tokens and components, seeded with Mara’s December 2026 in baht.</p></header>
 ${flows.map((f, i) => `<div class="flowblock"><h2><span>${String(i + 1).padStart(2, '0')}</span>${f.t}</h2>${flowRow(f.steps)}${f.extra ? flowRow(f.extra) : ''}</div>`).join('')}</section>`;
 let n = 0;
 html += Object.keys(F).map(k => `<section class="pair sb-sec" id="p-${k}"><header><p class="kick">${String(++n).padStart(2, '0')} · ${F[k].t}</p><p class="note">${F[k].n}</p></header><div class="duo"><figure>${phone(k, 'light')}<figcaption>Light</figcaption></figure><figure>${phone(k, 'dark')}<figcaption>Dark</figcaption></figure></div></section>`).join('');
 document.getElementById('sb').innerHTML = html;
+window.LumenSB = { F, flows };
 })();
 </script>
 </body></html>

@@ -1,11 +1,11 @@
-# Lumen (working name) — v3 paper design
+# Lumen design (codename) — v4 AI-first
 
-Static HTML design deliverables for an on-device personal accountant app (Kotlin Multiplatform; Jetpack Compose + SwiftUI).
+HTML design source for an on-device personal accountant app (Compose + SwiftUI codegen target).
 
-- `index.html` / `prototype.html` — tap-through prototype (mobile-first)
-- `design-system.html` — tokens, type, components (light/dark)
-- `storyboard.html` — every screen, light and dark, with flows
-- `tokens.json` — machine-readable tokens (source of truth for Compose / SwiftUI codegen)
-- `renders/` — PNG renders
+- Prototype (mobile-first, open on a phone): https://xplode-grok.github.io/lumen-design/
+- Design system: https://xplode-grok.github.io/lumen-design/design-system.html
+- Storyboard: https://xplode-grok.github.io/lumen-design/storyboard.html
+- Tokens: https://xplode-grok.github.io/lumen-design/tokens.json
+- Previous dashboard prototype (v1): https://xplode-grok.github.io/lumen-design/v1-dashboard.html · storyboard: v1-storyboard.html
 
-All data is fictional seed data. "Lumen" is a codename.
+Renders: renders/ai-*.png (prototype tap-through), ds-*.png, sb-*.png; v1 renders in renders/v1/.
