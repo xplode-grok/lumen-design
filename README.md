@@ -10,3 +10,5 @@ HTML design source for an on-device personal accountant app (Compose + SwiftUI c
 - v1 dashboard prototype: v1-dashboard.html · v1-storyboard.html
 
 Renders: renders/v5-*.png (prototype tap-through), ds-*.png, sb-*.png; v4 renders in renders/v4/, v1 in renders/v1/.
+
+Fonts are self-hosted (fonts/, SIL OFL). Pages include a Content-Security-Policy meta tag; no Google Fonts.
